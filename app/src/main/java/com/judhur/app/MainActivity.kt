@@ -49,8 +49,11 @@ private fun HomeScreen() {
     var query by remember { mutableStateOf("") }
     var tab by remember { mutableStateOf("Explore") }
     var selected by remember { mutableStateOf<Root?>(null) }
-    val letters = query.filter { it.isLetter() }
-    val match = roots.firstOrNull { it.letters == letters }
+    val normalizedQuery = normalizeArabic(query)
+    val match = if (normalizedQuery.isBlank()) null else roots.firstOrNull { root ->
+        normalizeArabic(root.letters) == normalizedQuery ||
+            root.words.any { word -> normalizeArabic(word.arabic) == normalizedQuery }
+    }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Column(Modifier.fillMaxWidth().background(DeepPurple).padding(22.dp)) {
@@ -74,7 +77,7 @@ private fun HomeScreen() {
                     Text("ROOT EXPLORER", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
                     Spacer(Modifier.height(8.dp))
                     Text("Start with a root or a word", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    Text("Try كتب, علم, or درس.", color = Muted, fontSize = 14.sp)
+                    Text("Try a root (كتب), a word (كَاتِب), or type without vowel marks.", color = Muted, fontSize = 14.sp)
                     Spacer(Modifier.height(14.dp))
                     OutlinedTextField(
                         value = query, onValueChange = { query = it; selected = null },
@@ -84,7 +87,7 @@ private fun HomeScreen() {
                     )
                     Spacer(Modifier.height(8.dp))
                     Button(onClick = { selected = match }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
-                        Text("Explore root")
+                        Text("Find root")
                     }
                     Spacer(Modifier.height(18.dp))
                     if (selected != null) {
