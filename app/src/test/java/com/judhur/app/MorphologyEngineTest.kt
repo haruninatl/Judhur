@@ -1,6 +1,8 @@
 package com.judhur.app
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -54,6 +56,20 @@ class MorphologyEngineTest {
     fun rootClassificationRejectsLatinAndMixedScriptInput() {
         assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("abc"))
         assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("كtب"))
+    }
+
+    @Test
+    fun analysisReportsOverlappingFeaturesInsteadOfOnlyOneClass() {
+        val weakHamzated = MorphologyEngine.analyzeRoot("أوى")
+        assertTrue(weakHamzated.isTriliteral)
+        assertTrue(weakHamzated.hasHamza)
+        assertTrue(weakHamzated.hasWeakRadical)
+        assertEquals(RootClass.HAMZATED, weakHamzated.primaryClass)
+
+        val doubled = MorphologyEngine.analyzeRoot("مدد")
+        assertTrue(doubled.isDoubled)
+        assertFalse(doubled.hasWeakRadical)
+        assertEquals(RootClass.DOUBLED, doubled.primaryClass)
     }
 
     @Test
