@@ -110,4 +110,16 @@ class MorphologyEngineTest {
     fun starterFormsDoesNotGenerateGenericFormsForIrregularRoot() {
         assertEquals(emptyList<PatternResult>(), MorphologyEngine.generateStarterForms("قول"))
     }
+
+    @Test
+    fun hollowExamplesReturnCuratedFormsForReviewedRootsOnly() {
+        val qawl = MorphologyEngine.hollowExamples("قَوْل")
+        assertEquals(listOf("قَالَ", "يَقُولُ", "قُلْ", "قَوْلٌ"), qawl.map { it.form })
+
+        val sale = MorphologyEngine.hollowExamples("بيع")
+        assertEquals(listOf("بَاعَ", "يَبِيعُ", "بِعْ", "بَيْعٌ"), sale.map { it.form })
+
+        assertTrue(MorphologyEngine.hollowExamples("كتب").isEmpty())
+        assertTrue(MorphologyEngine.hollowExamples("نور").isEmpty())
+    }
 }
