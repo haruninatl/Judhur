@@ -27,6 +27,15 @@ internal enum class RootClass {
     NOT_TRILITERAL
 }
 
+internal enum class WeakRootType {
+    INITIAL,
+    HOLLOW,
+    DEFECTIVE,
+    LAFIF_MAFRUQ,
+    LAFIF_MAQRUN,
+    POSITION_UNCERTAIN
+}
+
 /** A root may have more than one feature, such as both weak and hamzated. */
 internal data class RootAnalysis(
     val root: String,
@@ -34,18 +43,18 @@ internal data class RootAnalysis(
     val hasHamza: Boolean,
     val hasWeakRadical: Boolean,
     val isDoubled: Boolean,
-    val primaryClass: RootClass
+    val primaryClass: RootClass,
+    val weakRootType: WeakRootType?
 ) {
     val features: List<String>
         get() = buildList {
             if (hasHamza) add("Hamzated")
             if (hasWeakRadical) add("Weak radical")
             if (isDoubled) add("Doubled")
-            if (isTriliteral && isSound) add("No special feature detected")
+            if (isTriliteral && !hasHamza && !hasWeakRadical && !isDoubled) {
+                add("No special feature detected")
+            }
         }
-
-    private val isSound: Boolean
-        get() = !hasHamza && !hasWeakRadical && !isDoubled
 }
 
 internal object MorphologyEngine {
@@ -87,13 +96,24 @@ internal object MorphologyEngine {
                 hasHamza = false,
                 hasWeakRadical = false,
                 isDoubled = false,
-                primaryClass = RootClass.NOT_TRILITERAL
+                primaryClass = RootClass.NOT_TRILITERAL,
+                weakRootType = null
             )
         }
 
         val hasHamza = radicals.any { it in "ءأإؤئآ" }
         val hasWeakRadical = radicals.any { it in "اويىٱ" }
         val isDoubled = radicals[1] == radicals[2]
+        val weakPositions = radicals.indices.filter { radicals[it] in "ويى" }
+        val weakRootType = when {
+            weakPositions.size == 1 && weakPositions[0] == 0 -> WeakRootType.INITIAL
+            weakPositions.size == 1 && weakPositions[0] == 1 -> WeakRootType.HOLLOW
+            weakPositions.size == 1 && weakPositions[0] == 2 -> WeakRootType.DEFECTIVE
+            weakPositions.size == 2 && weakPositions == listOf(0, 2) -> WeakRootType.LAFIF_MAFRUQ
+            weakPositions.size == 2 && weakPositions[1] == weakPositions[0] + 1 -> WeakRootType.LAFIF_MAQRUN
+            hasWeakRadical -> WeakRootType.POSITION_UNCERTAIN
+            else -> null
+        }
         val primaryClass = when {
             hasHamza -> RootClass.HAMZATED
             hasWeakRadical -> RootClass.WEAK
@@ -107,7 +127,8 @@ internal object MorphologyEngine {
             hasHamza = hasHamza,
             hasWeakRadical = hasWeakRadical,
             isDoubled = isDoubled,
-            primaryClass = primaryClass
+            primaryClass = primaryClass,
+            weakRootType = weakRootType
         )
     }
 
