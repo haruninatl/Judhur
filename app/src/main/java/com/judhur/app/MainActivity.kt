@@ -360,7 +360,7 @@ private fun PracticeScreen() {
         if (studySource == "Quran") {
             Button(onClick = { studySource = "Quran"; dueOnly = false; if (selectedVerseReferences.isNotEmpty()) session = buildQuranStudyPrompts(selectedVerseReferences); index = 0; revealed = false }, modifier = Modifier.weight(1f)) { Text("Qur'an verses") }
         } else {
-            OutlinedButton(onClick = { studySource = "Quran"; dueOnly = false; session = buildQuranStudyPrompts(selectedVerseReferences); index = 0; revealed = false }, modifier = Modifier.weight(1f)) { Text("Qur'an verses") }
+            OutlinedButton(onClick = { studySource = "Quran"; dueOnly = false; if (selectedVerseReferences.isNotEmpty()) session = buildQuranStudyPrompts(selectedVerseReferences); index = 0; revealed = false }, modifier = Modifier.weight(1f)) { Text("Qur'an verses") }
         }
     }
     Spacer(Modifier.height(10.dp))
