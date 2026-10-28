@@ -1,10 +1,12 @@
 package com.judhur.app
 
 /**
- * Small, manually curated word-study set for Qur'an 112:1.
+ * Manually curated starter word-study set for Qur'an 112:1–4.
  *
  * Word-level grammar and root assignments checked against the Quranic Arabic
- * Corpus (https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1).
+ * Corpus (https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1) and its
+ * word-by-word analyses for verses 2–4. No root is assigned to pronouns,
+ * particles, or the divine proper name in this study set.
  * This app's short glosses are study aids, not a full Qur'an translation.
  * A null root means no triliteral root is assigned for this token in this set.
  */
@@ -35,7 +37,7 @@ internal val starterQuranWordStudy = listOf(
         reference = "112:1 · سورة الإخلاص",
         arabic = "ٱللَّهُ",
         gloss = "Allah",
-        root = "أله",
+        root = null,
         grammar = "اسم الجلالة؛ اسم علم مرفوع"
     ),
     QuranWordStudyEntry(
@@ -44,8 +46,7 @@ internal val starterQuranWordStudy = listOf(
         gloss = "The One",
         root = "أحد",
         grammar = "اسم نكرة مذكر مرفوع"
-    )
-    ,
+    ),
     QuranWordStudyEntry(
         reference = "112:2 · سورة الإخلاص",
         arabic = "ٱللَّهُ",
