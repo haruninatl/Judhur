@@ -114,7 +114,7 @@ private fun HomeScreen() {
                     Spacer(Modifier.height(16.dp))
                     Text("ROOT CLASS CHECKER", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                     Spacer(Modifier.height(6.dp))
-                    Text("Enter three root letters to see which rule group Judhur currently recognizes.", color = Muted, fontSize = 13.sp)
+                    Text("Enter three root letters to see the recognized features and weak-letter position.", color = Muted, fontSize = 13.sp)
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
                         value = rootToAnalyze,
@@ -124,10 +124,9 @@ private fun HomeScreen() {
                         placeholder = { Text("مثال: كتب، قول، أكل") },
                         shape = RoundedCornerShape(14.dp)
                     )
-                    val analyzedRoot = MorphologyEngine.normalizeRootLetters(rootToAnalyze)
                     if (rootToAnalyze.isNotBlank()) {
                         Spacer(Modifier.height(8.dp))
-                        RootClassResult(analyzedRoot)
+                        RootClassResult(rootToAnalyze)
                     }
                     Spacer(Modifier.height(18.dp))
                     Divider(color = PalePurple)
@@ -154,22 +153,51 @@ private fun HomeScreen() {
 }
 
 @Composable
-private fun RootClassResult(root: String) {
-    val rootClass = MorphologyEngine.classifyRoot(root)
-    val (title, explanation) = when (rootClass) {
-        RootClass.SOUND_TRILITERAL -> "Sound triliteral" to "The starter templates can be demonstrated for this root, but generated forms still need lexical verification."
-        RootClass.WEAK -> "Weak root" to "This root contains و, ي, or ا as a radical. Special rules are needed; generic forms are withheld."
-        RootClass.HAMZATED -> "Hamzated root" to "This root contains hamza. Dedicated handling is needed before generating forms."
-        RootClass.DOUBLED -> "Doubled root" to "The second and third radicals match. Assimilation and spelling need dedicated handling."
-        RootClass.NOT_TRILITERAL -> "Not recognized as three radicals" to "Enter a three-letter root without spaces or vowel marks."
+private fun RootClassResult(input: String) {
+    val analysis = MorphologyEngine.analyzeRoot(input)
+    val title = when (analysis.primaryClass) {
+        RootClass.SOUND_TRILITERAL -> "Sound triliteral"
+        RootClass.WEAK -> "Weak root"
+        RootClass.HAMZATED -> "Hamzated root"
+        RootClass.DOUBLED -> "Doubled root"
+        RootClass.NOT_TRILITERAL -> "Not recognized as three radicals"
+    }
+    val explanation = when (analysis.primaryClass) {
+        RootClass.SOUND_TRILITERAL -> "Starter templates may be demonstrated, but each form still needs lexical verification."
+        RootClass.WEAK -> "Generic templates are withheld until dedicated weak-root rules are implemented."
+        RootClass.HAMZATED -> "Hamza is present. Dedicated spelling and morphology handling is needed."
+        RootClass.DOUBLED -> "The second and third radicals match. Assimilation and spelling need dedicated handling."
+        RootClass.NOT_TRILITERAL -> "Enter three Arabic root letters without spaces. Vowel marks are optional."
+    }
+    val weakDescription = when (analysis.weakRootType) {
+        WeakRootType.INITIAL -> "Initial weak (مثال): weak letter in the first radical"
+        WeakRootType.HOLLOW -> "Hollow (أجوف): weak letter in the middle radical"
+        WeakRootType.DEFECTIVE -> "Defective (ناقص): weak letter in the final radical"
+        WeakRootType.LAFIF_MAFRUQ -> "Lafīf mafrūq (لفيف مفروق): weak letters at the first and final radicals"
+        WeakRootType.LAFIF_MAQRUN -> "Lafīf maqrūn (لفيف مقرون): adjacent weak radicals"
+        WeakRootType.POSITION_UNCERTAIN -> "Weak-looking spelling detected, but the weak-radical position is uncertain"
+        null -> null
     }
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(14.dp)) {
         Column(Modifier.padding(14.dp)) {
-            Text(if (root.isBlank()) "—" else root, color = DeepPurple, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+            Text(analysis.root.ifBlank { "—" }, color = DeepPurple, fontSize = 25.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
             Text(title, color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(8.dp))
+            Text("FEATURES", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            analysis.features.forEach { feature ->
+                Text("• $feature", color = Ink, fontSize = 13.sp)
+            }
+            if (weakDescription != null) {
+                Spacer(Modifier.height(6.dp))
+                Text(weakDescription, color = DeepPurple, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Spacer(Modifier.height(6.dp))
             Text(explanation, color = Muted, fontSize = 13.sp)
+            if (analysis.hasWeakRadical) {
+                Spacer(Modifier.height(4.dp))
+                Text("Weak subtype is a spelling-based study hint, not a complete grammatical diagnosis.", color = Muted, fontSize = 11.sp)
+            }
         }
     }
 }
