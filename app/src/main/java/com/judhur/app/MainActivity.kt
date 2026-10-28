@@ -47,6 +47,7 @@ private fun JudhurApp() {
 @Composable
 private fun HomeScreen() {
     var query by remember { mutableStateOf("") }
+    var rootToAnalyze by remember { mutableStateOf("") }
     var tab by remember { mutableStateOf("Explore") }
     var selected by remember { mutableStateOf<Root?>(null) }
     val normalizedQuery = normalizeArabic(query)
@@ -110,6 +111,26 @@ private fun HomeScreen() {
                     Text("See the pattern beneath the word", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(8.dp))
                     Text("Patterns (أوزان) help describe how root letters are shaped into words. They are useful guides, not automatic translations.", color = Muted, fontSize = 14.sp)
+                    Spacer(Modifier.height(16.dp))
+                    Text("ROOT CLASS CHECKER", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                    Spacer(Modifier.height(6.dp))
+                    Text("Enter three root letters to see which rule group Judhur currently recognizes.", color = Muted, fontSize = 13.sp)
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = rootToAnalyze,
+                        onValueChange = { rootToAnalyze = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        placeholder = { Text("مثال: كتب، قول، أكل") },
+                        shape = RoundedCornerShape(14.dp)
+                    )
+                    val analyzedRoot = MorphologyEngine.normalizeRootLetters(rootToAnalyze)
+                    if (rootToAnalyze.isNotBlank()) {
+                        Spacer(Modifier.height(8.dp))
+                        RootClassResult(analyzedRoot)
+                    }
+                    Spacer(Modifier.height(18.dp))
+                    Divider(color = PalePurple)
                     Spacer(Modifier.height(14.dp))
                     Text("TEMPLATE EXPLORER", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                     Spacer(Modifier.height(8.dp))
@@ -129,6 +150,27 @@ private fun HomeScreen() {
         }
         Divider(color = PalePurple)
         Text("Judhur is a growing study tool. Starter entries are introductory, not an exhaustive lexicon.", modifier = Modifier.fillMaxWidth().padding(18.dp), color = Muted, fontSize = 12.sp, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun RootClassResult(root: String) {
+    val rootClass = MorphologyEngine.classifyRoot(root)
+    val (title, explanation) = when (rootClass) {
+        RootClass.SOUND_TRILITERAL -> "Sound triliteral" to "The starter templates can be demonstrated for this root, but generated forms still need lexical verification."
+        RootClass.WEAK -> "Weak root" to "This root contains و, ي, or ا as a radical. Special rules are needed; generic forms are withheld."
+        RootClass.HAMZATED -> "Hamzated root" to "This root contains hamza. Dedicated handling is needed before generating forms."
+        RootClass.DOUBLED -> "Doubled root" to "The second and third radicals match. Assimilation and spelling need dedicated handling."
+        RootClass.NOT_TRILITERAL -> "Not recognized as three radicals" to "Enter a three-letter root without spaces or vowel marks."
+    }
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(14.dp)) {
+        Column(Modifier.padding(14.dp)) {
+            Text(if (root.isBlank()) "—" else root, color = DeepPurple, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(4.dp))
+            Text(title, color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(4.dp))
+            Text(explanation, color = Muted, fontSize = 13.sp)
+        }
     }
 }
 
