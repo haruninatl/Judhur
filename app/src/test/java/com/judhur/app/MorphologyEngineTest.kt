@@ -122,4 +122,20 @@ class MorphologyEngineTest {
         assertTrue(MorphologyEngine.hollowExamples("كتب").isEmpty())
         assertTrue(MorphologyEngine.hollowExamples("نور").isEmpty())
     }
+
+    @Test
+    fun quranStudyPromptsUseVerifiedVerseReferencesAndText() {
+        val prompts = buildQuranStudyPrompts(setOf("112:3 · سورة الإخلاص"))
+
+        assertEquals(1, prompts.size)
+        assertEquals("QUR'AN VERSE", prompts.single().kind)
+        assertEquals("112:3 · سورة الإخلاص", prompts.single().question)
+        assertEquals("لَمْ يَلِدْ وَلَمْ يُولَدْ", prompts.single().answer)
+    }
+
+    @Test
+    fun quranStudyPromptsRespectSelectedVerseBank() {
+        assertEquals(4, buildQuranStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+        assertTrue(buildQuranStudyPrompts(emptySet()).isEmpty())
+    }
 }
