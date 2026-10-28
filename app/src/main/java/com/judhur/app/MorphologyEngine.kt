@@ -40,15 +40,21 @@ internal object MorphologyEngine {
     /**
      * Keeps radical identity intact. Unlike search normalization, this does not
      * collapse hamza-bearing letters or alif maqsurah into other letters.
+     * Only Arabic root letters are retained, so Latin input cannot be mistaken
+     * for a valid Arabic root.
      */
     fun normalizeRootLetters(text: String): String = text
         .filterNot { character ->
-            character in '\u064B'..'\u065F' ||
+            character in '\u0610'..'\u061A' ||
+                character in '\u064B'..'\u065F' ||
                 character == '\u0670' ||
+                character in '\u06D6'..'\u06ED' ||
                 character == '\u0640' ||
                 character.isWhitespace()
         }
-        .filter { it.isLetter() }
+        .filter { character ->
+            character in '\u0621'..'\u064A' || character == '\u0671'
+        }
 
     fun classifyRoot(root: String): RootClass {
         val radicals = normalizeRootLetters(root)
