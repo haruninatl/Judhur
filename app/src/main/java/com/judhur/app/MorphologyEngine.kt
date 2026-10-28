@@ -5,7 +5,7 @@ package com.judhur.app
  *
  * This is a teaching aid, not a lexical dictionary or a complete conjugator.
  * It does not determine whether a generated form is an attested word or what
- * that word means. Weak roots and other irregular classes need dedicated rules.
+ * that word means. Weak, hamzated, and doubled roots need dedicated rules.
  */
 internal data class MorphologyPattern(
     val template: String,
@@ -19,6 +19,14 @@ internal data class PatternResult(
     val description: String
 )
 
+internal enum class RootClass {
+    SOUND_TRILITERAL,
+    WEAK,
+    HAMZATED,
+    DOUBLED,
+    NOT_TRILITERAL
+}
+
 internal object MorphologyEngine {
     val starterPatterns = listOf(
         MorphologyPattern("فَعَلَ", "Basic Form I past pattern (one of several vowel patterns)"),
@@ -29,9 +37,33 @@ internal object MorphologyEngine {
         MorphologyPattern("فِعَال", "A noun pattern")
     )
 
+    /**
+     * Keeps radical identity intact. Unlike search normalization, this does not
+     * collapse hamza-bearing letters or alif maqsurah into other letters.
+     */
+    fun normalizeRootLetters(text: String): String = text
+        .filterNot { character ->
+            character in '\u064B'..'\u065F' ||
+                character == '\u0670' ||
+                character == '\u0640' ||
+                character.isWhitespace()
+        }
+        .filter { it.isLetter() }
+
+    fun classifyRoot(root: String): RootClass {
+        val radicals = normalizeRootLetters(root)
+        if (radicals.length != 3) return RootClass.NOT_TRILITERAL
+
+        if (radicals.any { it in "ءأإؤئآ" }) return RootClass.HAMZATED
+        if (radicals.any { it in "اويىٱ" }) return RootClass.WEAK
+        if (radicals[1] == radicals[2]) return RootClass.DOUBLED
+
+        return RootClass.SOUND_TRILITERAL
+    }
+
     fun apply(root: String, pattern: MorphologyPattern): PatternResult? {
-        val radicals = normalizeArabic(root).filter { it.isLetter() }
-        if (radicals.length != 3) return null
+        val radicals = normalizeRootLetters(root)
+        if (classifyRoot(radicals) != RootClass.SOUND_TRILITERAL) return null
 
         val radicalMap = mapOf(
             'ف' to radicals[0],
