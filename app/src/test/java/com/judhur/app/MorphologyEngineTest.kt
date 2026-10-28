@@ -138,4 +138,23 @@ class MorphologyEngineTest {
         assertEquals(4, buildQuranStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
         assertTrue(buildQuranStudyPrompts(emptySet()).isEmpty())
     }
+
+    @Test
+    fun quranWordStudyCreatesMeaningGrammarAndAvailableRootCards() {
+        val prompts = buildQuranWordStudyPrompts(setOf("112:1 · سورة الإخلاص"))
+
+        assertEquals(11, prompts.size)
+        assertEquals(4, prompts.count { it.kind == "QUR'AN WORD MEANING" })
+        assertEquals(4, prompts.count { it.kind == "QUR'AN WORD GRAMMAR" })
+        assertEquals(3, prompts.count { it.kind == "QUR'AN WORD ROOT" })
+        assertTrue(prompts.any { it.question.endsWith("قُلْ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "قول" })
+        assertTrue(prompts.any { it.question.endsWith("هُوَ") && it.kind == "QUR'AN WORD MEANING" && it.answer == "He" })
+        assertFalse(prompts.any { it.question.endsWith("هُوَ") && it.kind == "QUR'AN WORD ROOT" })
+    }
+
+    @Test
+    fun quranWordStudyDoesNotCreateCardsForUnreviewedVerses() {
+        assertTrue(buildQuranWordStudyPrompts(setOf("112:2 · سورة الإخلاص")).isEmpty())
+        assertTrue(buildQuranWordStudyPrompts(emptySet()).isEmpty())
+    }
 }
