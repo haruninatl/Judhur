@@ -21,6 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.security.MessageDigest
 
 private val Purple = Color(0xFF7050A8)
 private val DeepPurple = Color(0xFF4D347B)
@@ -301,6 +302,16 @@ private fun buildStudyPrompts(selectedRoots: List<Root> = roots): List<StudyProm
     }
 }
 
+private fun studyPromptKey(prompt: StudyPrompt): String {
+    val source = "${prompt.kind}|${prompt.question}"
+    val bytes = MessageDigest.getInstance("SHA-256").digest(source.toByteArray(Charsets.UTF_8))
+    return bytes.joinToString("") { "%02x".format(it) }
+}
+
+private fun isPromptDue(prompt: StudyPrompt, prefs: android.content.SharedPreferences, now: Long): Boolean {
+    return prefs.getLong("card_${studyPromptKey(prompt)}_due", 0L) <= now
+}
+
 @Composable
 private fun PracticeScreen() {
     val context = LocalContext.current
@@ -310,6 +321,7 @@ private fun PracticeScreen() {
     val allPrompts = remember { buildStudyPrompts() }
     var sessionSize by remember { mutableIntStateOf(10) }
     var promptMode by remember { mutableStateOf("Mixed") }
+    var dueOnly by remember { mutableStateOf(false) }
     var selectedRootLetters by remember { mutableStateOf(roots.map { it.letters }.toSet()) }
     var session by remember { mutableStateOf(allPrompts.shuffled().take(sessionSize)) }
     var index by remember { mutableIntStateOf(0) }
@@ -379,13 +391,30 @@ private fun PracticeScreen() {
     }
     Spacer(Modifier.height(8.dp))
     val bankPrompts = buildStudyPrompts(roots.filter { it.letters in selectedRootLetters })
-    val selectedPrompts = when (promptMode) {
+    val modePrompts = when (promptMode) {
         "Meaning" -> bankPrompts.filter { it.kind == "MEANING" }
         "Root" -> bankPrompts.filter { it.kind == "ROOT" }
         "Pattern" -> bankPrompts.filter { it.kind == "PATTERN" }
         else -> bankPrompts
     }
-    Text("${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} available prompts", color = Muted, fontSize = 12.sp)
+    val dueCount = modePrompts.count { isPromptDue(it, progressPrefs, System.currentTimeMillis()) }
+    Spacer(Modifier.height(10.dp))
+    Text("REVIEW QUEUE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+    Spacer(Modifier.height(6.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        if (!dueOnly) {
+            Button(onClick = { dueOnly = false }, modifier = Modifier.weight(1f)) { Text("All selected") }
+        } else {
+            OutlinedButton(onClick = { dueOnly = false }, modifier = Modifier.weight(1f)) { Text("All selected") }
+        }
+        if (dueOnly) {
+            Button(onClick = { dueOnly = true }, modifier = Modifier.weight(1f)) { Text("Due now · $dueCount") }
+        } else {
+            OutlinedButton(onClick = { dueOnly = true }, modifier = Modifier.weight(1f)) { Text("Due now · $dueCount") }
+        }
+    }
+    val selectedPrompts = if (dueOnly) modePrompts.filter { isPromptDue(it, progressPrefs, System.currentTimeMillis()) } else modePrompts
+    Text("${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} prompts in this queue", color = Muted, fontSize = 12.sp)
     Spacer(Modifier.height(10.dp))
     Button(
         onClick = {
@@ -436,7 +465,12 @@ private fun PracticeScreen() {
                         OutlinedButton(onClick = {
                             missedCount++
                             lifetimeReviewed++
-                            progressPrefs.edit().putInt("lifetime_reviewed", lifetimeReviewed).apply()
+                            val key = "card_${studyPromptKey(item)}"
+                            progressPrefs.edit()
+                                .putInt("lifetime_reviewed", lifetimeReviewed)
+                                .putInt("${key}_interval", 0)
+                                .putLong("${key}_due", System.currentTimeMillis() + 10L * 60L * 1000L)
+                                .apply()
                             index++
                             revealed = false
                         }) { Text("Review again") }
@@ -444,9 +478,14 @@ private fun PracticeScreen() {
                             knownCount++
                             lifetimeReviewed++
                             lifetimeRemembered++
+                            val key = "card_${studyPromptKey(item)}"
+                            val previousInterval = progressPrefs.getInt("${key}_interval", 0)
+                            val nextInterval = if (previousInterval <= 0) 1 else (previousInterval * 2).coerceAtMost(60)
                             progressPrefs.edit()
                                 .putInt("lifetime_reviewed", lifetimeReviewed)
                                 .putInt("lifetime_remembered", lifetimeRemembered)
+                                .putInt("${key}_interval", nextInterval)
+                                .putLong("${key}_due", System.currentTimeMillis() + nextInterval.toLong() * 24L * 60L * 60L * 1000L)
                                 .apply()
                             index++
                             revealed = false
@@ -461,5 +500,5 @@ private fun PracticeScreen() {
         }
     }
     Spacer(Modifier.height(10.dp))
-    Text("Your all-time review totals are saved on this device. Scheduled reviews and verse-based sessions are planned next.", color = Muted, fontSize = 12.sp)
+    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Verse-based sessions are planned next.", color = Muted, fontSize = 12.sp)
 }
