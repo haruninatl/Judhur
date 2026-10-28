@@ -13,7 +13,7 @@ class MorphologyEngineTest {
 
     @Test
     fun normalizeArabicNormalizesAlifVariantsAndMaqsura() {
-        assertEquals("ايمان", normalizeArabic("إيمانى"))
+        assertEquals("ايماني", normalizeArabic("إيمانى"))
         assertEquals("القران", normalizeArabic("ٱلْقُرْآن"))
     }
 
