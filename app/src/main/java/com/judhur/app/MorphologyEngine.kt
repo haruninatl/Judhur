@@ -27,6 +27,27 @@ internal enum class RootClass {
     NOT_TRILITERAL
 }
 
+/** A root may have more than one feature, such as both weak and hamzated. */
+internal data class RootAnalysis(
+    val root: String,
+    val isTriliteral: Boolean,
+    val hasHamza: Boolean,
+    val hasWeakRadical: Boolean,
+    val isDoubled: Boolean,
+    val primaryClass: RootClass
+) {
+    val features: List<String>
+        get() = buildList {
+            if (hasHamza) add("Hamzated")
+            if (hasWeakRadical) add("Weak radical")
+            if (isDoubled) add("Doubled")
+            if (isTriliteral && isSound) add("No special feature detected")
+        }
+
+    private val isSound: Boolean
+        get() = !hasHamza && !hasWeakRadical && !isDoubled
+}
+
 internal object MorphologyEngine {
     val starterPatterns = listOf(
         MorphologyPattern("فَعَلَ", "Basic Form I past pattern (one of several vowel patterns)"),
@@ -56,20 +77,46 @@ internal object MorphologyEngine {
             character in '\u0621'..'\u064A' || character == '\u0671'
         }
 
-    fun classifyRoot(root: String): RootClass {
+    fun analyzeRoot(root: String): RootAnalysis {
         val radicals = normalizeRootLetters(root)
-        if (radicals.length != 3) return RootClass.NOT_TRILITERAL
+        val isTriliteral = radicals.length == 3
+        if (!isTriliteral) {
+            return RootAnalysis(
+                root = radicals,
+                isTriliteral = false,
+                hasHamza = false,
+                hasWeakRadical = false,
+                isDoubled = false,
+                primaryClass = RootClass.NOT_TRILITERAL
+            )
+        }
 
-        if (radicals.any { it in "ءأإؤئآ" }) return RootClass.HAMZATED
-        if (radicals.any { it in "اويىٱ" }) return RootClass.WEAK
-        if (radicals[1] == radicals[2]) return RootClass.DOUBLED
+        val hasHamza = radicals.any { it in "ءأإؤئآ" }
+        val hasWeakRadical = radicals.any { it in "اويىٱ" }
+        val isDoubled = radicals[1] == radicals[2]
+        val primaryClass = when {
+            hasHamza -> RootClass.HAMZATED
+            hasWeakRadical -> RootClass.WEAK
+            isDoubled -> RootClass.DOUBLED
+            else -> RootClass.SOUND_TRILITERAL
+        }
 
-        return RootClass.SOUND_TRILITERAL
+        return RootAnalysis(
+            root = radicals,
+            isTriliteral = true,
+            hasHamza = hasHamza,
+            hasWeakRadical = hasWeakRadical,
+            isDoubled = isDoubled,
+            primaryClass = primaryClass
+        )
     }
 
+    fun classifyRoot(root: String): RootClass = analyzeRoot(root).primaryClass
+
     fun apply(root: String, pattern: MorphologyPattern): PatternResult? {
-        val radicals = normalizeRootLetters(root)
-        if (classifyRoot(radicals) != RootClass.SOUND_TRILITERAL) return null
+        val analysis = analyzeRoot(root)
+        val radicals = analysis.root
+        if (analysis.primaryClass != RootClass.SOUND_TRILITERAL) return null
 
         val radicalMap = mapOf(
             'ف' to radicals[0],
