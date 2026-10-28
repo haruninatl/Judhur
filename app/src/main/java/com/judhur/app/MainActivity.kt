@@ -282,36 +282,115 @@ private fun InfoCard(message: String) {
     }
 }
 
+private data class StudyPrompt(
+    val kind: String,
+    val question: String,
+    val answer: String,
+    val detail: String
+)
+
+private fun buildStudyPrompts(): List<StudyPrompt> = roots.flatMap { root ->
+    root.words.flatMap { word ->
+        listOf(
+            StudyPrompt("ROOT", word.arabic, root.letters, word.meaning),
+            StudyPrompt("MEANING", word.arabic, word.meaning, "Root: ${root.letters}"),
+            StudyPrompt("PATTERN", word.arabic, word.pattern, word.meaning)
+        )
+    }
+}
+
 @Composable
 private fun PracticeScreen() {
+    val allPrompts = remember { buildStudyPrompts() }
+    var sessionSize by remember { mutableIntStateOf(10) }
+    var session by remember { mutableStateOf(allPrompts.take(sessionSize)) }
     var index by remember { mutableIntStateOf(0) }
     var revealed by remember { mutableStateOf(false) }
-    val items = listOf(
-        Triple("كَاتِب", "ك ت ب", "Writer — related to writing"),
-        Triple("مَدْرُوس", "د ر س", "Studied — passive participle"),
-        Triple("عِلْم", "ع ل م", "Knowledge")
-    )
-    val item = items[index]
-    Text("PRACTICE", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
+    var knownCount by remember { mutableIntStateOf(0) }
+    var missedCount by remember { mutableIntStateOf(0) }
+    val item = session[index.coerceIn(0, session.lastIndex)]
+
+    Text("MEMORIZATION", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
     Spacer(Modifier.height(8.dp))
-    Text("Build recognition, one root at a time", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+    Text("Learn by retrieving, not just rereading", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+    Spacer(Modifier.height(6.dp))
+    Text("A word bank can train vocabulary, roots, and patterns together. Choose a session size, try to answer before revealing, then record how it went.", color = Muted, fontSize = 14.sp)
     Spacer(Modifier.height(14.dp))
+
+    Text("SESSION SIZE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+    Spacer(Modifier.height(6.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(10, 20, 30).forEach { size ->
+            OutlinedButton(
+                onClick = {
+                    sessionSize = size
+                    session = allPrompts.take(size.coerceAtMost(allPrompts.size))
+                    index = 0
+                    revealed = false
+                    knownCount = 0
+                    missedCount = 0
+                },
+                border = BorderStroke(1.dp, if (sessionSize == size) Purple else PalePurple),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = if (sessionSize == size) Purple else Muted)
+            ) { Text("$size prompts") }
+        }
+    }
+    Spacer(Modifier.height(8.dp))
+    Text("The starter bank currently supports ${allPrompts.size} prompts across its example words. More verified vocabulary and Qur'anic passages can be added to expand it.", color = Muted, fontSize = 12.sp)
+    Spacer(Modifier.height(14.dp))
+
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(16.dp)) {
         Column(Modifier.fillMaxWidth().padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("WHAT ROOT DO YOU SEE?", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(16.dp))
-            Text(item.first, color = DeepPurple, fontSize = 38.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(12.dp))
-            if (revealed) {
-                Text(item.second, color = Purple, fontSize = 25.sp, fontWeight = FontWeight.Bold)
-                Text(item.third, color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center)
+            if (index >= session.size) {
+                Text("SESSION COMPLETE", color = Purple, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Spacer(Modifier.height(16.dp))
+                Text("أحسنت", color = DeepPurple, fontSize = 34.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(12.dp))
+                Text("Remembered: $knownCount", color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text("Needs review: $missedCount", color = Muted, fontSize = 14.sp)
+                Spacer(Modifier.height(18.dp))
+                Button(onClick = {
+                    index = 0
+                    revealed = false
+                    knownCount = 0
+                    missedCount = 0
+                }) { Text("Review this session again") }
             } else {
-                Text("Think about the root letters.", color = Muted, fontSize = 14.sp)
-            }
-            Spacer(Modifier.height(18.dp))
-            Button(onClick = { if (revealed) index = (index + 1) % items.size; revealed = !revealed }) {
-                Text(if (revealed) "Next word" else "Reveal answer")
+                Text("PROMPT ${index + 1} OF ${session.size}", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                Text(item.kind, color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                Spacer(Modifier.height(16.dp))
+                Text(item.question, color = DeepPurple, fontSize = 38.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(12.dp))
+                if (revealed) {
+                    Divider(color = PalePurple)
+                    Spacer(Modifier.height(14.dp))
+                    Text(item.answer, color = Ink, fontSize = 23.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(6.dp))
+                    Text(item.detail, color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(18.dp))
+                    Text("How well did you recall it?", color = Muted, fontSize = 13.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedButton(onClick = {
+                            missedCount++
+                            index++
+                            revealed = false
+                        }) { Text("Review again") }
+                        Button(onClick = {
+                            knownCount++
+                            index++
+                            revealed = false
+                        }) { Text("Remembered") }
+                    }
+                } else {
+                    Text("Try to recall the ${item.kind.lowercase()} before revealing the answer.", color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(18.dp))
+                    Button(onClick = { revealed = true }) { Text("Reveal answer") }
+                }
             }
         }
     }
+    Spacer(Modifier.height(10.dp))
+    Text("Progress is tracked for this session only for now. Persistent review history and spaced scheduling will come after the study flow is tested.", color = Muted, fontSize = 12.sp)
 }
