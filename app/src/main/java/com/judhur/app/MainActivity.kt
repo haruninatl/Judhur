@@ -382,7 +382,7 @@ private fun PracticeScreen() {
         },
         enabled = selectedPrompts.isNotEmpty(),
         modifier = Modifier.fillMaxWidth()
-    ) { Text("Start selected word bank") }
+    ) { Text("Start session · ${sessionSize.coerceAtMost(selectedPrompts.size)} prompts") }
     Spacer(Modifier.height(14.dp))
 
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(16.dp)) {
