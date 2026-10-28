@@ -290,7 +290,7 @@ private data class StudyPrompt(
     val detail: String
 )
 
-private fun buildStudyPrompts(): List<StudyPrompt> = roots.flatMap { root ->
+private fun buildStudyPrompts(selectedRoots: List<Root> = roots): List<StudyPrompt> = selectedRoots.flatMap { root ->
     root.words.flatMap { word ->
         listOf(
             StudyPrompt("ROOT", word.arabic, root.letters, word.meaning),
@@ -304,7 +304,8 @@ private fun buildStudyPrompts(): List<StudyPrompt> = roots.flatMap { root ->
 private fun PracticeScreen() {
     val allPrompts = remember { buildStudyPrompts() }
     var sessionSize by remember { mutableIntStateOf(10) }
-    var session by remember { mutableStateOf(allPrompts.take(sessionSize)) }
+    var selectedRootLetters by remember { mutableStateOf(roots.map { it.letters }.toSet()) }
+    var session by remember { mutableStateOf(allPrompts.shuffled().take(sessionSize)) }
     var index by remember { mutableIntStateOf(0) }
     var revealed by remember { mutableStateOf(false) }
     var knownCount by remember { mutableIntStateOf(0) }
@@ -318,26 +319,50 @@ private fun PracticeScreen() {
     Text("A word bank can train vocabulary, roots, and patterns together. Choose a session size, try to answer before revealing, then record how it went.", color = Muted, fontSize = 14.sp)
     Spacer(Modifier.height(14.dp))
 
+    Text("CHOOSE YOUR WORD BANK", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+    Spacer(Modifier.height(4.dp))
+    Text("Select the root groups you want to study. Each selected word can prompt you for its root, meaning, and pattern.", color = Muted, fontSize = 13.sp)
+    Spacer(Modifier.height(6.dp))
+    roots.forEach { root ->
+        Row(Modifier.fillMaxWidth().clickable {
+            selectedRootLetters = if (root.letters in selectedRootLetters) selectedRootLetters - root.letters else selectedRootLetters + root.letters
+        }.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(checked = root.letters in selectedRootLetters, onCheckedChange = { checked ->
+                selectedRootLetters = if (checked) selectedRootLetters + root.letters else selectedRootLetters - root.letters
+            })
+            Column(Modifier.weight(1f)) {
+                Text("${root.letters}  ·  ${root.gloss}", color = Ink, fontWeight = FontWeight.SemiBold)
+                Text("${root.words.size} example words", color = Muted, fontSize = 12.sp)
+            }
+        }
+    }
+    Spacer(Modifier.height(10.dp))
     Text("SESSION SIZE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(10, 20, 30).forEach { size ->
             OutlinedButton(
-                onClick = {
-                    sessionSize = size
-                    session = allPrompts.take(size.coerceAtMost(allPrompts.size))
-                    index = 0
-                    revealed = false
-                    knownCount = 0
-                    missedCount = 0
-                },
+                onClick = { sessionSize = size },
                 border = BorderStroke(1.dp, if (sessionSize == size) Purple else PalePurple),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = if (sessionSize == size) Purple else Muted)
             ) { Text("$size prompts") }
         }
     }
     Spacer(Modifier.height(8.dp))
-    Text("The starter bank currently supports ${allPrompts.size} prompts across its example words. More verified vocabulary and Qur'anic passages can be added to expand it.", color = Muted, fontSize = 12.sp)
+    val selectedPrompts = buildStudyPrompts(roots.filter { it.letters in selectedRootLetters }).shuffled()
+    Text("${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} available prompts", color = Muted, fontSize = 12.sp)
+    Spacer(Modifier.height(10.dp))
+    Button(
+        onClick = {
+            session = selectedPrompts.take(sessionSize.coerceAtMost(selectedPrompts.size))
+            index = 0
+            revealed = false
+            knownCount = 0
+            missedCount = 0
+        },
+        enabled = selectedPrompts.isNotEmpty(),
+        modifier = Modifier.fillMaxWidth()
+    ) { Text("Start selected word bank") }
     Spacer(Modifier.height(14.dp))
 
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(16.dp)) {
