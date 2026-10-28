@@ -17,7 +17,7 @@ internal val starterQuranVerses = listOf(
     QuranVerse("112:1 · سورة الإخلاص", "قُلْ هُوَ ٱللَّهُ أَحَدٌ"),
     QuranVerse("112:2 · سورة الإخلاص", "ٱللَّهُ ٱلصَّمَدُ"),
     QuranVerse("112:3 · سورة الإخلاص", "لَمْ يَلِدْ وَلَمْ يُولَدْ"),
-    QuranVerse("112:4 · سورة الإخلاص", "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ")
+    QuranVerse("112:4 · سورة الإخلاص", "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ")
 )
 
 internal fun buildQuranStudyPrompts(selectedReferences: Set<String>): List<StudyPrompt> =
