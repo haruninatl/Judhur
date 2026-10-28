@@ -111,10 +111,18 @@ private fun HomeScreen() {
                     Spacer(Modifier.height(8.dp))
                     Text("Patterns (أوزان) help describe how root letters are shaped into words. They are useful guides, not automatic translations.", color = Muted, fontSize = 14.sp)
                     Spacer(Modifier.height(14.dp))
-                    PatternCard("فَعَلَ", "Basic past-tense verb", "كَتَبَ · دَرَسَ")
-                    PatternCard("فَاعِل", "Often an active participle", "كَاتِب · دَارِس")
-                    PatternCard("مَفْعُول", "Often a passive participle", "مَكْتُوب · مَدْرُوس")
-                    PatternCard("فِعَال", "A noun pattern", "كِتَاب")
+                    Text("TEMPLATE EXPLORER", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Text("These are template-generated forms, not a guarantee that every form is an attested word or has a predictable meaning.", color = Muted, fontSize = 13.sp)
+                    Spacer(Modifier.height(12.dp))
+                    roots.forEach { root ->
+                        Text(root.letters + "  ·  " + root.gloss, color = DeepPurple, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(6.dp))
+                        MorphologyEngine.generateStarterForms(root.letters).forEach { result ->
+                            PatternCard(result.form, result.description, "Root: ${root.letters}   ·   Pattern: ${result.template}")
+                        }
+                        Spacer(Modifier.height(8.dp))
+                    }
                 }
                 else -> PracticeScreen()
             }
