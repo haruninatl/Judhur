@@ -481,7 +481,7 @@ private fun PracticeScreen() {
     Text(if (studySource == "Quran") "${selectedVerseReferences.size} verses selected · ${selectedPrompts.size} prompts in this queue" else "${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} prompts in this queue", color = Muted, fontSize = 12.sp)
     if (studySource == "Quran" && quranStudyMode == "Word study") {
         Spacer(Modifier.height(4.dp))
-        Text("Reviewed word entries currently cover 112:1. Other selected verses will contribute cards as their words are checked and added.", color = Muted, fontSize = 12.sp)
+        Text("Reviewed word entries currently cover all four verses of Surah Al-Ikhlas (112:1–4).", color = Muted, fontSize = 12.sp)
     }
     Spacer(Modifier.height(10.dp))
     Button(
@@ -568,5 +568,5 @@ private fun PracticeScreen() {
         }
     }
     Spacer(Modifier.height(10.dp))
-    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Qur'an study currently includes verse recall for 112:1–4 and curated word study for 112:1.", color = Muted, fontSize = 12.sp)
+    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Qur'an study currently includes verse recall and curated word study for Surah Al-Ikhlas (112:1–4).", color = Muted, fontSize = 12.sp)
 }
