@@ -99,7 +99,7 @@ internal val starterQuranWordStudy = listOf(
     QuranWordStudyEntry(
         reference = "112:4 · سورة الإخلاص",
         arabic = "يَكُنْ",
-        gloss = "He be",
+        gloss = "Is",
         root = "كون",
         grammar = "فعل مضارع مجزوم؛ للغائب المفرد المذكر"
     ),
