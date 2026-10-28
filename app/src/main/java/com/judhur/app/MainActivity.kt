@@ -198,6 +198,27 @@ private fun RootClassResult(input: String) {
                 Spacer(Modifier.height(4.dp))
                 Text("Weak subtype is a spelling-based study hint, not a complete grammatical diagnosis.", color = Muted, fontSize = 11.sp)
             }
+            val hollowExamples = MorphologyEngine.hollowExamples(analysis.root)
+            if (hollowExamples.isNotEmpty()) {
+                Spacer(Modifier.height(12.dp))
+                Divider(color = PalePurple)
+                Spacer(Modifier.height(10.dp))
+                Text("CURATED HOLLOW-ROOT EXAMPLES", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Spacer(Modifier.height(4.dp))
+                Text("Reviewed examples for this root—not forms inferred automatically from a template.", color = Muted, fontSize = 12.sp)
+                hollowExamples.forEach { example ->
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(example.form, color = DeepPurple, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                            Text(example.note, color = Muted, fontSize = 12.sp)
+                        }
+                        Text(example.label, color = Ink, fontSize = 12.sp)
+                    }
+                }
+            }
         }
     }
 }
