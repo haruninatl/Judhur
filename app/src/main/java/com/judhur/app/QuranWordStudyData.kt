@@ -45,6 +45,84 @@ internal val starterQuranWordStudy = listOf(
         root = "أحد",
         grammar = "اسم نكرة مذكر مرفوع"
     )
+    ,
+    QuranWordStudyEntry(
+        reference = "112:2 · سورة الإخلاص",
+        arabic = "ٱللَّهُ",
+        gloss = "Allah",
+        root = "أله",
+        grammar = "اسم الجلالة؛ اسم علم مرفوع"
+    ),
+    QuranWordStudyEntry(
+        reference = "112:2 · سورة الإخلاص",
+        arabic = "ٱلصَّمَدُ",
+        gloss = "The Eternal Refuge",
+        root = "صمد",
+        grammar = "اسم معرف؛ مرفوع"
+    ),
+    QuranWordStudyEntry(
+        reference = "112:3 · سورة الإخلاص",
+        arabic = "لَمْ",
+        gloss = "Not",
+        root = null,
+        grammar = "حرف نفي وجزم"
+    ),
+    QuranWordStudyEntry(
+        reference = "112:3 · سورة الإخلاص",
+        arabic = "يَلِدْ",
+        gloss = "He begets",
+        root = "ولد",
+        grammar = "فعل مضارع مجزوم؛ معلوم؛ للغائب المفرد المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "112:3 · سورة الإخلاص",
+        arabic = "وَلَمْ",
+        gloss = "And not",
+        root = null,
+        grammar = "واو عطف + حرف نفي وجزم"
+    ),
+    QuranWordStudyEntry(
+        reference = "112:3 · سورة الإخلاص",
+        arabic = "يُولَدْ",
+        gloss = "He is born",
+        root = "ولد",
+        grammar = "فعل مضارع مبني للمجهول مجزوم؛ للغائب المفرد المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "112:4 · سورة الإخلاص",
+        arabic = "وَلَمْ",
+        gloss = "And not",
+        root = null,
+        grammar = "واو عطف + حرف نفي"
+    ),
+    QuranWordStudyEntry(
+        reference = "112:4 · سورة الإخلاص",
+        arabic = "يَكُنْ",
+        gloss = "He be",
+        root = "كون",
+        grammar = "فعل مضارع مجزوم؛ للغائب المفرد المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "112:4 · سورة الإخلاص",
+        arabic = "لَهُۥ",
+        gloss = "For Him",
+        root = null,
+        grammar = "لام جر + ضمير متصل للغائب المفرد المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "112:4 · سورة الإخلاص",
+        arabic = "كُفُوًا",
+        gloss = "An equal",
+        root = "كفأ",
+        grammar = "اسم نكرة مذكر منصوب"
+    ),
+    QuranWordStudyEntry(
+        reference = "112:4 · سورة الإخلاص",
+        arabic = "أَحَدٌۢ",
+        gloss = "Anyone",
+        root = "أحد",
+        grammar = "اسم نكرة مذكر مرفوع"
+    )
 )
 
 /**
