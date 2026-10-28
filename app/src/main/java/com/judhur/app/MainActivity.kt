@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -302,6 +303,10 @@ private fun buildStudyPrompts(selectedRoots: List<Root> = roots): List<StudyProm
 
 @Composable
 private fun PracticeScreen() {
+    val context = LocalContext.current
+    val progressPrefs = remember { context.getSharedPreferences("judhur_study_progress", android.content.Context.MODE_PRIVATE) }
+    var lifetimeReviewed by remember { mutableIntStateOf(progressPrefs.getInt("lifetime_reviewed", 0)) }
+    var lifetimeRemembered by remember { mutableIntStateOf(progressPrefs.getInt("lifetime_remembered", 0)) }
     val allPrompts = remember { buildStudyPrompts() }
     var sessionSize by remember { mutableIntStateOf(10) }
     var promptMode by remember { mutableStateOf("Mixed") }
@@ -316,6 +321,16 @@ private fun PracticeScreen() {
     Text("MEMORIZATION", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
     Spacer(Modifier.height(8.dp))
     Text("Learn by retrieving, not just rereading", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+    Spacer(Modifier.height(6.dp))
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = PalePurple), shape = RoundedCornerShape(12.dp)) {
+        Row(Modifier.fillMaxWidth().padding(14.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Column {
+                Text("ALL-TIME PROGRESS", color = DeepPurple, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Text("$lifetimeRemembered remembered · $lifetimeReviewed reviewed", color = Ink, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Text(if (lifetimeReviewed == 0) "Begin today" else "${(100 * lifetimeRemembered / lifetimeReviewed.coerceAtLeast(1))}%", color = DeepPurple, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        }
+    }
     Spacer(Modifier.height(6.dp))
     Text("A word bank can train vocabulary, roots, and patterns together. Choose a session size, try to answer before revealing, then record how it went.", color = Muted, fontSize = 14.sp)
     Spacer(Modifier.height(14.dp))
@@ -420,11 +435,19 @@ private fun PracticeScreen() {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedButton(onClick = {
                             missedCount++
+                            lifetimeReviewed++
+                            progressPrefs.edit().putInt("lifetime_reviewed", lifetimeReviewed).apply()
                             index++
                             revealed = false
                         }) { Text("Review again") }
                         Button(onClick = {
                             knownCount++
+                            lifetimeReviewed++
+                            lifetimeRemembered++
+                            progressPrefs.edit()
+                                .putInt("lifetime_reviewed", lifetimeReviewed)
+                                .putInt("lifetime_remembered", lifetimeRemembered)
+                                .apply()
                             index++
                             revealed = false
                         }) { Text("Remembered") }
@@ -438,5 +461,5 @@ private fun PracticeScreen() {
         }
     }
     Spacer(Modifier.height(10.dp))
-    Text("Progress is tracked for this session only for now. Persistent review history and spaced scheduling will come after the study flow is tested.", color = Muted, fontSize = 12.sp)
+    Text("Your all-time review totals are saved on this device. Scheduled reviews and verse-based sessions are planned next.", color = Muted, fontSize = 12.sp)
 }
