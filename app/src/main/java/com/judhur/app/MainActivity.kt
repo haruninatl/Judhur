@@ -322,6 +322,7 @@ private fun PracticeScreen() {
     var sessionSize by remember { mutableIntStateOf(10) }
     var promptMode by remember { mutableStateOf("Mixed") }
     var studySource by remember { mutableStateOf("Word bank") }
+    var quranStudyMode by remember { mutableStateOf("Verse recall") }
     var selectedVerseReferences by remember { mutableStateOf(starterQuranVerses.map { it.reference }.toSet()) }
     var dueOnly by remember { mutableStateOf(false) }
     var selectedRootLetters by remember { mutableStateOf(roots.map { it.letters }.toSet()) }
@@ -398,9 +399,24 @@ private fun PracticeScreen() {
         Spacer(Modifier.height(10.dp))
     
     } else {
+        Text("QUR'AN STUDY MODE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            if (quranStudyMode == "Verse recall") {
+                Button(onClick = { quranStudyMode = "Verse recall" }, modifier = Modifier.weight(1f)) { Text("Verse recall") }
+            } else {
+                OutlinedButton(onClick = { quranStudyMode = "Verse recall" }, modifier = Modifier.weight(1f)) { Text("Verse recall") }
+            }
+            if (quranStudyMode == "Word study") {
+                Button(onClick = { quranStudyMode = "Word study" }, modifier = Modifier.weight(1f)) { Text("Word study") }
+            } else {
+                OutlinedButton(onClick = { quranStudyMode = "Word study" }, modifier = Modifier.weight(1f)) { Text("Word study") }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
         Text("SELECT VERSES · SURAH AL-IKHLAS", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
         Spacer(Modifier.height(4.dp))
-        Text("Choose the verses you want to recite from memory. The verse text is revealed only during the review card.", color = Muted, fontSize = 13.sp)
+        Text(if (quranStudyMode == "Verse recall") "Choose verses to recite from memory. The full verse is revealed on the review card." else "Choose verses to study word by word. Each card asks for a short gloss, a curated root where available, or a grammar note.", color = Muted, fontSize = 13.sp)
         Spacer(Modifier.height(6.dp))
         starterQuranVerses.forEach { verse ->
             Row(
@@ -435,7 +451,8 @@ private fun PracticeScreen() {
     Spacer(Modifier.height(8.dp))
     val bankPrompts = buildStudyPrompts(roots.filter { it.letters in selectedRootLetters })
     val modePrompts = if (studySource == "Quran") {
-        buildQuranStudyPrompts(selectedVerseReferences)
+        if (quranStudyMode == "Word study") buildQuranWordStudyPrompts(selectedVerseReferences)
+        else buildQuranStudyPrompts(selectedVerseReferences)
     } else {
         when (promptMode) {
             "Meaning" -> bankPrompts.filter { it.kind == "MEANING" }
@@ -462,6 +479,10 @@ private fun PracticeScreen() {
     }
     val selectedPrompts = if (dueOnly) modePrompts.filter { isPromptDue(it, progressPrefs, System.currentTimeMillis()) } else modePrompts
     Text(if (studySource == "Quran") "${selectedVerseReferences.size} verses selected · ${selectedPrompts.size} prompts in this queue" else "${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} prompts in this queue", color = Muted, fontSize = 12.sp)
+    if (studySource == "Quran" && quranStudyMode == "Word study") {
+        Spacer(Modifier.height(4.dp))
+        Text("Reviewed word entries currently cover 112:1. Other selected verses will contribute cards as their words are checked and added.", color = Muted, fontSize = 12.sp)
+    }
     Spacer(Modifier.height(10.dp))
     Button(
         onClick = {
@@ -547,5 +568,5 @@ private fun PracticeScreen() {
         }
     }
     Spacer(Modifier.height(10.dp))
-    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Quran mode currently supports verse recall from the reviewed starter passage.", color = Muted, fontSize = 12.sp)
+    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Qur'an study currently includes verse recall for 112:1–4 and curated word study for 112:1.", color = Muted, fontSize = 12.sp)
 }
