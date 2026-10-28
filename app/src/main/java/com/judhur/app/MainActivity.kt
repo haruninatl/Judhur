@@ -304,6 +304,7 @@ private fun buildStudyPrompts(selectedRoots: List<Root> = roots): List<StudyProm
 private fun PracticeScreen() {
     val allPrompts = remember { buildStudyPrompts() }
     var sessionSize by remember { mutableIntStateOf(10) }
+    var promptMode by remember { mutableStateOf("Mixed") }
     var selectedRootLetters by remember { mutableStateOf(roots.map { it.letters }.toSet()) }
     var session by remember { mutableStateOf(allPrompts.shuffled().take(sessionSize)) }
     var index by remember { mutableIntStateOf(0) }
@@ -337,6 +338,19 @@ private fun PracticeScreen() {
         }
     }
     Spacer(Modifier.height(10.dp))
+    Text("WHAT DO YOU WANT TO RECALL?", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+    Spacer(Modifier.height(6.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+        listOf("Mixed", "Meaning", "Root", "Pattern").forEach { mode ->
+            val active = promptMode == mode
+            if (active) {
+                Button(onClick = { promptMode = mode }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)) { Text(mode, fontSize = 12.sp) }
+            } else {
+                OutlinedButton(onClick = { promptMode = mode }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)) { Text(mode, fontSize = 12.sp) }
+            }
+        }
+    }
+    Spacer(Modifier.height(10.dp))
     Text("SESSION SIZE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -349,12 +363,18 @@ private fun PracticeScreen() {
         }
     }
     Spacer(Modifier.height(8.dp))
-    val selectedPrompts = buildStudyPrompts(roots.filter { it.letters in selectedRootLetters }).shuffled()
+    val bankPrompts = buildStudyPrompts(roots.filter { it.letters in selectedRootLetters })
+    val selectedPrompts = when (promptMode) {
+        "Meaning" -> bankPrompts.filter { it.kind == "MEANING" }
+        "Root" -> bankPrompts.filter { it.kind == "ROOT" }
+        "Pattern" -> bankPrompts.filter { it.kind == "PATTERN" }
+        else -> bankPrompts
+    }
     Text("${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} available prompts", color = Muted, fontSize = 12.sp)
     Spacer(Modifier.height(10.dp))
     Button(
         onClick = {
-            session = selectedPrompts.take(sessionSize.coerceAtMost(selectedPrompts.size))
+            session = selectedPrompts.shuffled().take(sessionSize.coerceAtMost(selectedPrompts.size))
             index = 0
             revealed = false
             knownCount = 0
