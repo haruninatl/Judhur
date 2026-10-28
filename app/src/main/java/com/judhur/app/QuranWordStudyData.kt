@@ -51,7 +51,7 @@ internal val starterQuranWordStudy = listOf(
         reference = "112:2 · سورة الإخلاص",
         arabic = "ٱللَّهُ",
         gloss = "Allah",
-        root = "أله",
+        root = null,
         grammar = "اسم الجلالة؛ اسم علم مرفوع"
     ),
     QuranWordStudyEntry(
