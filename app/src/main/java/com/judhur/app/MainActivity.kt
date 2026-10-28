@@ -285,7 +285,7 @@ private fun InfoCard(message: String) {
     }
 }
 
-private data class StudyPrompt(
+internal data class StudyPrompt(
     val kind: String,
     val question: String,
     val answer: String,
@@ -321,6 +321,8 @@ private fun PracticeScreen() {
     val allPrompts = remember { buildStudyPrompts() }
     var sessionSize by remember { mutableIntStateOf(10) }
     var promptMode by remember { mutableStateOf("Mixed") }
+    var studySource by remember { mutableStateOf("Word bank") }
+    var selectedVerseReferences by remember { mutableStateOf(starterQuranVerses.map { it.reference }.toSet()) }
     var dueOnly by remember { mutableStateOf(false) }
     var selectedRootLetters by remember { mutableStateOf(roots.map { it.letters }.toSet()) }
     var session by remember { mutableStateOf(allPrompts.shuffled().take(sessionSize)) }
@@ -347,37 +349,78 @@ private fun PracticeScreen() {
     Text("A word bank can train vocabulary, roots, and patterns together. Choose a session size, try to answer before revealing, then record how it went.", color = Muted, fontSize = 14.sp)
     Spacer(Modifier.height(14.dp))
 
-    Text("CHOOSE YOUR WORD BANK", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-    Spacer(Modifier.height(4.dp))
-    Text("Select the root groups you want to study. Each selected word can prompt you for its root, meaning, and pattern.", color = Muted, fontSize = 13.sp)
+    Text("STUDY SOURCE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
     Spacer(Modifier.height(6.dp))
-    roots.forEach { root ->
-        Row(Modifier.fillMaxWidth().clickable {
-            selectedRootLetters = if (root.letters in selectedRootLetters) selectedRootLetters - root.letters else selectedRootLetters + root.letters
-        }.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(checked = root.letters in selectedRootLetters, onCheckedChange = { checked ->
-                selectedRootLetters = if (checked) selectedRootLetters + root.letters else selectedRootLetters - root.letters
-            })
-            Column(Modifier.weight(1f)) {
-                Text("${root.letters}  ·  ${root.gloss}", color = Ink, fontWeight = FontWeight.SemiBold)
-                Text("${root.words.size} example words", color = Muted, fontSize = 12.sp)
-            }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        if (studySource == "Word bank") {
+            Button(onClick = { studySource = "Word bank"; dueOnly = false; session = allPrompts.shuffled().take(sessionSize); index = 0; revealed = false }, modifier = Modifier.weight(1f)) { Text("Word bank") }
+        } else {
+            OutlinedButton(onClick = { studySource = "Word bank"; dueOnly = false; session = allPrompts.shuffled().take(sessionSize); index = 0; revealed = false }, modifier = Modifier.weight(1f)) { Text("Word bank") }
+        }
+        if (studySource == "Quran") {
+            Button(onClick = { studySource = "Quran"; dueOnly = false; session = buildQuranStudyPrompts(selectedVerseReferences); index = 0; revealed = false }, modifier = Modifier.weight(1f)) { Text("Qur'an verses") }
+        } else {
+            OutlinedButton(onClick = { studySource = "Quran"; dueOnly = false; session = buildQuranStudyPrompts(selectedVerseReferences); index = 0; revealed = false }, modifier = Modifier.weight(1f)) { Text("Qur'an verses") }
         }
     }
     Spacer(Modifier.height(10.dp))
-    Text("WHAT DO YOU WANT TO RECALL?", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-    Spacer(Modifier.height(6.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-        listOf("Mixed", "Meaning", "Root", "Pattern").forEach { mode ->
-            val active = promptMode == mode
-            if (active) {
-                Button(onClick = { promptMode = mode }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)) { Text(mode, fontSize = 12.sp) }
-            } else {
-                OutlinedButton(onClick = { promptMode = mode }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)) { Text(mode, fontSize = 12.sp) }
+    if (studySource == "Word bank") {
+        Text("CHOOSE YOUR WORD BANK", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Spacer(Modifier.height(4.dp))
+        Text("Select the root groups you want to study. Each selected word can prompt you for its root, meaning, and pattern.", color = Muted, fontSize = 13.sp)
+        Spacer(Modifier.height(6.dp))
+        roots.forEach { root ->
+            Row(Modifier.fillMaxWidth().clickable {
+                selectedRootLetters = if (root.letters in selectedRootLetters) selectedRootLetters - root.letters else selectedRootLetters + root.letters
+            }.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(checked = root.letters in selectedRootLetters, onCheckedChange = { checked ->
+                    selectedRootLetters = if (checked) selectedRootLetters + root.letters else selectedRootLetters - root.letters
+                })
+                Column(Modifier.weight(1f)) {
+                    Text("${root.letters}  ·  ${root.gloss}", color = Ink, fontWeight = FontWeight.SemiBold)
+                    Text("${root.words.size} example words", color = Muted, fontSize = 12.sp)
+                }
             }
         }
+        Spacer(Modifier.height(10.dp))
+        Text("WHAT DO YOU WANT TO RECALL?", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+            listOf("Mixed", "Meaning", "Root", "Pattern").forEach { mode ->
+                val active = promptMode == mode
+                if (active) {
+                    Button(onClick = { promptMode = mode }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)) { Text(mode, fontSize = 12.sp) }
+                } else {
+                    OutlinedButton(onClick = { promptMode = mode }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)) { Text(mode, fontSize = 12.sp) }
+                }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+    
+    } else {
+        Text("SELECT VERSES · SURAH AL-IKHLAS", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Spacer(Modifier.height(4.dp))
+        Text("Choose the verses you want to recite from memory. The verse text is revealed only during the review card.", color = Muted, fontSize = 13.sp)
+        Spacer(Modifier.height(6.dp))
+        starterQuranVerses.forEach { verse ->
+            Row(
+                Modifier.fillMaxWidth().clickable {
+                    selectedVerseReferences = if (verse.reference in selectedVerseReferences) selectedVerseReferences - verse.reference else selectedVerseReferences + verse.reference
+                }.padding(vertical = 3.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Checkbox(
+                    checked = verse.reference in selectedVerseReferences,
+                    onCheckedChange = { checked ->
+                        selectedVerseReferences = if (checked) selectedVerseReferences + verse.reference else selectedVerseReferences - verse.reference
+                    }
+                )
+                Text(verse.reference, color = Ink, fontWeight = FontWeight.SemiBold)
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text("Arabic text is kept separate from ordinary vocabulary examples. This starter set contains Surah Al-Ikhlas only.", color = Muted, fontSize = 12.sp)
     }
-    Spacer(Modifier.height(10.dp))
     Text("SESSION SIZE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
     Spacer(Modifier.height(6.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -391,11 +434,15 @@ private fun PracticeScreen() {
     }
     Spacer(Modifier.height(8.dp))
     val bankPrompts = buildStudyPrompts(roots.filter { it.letters in selectedRootLetters })
-    val modePrompts = when (promptMode) {
-        "Meaning" -> bankPrompts.filter { it.kind == "MEANING" }
-        "Root" -> bankPrompts.filter { it.kind == "ROOT" }
-        "Pattern" -> bankPrompts.filter { it.kind == "PATTERN" }
-        else -> bankPrompts
+    val modePrompts = if (studySource == "Quran") {
+        buildQuranStudyPrompts(selectedVerseReferences)
+    } else {
+        when (promptMode) {
+            "Meaning" -> bankPrompts.filter { it.kind == "MEANING" }
+            "Root" -> bankPrompts.filter { it.kind == "ROOT" }
+            "Pattern" -> bankPrompts.filter { it.kind == "PATTERN" }
+            else -> bankPrompts
+        }
     }
     val dueCount = modePrompts.count { isPromptDue(it, progressPrefs, System.currentTimeMillis()) }
     Spacer(Modifier.height(10.dp))
@@ -414,7 +461,7 @@ private fun PracticeScreen() {
         }
     }
     val selectedPrompts = if (dueOnly) modePrompts.filter { isPromptDue(it, progressPrefs, System.currentTimeMillis()) } else modePrompts
-    Text("${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} prompts in this queue", color = Muted, fontSize = 12.sp)
+    Text(if (studySource == "Quran") "${selectedVerseReferences.size} verses selected · ${selectedPrompts.size} prompts in this queue" else "${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} prompts in this queue", color = Muted, fontSize = 12.sp)
     Spacer(Modifier.height(10.dp))
     Button(
         onClick = {
@@ -500,5 +547,5 @@ private fun PracticeScreen() {
         }
     }
     Spacer(Modifier.height(10.dp))
-    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Verse-based sessions are planned next.", color = Muted, fontSize = 12.sp)
+    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Quran mode currently supports verse recall from the reviewed starter passage.", color = Muted, fontSize = 12.sp)
 }
