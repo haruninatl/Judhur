@@ -39,3 +39,23 @@ internal val roots = listOf(
         Word("مَدْرُوس", "مَفْعُول", "studied")
     ))
 )
+
+/**
+ * Normalize Arabic search text so vowel marks and tatweel do not block matches.
+ * Common hamza-on-alif forms are normalized for easier typing.
+ */
+internal fun normalizeArabic(text: String): String = text
+    .filterNot { character ->
+        character in '\u064B'..'\u065F' ||
+            character == '\u0670' ||
+            character == '\u0640' ||
+            character.isWhitespace()
+    }
+    .map { character ->
+        when (character) {
+            'أ', 'إ', 'آ', 'ٱ' -> 'ا'
+            'ى' -> 'ي'
+            else -> character
+        }
+    }
+    .joinToString("")
