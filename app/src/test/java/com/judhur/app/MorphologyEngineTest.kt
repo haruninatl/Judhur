@@ -12,7 +12,7 @@ class MorphologyEngineTest {
     }
 
     @Test
-    fun normalizeArabicNormalizesAlifVariantsAndMaqsura() {
+    fun normalizeArabicNormalizesAlifVariantsAndMaqsuraForSearch() {
         assertEquals("ايماني", normalizeArabic("إيمانى"))
         assertEquals("القران", normalizeArabic("ٱلْقُرْآن"))
     }
@@ -35,16 +35,39 @@ class MorphologyEngineTest {
     }
 
     @Test
+    fun classifyRootRecognizesSoundAndIrregularClasses() {
+        assertEquals(RootClass.SOUND_TRILITERAL, MorphologyEngine.classifyRoot("كتب"))
+        assertEquals(RootClass.WEAK, MorphologyEngine.classifyRoot("قول"))
+        assertEquals(RootClass.HAMZATED, MorphologyEngine.classifyRoot("أكل"))
+        assertEquals(RootClass.DOUBLED, MorphologyEngine.classifyRoot("مدد"))
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("كت"))
+    }
+
+    @Test
+    fun applyPreservesHamzaAndRejectsRootsNeedingSpecialRules() {
+        val pattern = MorphologyPattern("فَاعِل", "active participle")
+
+        assertNull(MorphologyEngine.apply("قول", pattern))
+        assertNull(MorphologyEngine.apply("أكل", pattern))
+        assertNull(MorphologyEngine.apply("مدد", pattern))
+    }
+
+    @Test
     fun applyRejectsRootsThatAreNotTriliteral() {
         assertNull(MorphologyEngine.apply("كتبب", MorphologyPattern("فَعَلَ", "test")))
         assertNull(MorphologyEngine.apply("كت", MorphologyPattern("فَعَلَ", "test")))
     }
 
     @Test
-    fun starterFormsContainsOneResultPerStarterPatternForTriliteralRoot() {
+    fun starterFormsContainsOneResultPerStarterPatternForSoundRoot() {
         assertEquals(
             MorphologyEngine.starterPatterns.size,
             MorphologyEngine.generateStarterForms("درس").size
         )
+    }
+
+    @Test
+    fun starterFormsDoesNotGenerateGenericFormsForIrregularRoot() {
+        assertEquals(emptyList<PatternResult>(), MorphologyEngine.generateStarterForms("قول"))
     }
 }
