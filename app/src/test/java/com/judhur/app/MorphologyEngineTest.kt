@@ -44,12 +44,26 @@ class MorphologyEngineTest {
     }
 
     @Test
+    fun rootNormalizationRemovesArabicDiacriticsButPreservesRadicalIdentity() {
+        assertEquals("كتب", MorphologyEngine.normalizeRootLetters("كْتُبٌ"))
+        assertEquals("أكل", MorphologyEngine.normalizeRootLetters("أَكَلَ"))
+        assertEquals("ى", MorphologyEngine.normalizeRootLetters("ى"))
+    }
+
+    @Test
+    fun rootClassificationRejectsLatinAndMixedScriptInput() {
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("abc"))
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("كtب"))
+    }
+
+    @Test
     fun applyPreservesHamzaAndRejectsRootsNeedingSpecialRules() {
         val pattern = MorphologyPattern("فَاعِل", "active participle")
 
         assertNull(MorphologyEngine.apply("قول", pattern))
         assertNull(MorphologyEngine.apply("أكل", pattern))
         assertNull(MorphologyEngine.apply("مدد", pattern))
+        assertNull(MorphologyEngine.apply("abc", pattern))
     }
 
     @Test
