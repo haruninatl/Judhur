@@ -161,12 +161,14 @@ internal object MorphologyEngine {
         }
 
     private fun hasUnsupportedRootCharacters(text: String): Boolean = text.any { character ->
-        val isArabicLetter = character in '\u0621'..'\u064A' || character == '\u0671'
+        // Ta marbuta is a word ending, not a triliteral root radical.
+        val isRootLetter = (character in '\u0621'..'\u064A' && character != '\u0629') ||
+            character == '\u0671'
         val isDiacritic = character in '\u0610'..'\u061A' ||
             character in '\u064B'..'\u065F' ||
             character == '\u0670' ||
             character in '\u06D6'..'\u06ED'
-        !isArabicLetter && !isDiacritic && character != '\u0640' && !character.isWhitespace()
+        !isRootLetter && !isDiacritic && character != '\u0640' && !character.isWhitespace()
     }
 
     fun analyzeRoot(root: String): RootAnalysis {
