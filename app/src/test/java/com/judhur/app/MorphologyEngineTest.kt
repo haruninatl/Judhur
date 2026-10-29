@@ -135,7 +135,7 @@ class MorphologyEngineTest {
 
     @Test
     fun quranStudyPromptsRespectSelectedVerseBank() {
-        assertEquals(4, buildQuranStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+        assertEquals(starterQuranVerses.size, buildQuranStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
         assertTrue(buildQuranStudyPrompts(emptySet()).isEmpty())
     }
 
@@ -155,7 +155,7 @@ class MorphologyEngineTest {
 
     @Test
     fun quranWordStudyDoesNotCreateCardsForUnreviewedVerses() {
-        assertTrue(buildQuranWordStudyPrompts(setOf("113:1 · سورة الفلق")).isEmpty())
+        assertTrue(buildQuranWordStudyPrompts(setOf("114:1 · سورة الناس")).isEmpty())
         assertTrue(buildQuranWordStudyPrompts(emptySet()).isEmpty())
     }
     @Test
@@ -164,6 +164,18 @@ class MorphologyEngineTest {
         assertEquals(10, buildQuranWordStudyPrompts(setOf("112:3 · سورة الإخلاص")).size)
         assertEquals(13, buildQuranWordStudyPrompts(setOf("112:4 · سورة الإخلاص")).size)
         assertEquals(38, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+    }
+
+    @Test
+    fun quranWordStudyCoversAllFiveAlFalaqVerses() {
+        val references = (1..5).map { "113:$it · سورة الفلق" }
+        val prompts = buildQuranWordStudyPrompts(references.toSet())
+
+        assertTrue(prompts.isNotEmpty())
+        assertTrue(prompts.any { it.question.endsWith("أَعُوذُ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "عوذ" })
+        assertTrue(prompts.any { it.question.endsWith("ٱلنَّفَّاثَاتِ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "نفث" })
+        assertTrue(prompts.any { it.question.endsWith("حَاسِدٍ") && it.kind == "QUR'AN WORD MEANING" && it.answer == "An envier" })
+        assertEquals(5, buildQuranStudyPrompts(references.toSet()).size)
     }
 
 }
