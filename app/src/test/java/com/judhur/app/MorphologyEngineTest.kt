@@ -56,6 +56,15 @@ class MorphologyEngineTest {
     fun rootClassificationRejectsLatinAndMixedScriptInput() {
         assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("abc"))
         assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("كtب"))
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("abcكتب"))
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("كتب!"))
+        assertEquals(RootClass.SOUND_TRILITERAL, MorphologyEngine.classifyRoot(" كَتـب "))
+    }
+
+    @Test
+    fun curatedExamplesRejectInvalidCharactersInsteadOfSilentlyCleaningInput() {
+        assertTrue(MorphologyEngine.curatedWeakExamples("abcوعد").isEmpty())
+        assertTrue(MorphologyEngine.hollowExamples("قول!").isEmpty())
     }
 
     @Test
