@@ -1,7 +1,7 @@
 package com.judhur.app
 
 /**
- * Manually curated starter word-study set for Qur'an 112:1–4 and 113:1–5.
+ * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, and 114:1–6.
  *
  * Word-level grammar and root assignments checked against the Quranic Arabic
  * Corpus (https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1) and its
@@ -284,6 +284,146 @@ internal val starterQuranWordStudy = listOf(
         gloss = "He envies",
         root = "حسد",
         grammar = "فعل ماضٍ؛ معلوم؛ للغائب المفرد المذكر"
+    )
+    QuranWordStudyEntry(
+        reference = "114:1 · سورة الناس",
+        arabic = "قُلْ",
+        gloss = "Say",
+        root = "قول",
+        grammar = "فعل أمر؛ للمخاطب المفرد المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:1 · سورة الناس",
+        arabic = "أَعُوذُ",
+        gloss = "I seek refuge",
+        root = "عوذ",
+        grammar = "فعل مضارع مرفوع؛ للمتكلم المفرد"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:1 · سورة الناس",
+        arabic = "بِرَبِّ",
+        gloss = "In the Lord",
+        root = "ربب",
+        grammar = "باء الجر + اسم مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:1 · سورة الناس",
+        arabic = "ٱلنَّاسِ",
+        gloss = "Mankind",
+        root = "أنس",
+        grammar = "اسم معرف؛ مجرور بالإضافة"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:2 · سورة الناس",
+        arabic = "مَلِكِ",
+        gloss = "King",
+        root = "ملك",
+        grammar = "اسم مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:2 · سورة الناس",
+        arabic = "ٱلنَّاسِ",
+        gloss = "Mankind",
+        root = "أنس",
+        grammar = "اسم معرف؛ مضاف إليه مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:3 · سورة الناس",
+        arabic = "إِلَٰهِ",
+        gloss = "God",
+        root = "أله",
+        grammar = "اسم مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:3 · سورة الناس",
+        arabic = "ٱلنَّاسِ",
+        gloss = "Mankind",
+        root = "أنس",
+        grammar = "اسم معرف؛ مضاف إليه مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:4 · سورة الناس",
+        arabic = "مِن",
+        gloss = "From",
+        root = null,
+        grammar = "حرف جر"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:4 · سورة الناس",
+        arabic = "شَرِّ",
+        gloss = "The evil",
+        root = "شرر",
+        grammar = "اسم مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:4 · سورة الناس",
+        arabic = "ٱلْوَسْوَاسِ",
+        gloss = "The whisperer / whispering",
+        root = "وسوس",
+        grammar = "اسم معرف؛ مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:4 · سورة الناس",
+        arabic = "ٱلْخَنَّاسِ",
+        gloss = "The one who withdraws",
+        root = "خنس",
+        grammar = "صيغة مبالغة؛ اسم معرف ومجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:5 · سورة الناس",
+        arabic = "ٱلَّذِي",
+        gloss = "Who",
+        root = null,
+        grammar = "اسم موصول للمفرد المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:5 · سورة الناس",
+        arabic = "يُوَسْوِسُ",
+        gloss = "Whispers",
+        root = "وسوس",
+        grammar = "فعل مضارع مرفوع؛ معلوم؛ للغائب المفرد المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:5 · سورة الناس",
+        arabic = "فِي",
+        gloss = "In",
+        root = null,
+        grammar = "حرف جر"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:5 · سورة الناس",
+        arabic = "صُدُورِ",
+        gloss = "Chests",
+        root = "صدر",
+        grammar = "جمع تكسير؛ مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:5 · سورة الناس",
+        arabic = "ٱلنَّاسِ",
+        gloss = "Mankind",
+        root = "أنس",
+        grammar = "اسم معرف؛ مضاف إليه مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:6 · سورة الناس",
+        arabic = "مِنَ",
+        gloss = "From / among",
+        root = null,
+        grammar = "حرف جر؛ حُرِّكت النون بالكسر للتخلص من التقاء الساكنين"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:6 · سورة الناس",
+        arabic = "ٱلْجِنَّةِ",
+        gloss = "The jinn",
+        root = "جنن",
+        grammar = "اسم جمع معرف؛ مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "114:6 · سورة الناس",
+        arabic = "وَٱلنَّاسِ",
+        gloss = "And mankind",
+        root = "أنس",
+        grammar = "واو عطف + اسم معرف مجرور معطوف"
     )
 )
 
