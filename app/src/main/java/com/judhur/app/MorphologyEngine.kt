@@ -101,6 +101,18 @@ internal object MorphologyEngine {
             CuratedRootExample("يَصِلُ", "Present", "He arrives / connects"),
             CuratedRootExample("صِلْ", "Imperative", "Arrive / connect!"),
             CuratedRootExample("وَصْلٌ", "Verbal noun", "Connection")
+        ),
+        "رمي" to listOf(
+            CuratedRootExample("رَمَى", "Past", "He threw"),
+            CuratedRootExample("يَرْمِي", "Present", "He throws"),
+            CuratedRootExample("اِرْمِ", "Imperative", "Throw!"),
+            CuratedRootExample("رَمْيٌ", "Verbal noun", "Throwing")
+        ),
+        "دعو" to listOf(
+            CuratedRootExample("دَعَا", "Past", "He called / supplicated"),
+            CuratedRootExample("يَدْعُو", "Present", "He calls / supplicates"),
+            CuratedRootExample("اُدْعُ", "Imperative", "Call / supplicate!"),
+            CuratedRootExample("دُعَاءٌ", "Verbal noun", "Supplication")
         )
     )
 
@@ -108,7 +120,7 @@ internal object MorphologyEngine {
     fun curatedWeakExamples(root: String): List<CuratedRootExample> {
         val normalized = normalizeRootLetters(root)
         val analysis = analyzeRoot(normalized)
-        if (analysis.weakRootType !in setOf(WeakRootType.INITIAL, WeakRootType.HOLLOW)) {
+        if (analysis.weakRootType !in setOf(WeakRootType.INITIAL, WeakRootType.HOLLOW, WeakRootType.DEFECTIVE)) {
             return emptyList()
         }
         return curatedRootExamples[normalized].orEmpty()
