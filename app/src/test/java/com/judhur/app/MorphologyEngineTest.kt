@@ -225,4 +225,17 @@ class MorphologyEngineTest {
         assertTrue(MorphologyEngine.curatedWeakExamples("كتب").isEmpty())
         assertTrue(MorphologyEngine.curatedWeakExamples("وعد").all { it.note.isNotBlank() })
     }
+    @Test
+    fun curatedWeakExamplesIncludeDefectiveWeakRoots() {
+        val throwing = MorphologyEngine.curatedWeakExamples("رمي")
+        assertEquals(listOf("رَمَى", "يَرْمِي", "اِرْمِ", "رَمْيٌ"), throwing.map { it.form })
+
+        val supplication = MorphologyEngine.curatedWeakExamples("دعو")
+        assertEquals(listOf("دَعَا", "يَدْعُو", "اُدْعُ", "دُعَاءٌ"), supplication.map { it.form })
+
+        assertTrue(MorphologyEngine.curatedWeakExamples("رمي").all { it.note.isNotBlank() })
+        assertTrue(MorphologyEngine.curatedWeakExamples("دعو").all { it.note.isNotBlank() })
+        assertTrue(MorphologyEngine.hollowExamples("رمي").isEmpty())
+    }
+
 }
