@@ -214,6 +214,12 @@ internal object MorphologyEngine {
         val radicals = analysis.root
         if (analysis.primaryClass != RootClass.SOUND_TRILITERAL) return null
 
+        // A triliteral template must contain each radical placeholder exactly once.
+        // Refuse malformed or quadriliteral templates instead of returning a misleading form.
+        if (listOf('ف', 'ع', 'ل').any { slot -> pattern.template.count { it == slot } != 1 }) {
+            return null
+        }
+
         val radicalMap = mapOf(
             'ف' to radicals[0],
             'ع' to radicals[1],
