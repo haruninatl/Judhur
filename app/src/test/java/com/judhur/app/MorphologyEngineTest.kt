@@ -96,7 +96,7 @@ class MorphologyEngineTest {
     fun applyRejectsMalformedTemplatesWithoutAllThreeRadicalSlotsExactlyOnce() {
         val root = "كتب"
 
-        assertNull(MorphologyEngine.apply(root, MorphologyPattern("مَفْعَل", "missing ل slot")))
+        assertNull(MorphologyEngine.apply(root, MorphologyPattern("مَفْعَ", "missing ل slot")))
         assertNull(MorphologyEngine.apply(root, MorphologyPattern("فَعْعَل", "repeated ع slot")))
         assertNull(MorphologyEngine.apply(root, MorphologyPattern("فَعْلَلَ", "quadriliteral template")))
     }
