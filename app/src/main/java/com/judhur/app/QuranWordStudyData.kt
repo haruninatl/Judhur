@@ -1,7 +1,7 @@
 package com.judhur.app
 
 /**
- * Manually curated starter word-study set for Qur'an 112:1–4.
+ * Manually curated starter word-study set for Qur'an 112:1–4 and 113:1–5.
  *
  * Word-level grammar and root assignments checked against the Quranic Arabic
  * Corpus (https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1) and its
@@ -123,6 +123,167 @@ internal val starterQuranWordStudy = listOf(
         gloss = "Anyone",
         root = "أحد",
         grammar = "اسم نكرة مذكر مرفوع"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:1 · سورة الفلق",
+        arabic = "قُلْ",
+        gloss = "Say",
+        root = "قول",
+        grammar = "فعل أمر؛ للمخاطب المفرد المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:1 · سورة الفلق",
+        arabic = "أَعُوذُ",
+        gloss = "I seek refuge",
+        root = "عوذ",
+        grammar = "فعل مضارع مرفوع؛ للمتكلم المفرد"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:1 · سورة الفلق",
+        arabic = "بِرَبِّ",
+        gloss = "In the Lord",
+        root = "ربب",
+        grammar = "باء الجر + اسم مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:1 · سورة الفلق",
+        arabic = "ٱلْفَلَقِ",
+        gloss = "The daybreak",
+        root = "فلق",
+        grammar = "اسم معرف؛ مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:2 · سورة الفلق",
+        arabic = "مِن",
+        gloss = "From",
+        root = null,
+        grammar = "حرف جر"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:2 · سورة الفلق",
+        arabic = "شَرِّ",
+        gloss = "The evil",
+        root = "شرر",
+        grammar = "اسم مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:2 · سورة الفلق",
+        arabic = "مَا",
+        gloss = "Whatever",
+        root = null,
+        grammar = "اسم موصول"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:2 · سورة الفلق",
+        arabic = "خَلَقَ",
+        gloss = "He created",
+        root = "خلق",
+        grammar = "فعل ماضٍ؛ معلوم؛ للغائب المفرد المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:3 · سورة الفلق",
+        arabic = "وَمِن",
+        gloss = "And from",
+        root = null,
+        grammar = "واو عطف + حرف جر"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:3 · سورة الفلق",
+        arabic = "شَرِّ",
+        gloss = "The evil",
+        root = "شرر",
+        grammar = "اسم مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:3 · سورة الفلق",
+        arabic = "غَاسِقٍ",
+        gloss = "Darkness / night",
+        root = "غسق",
+        grammar = "اسم نكرة مذكر مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:3 · سورة الفلق",
+        arabic = "إِذَا",
+        gloss = "When",
+        root = null,
+        grammar = "ظرف زمان"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:3 · سورة الفلق",
+        arabic = "وَقَبَ",
+        gloss = "It settles / grows dark",
+        root = "وقب",
+        grammar = "فعل ماضٍ؛ معلوم؛ للغائب المفرد المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:4 · سورة الفلق",
+        arabic = "وَمِن",
+        gloss = "And from",
+        root = null,
+        grammar = "واو عطف + حرف جر"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:4 · سورة الفلق",
+        arabic = "شَرِّ",
+        gloss = "The evil",
+        root = "شرر",
+        grammar = "اسم مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:4 · سورة الفلق",
+        arabic = "ٱلنَّفَّاثَاتِ",
+        gloss = "Those who blow",
+        root = "نفث",
+        grammar = "اسم فاعل مؤنث جمع؛ معرف ومجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:4 · سورة الفلق",
+        arabic = "فِي",
+        gloss = "In",
+        root = null,
+        grammar = "حرف جر"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:4 · سورة الفلق",
+        arabic = "ٱلْعُقَدِ",
+        gloss = "The knots",
+        root = "عقد",
+        grammar = "اسم جمع معرف؛ مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:5 · سورة الفلق",
+        arabic = "وَمِن",
+        gloss = "And from",
+        root = null,
+        grammar = "واو عطف + حرف جر"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:5 · سورة الفلق",
+        arabic = "شَرِّ",
+        gloss = "The evil",
+        root = "شرر",
+        grammar = "اسم مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:5 · سورة الفلق",
+        arabic = "حَاسِدٍ",
+        gloss = "An envier",
+        root = "حسد",
+        grammar = "اسم فاعل نكرة مذكر مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:5 · سورة الفلق",
+        arabic = "إِذَا",
+        gloss = "When",
+        root = null,
+        grammar = "ظرف زمان"
+    ),
+    QuranWordStudyEntry(
+        reference = "113:5 · سورة الفلق",
+        arabic = "حَسَدَ",
+        gloss = "He envies",
+        root = "حسد",
+        grammar = "فعل ماضٍ؛ معلوم؛ للغائب المفرد المذكر"
     )
 )
 
