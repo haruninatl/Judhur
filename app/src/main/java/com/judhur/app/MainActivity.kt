@@ -117,7 +117,7 @@ private fun HomeScreen() {
                     Spacer(Modifier.height(16.dp))
                     Text("ROOT CLASS CHECKER", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                     Spacer(Modifier.height(6.dp))
-                    Text("Enter three root letters to see the recognized features and weak-letter position.", color = Muted, fontSize = 13.sp)
+                    Text("Enter the underlying root letters—not a conjugated word. For example, enter قول rather than قال; for a doubled root, enter all three radicals (مدد rather than مدّ). Vowel marks are optional.", color = Muted, fontSize = 13.sp)
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
                         value = rootToAnalyze,
