@@ -2,8 +2,8 @@ package com.judhur.app
 
 /**
  * Small, reviewed Qur'an passage starter set.
- * Arabic text for Surah Al-Ikhlas (112:1-4) checked against Quran.com:
- * https://quran.com/al-ikhlas
+ * Arabic text for Surah Al-Ikhlas (112:1-4) and Al-Falaq (113:1-5)
+ * checked against Quran.com: https://quran.com/al-ikhlas and https://quran.com/al-falaq
  *
  * This screen is for verse recall only; no translation or lexical analysis is
  * inferred here. Add further passages only after checking the text and references.
@@ -17,7 +17,12 @@ internal val starterQuranVerses = listOf(
     QuranVerse("112:1 · سورة الإخلاص", "قُلْ هُوَ ٱللَّهُ أَحَدٌ"),
     QuranVerse("112:2 · سورة الإخلاص", "ٱللَّهُ ٱلصَّمَدُ"),
     QuranVerse("112:3 · سورة الإخلاص", "لَمْ يَلِدْ وَلَمْ يُولَدْ"),
-    QuranVerse("112:4 · سورة الإخلاص", "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ")
+    QuranVerse("112:4 · سورة الإخلاص", "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"),
+    QuranVerse("113:1 · سورة الفلق", "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ"),
+    QuranVerse("113:2 · سورة الفلق", "مِن شَرِّ مَا خَلَقَ"),
+    QuranVerse("113:3 · سورة الفلق", "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ"),
+    QuranVerse("113:4 · سورة الفلق", "وَمِن شَرِّ ٱلنَّفَّاثَاتِ فِي ٱلْعُقَدِ"),
+    QuranVerse("113:5 · سورة الفلق", "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ")
 )
 
 internal fun buildQuranStudyPrompts(selectedReferences: Set<String>): List<StudyPrompt> =
