@@ -163,7 +163,8 @@ class MorphologyEngineTest {
         assertEquals(5, buildQuranWordStudyPrompts(setOf("112:2 · سورة الإخلاص")).size)
         assertEquals(10, buildQuranWordStudyPrompts(setOf("112:3 · سورة الإخلاص")).size)
         assertEquals(13, buildQuranWordStudyPrompts(setOf("112:4 · سورة الإخلاص")).size)
-        assertEquals(38, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+        assertEquals(38, buildQuranWordStudyPrompts(starterQuranVerses.filter { it.reference.startsWith("112:") }.map { it.reference }.toSet()).size)
+        assertEquals(99, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
     }
 
     @Test
