@@ -118,19 +118,18 @@ internal object MorphologyEngine {
 
     /** Returns only reviewed examples for supported weak-root families. */
     fun curatedWeakExamples(root: String): List<CuratedRootExample> {
-        val normalized = normalizeRootLetters(root)
-        val analysis = analyzeRoot(normalized)
+        val analysis = analyzeRoot(root)
         if (analysis.weakRootType !in setOf(WeakRootType.INITIAL, WeakRootType.HOLLOW, WeakRootType.DEFECTIVE)) {
             return emptyList()
         }
-        return curatedRootExamples[normalized].orEmpty()
+        return curatedRootExamples[analysis.root].orEmpty()
     }
 
     /** Compatibility wrapper for callers that specifically request hollow-root examples. */
     fun hollowExamples(root: String): List<CuratedRootExample> {
-        val normalized = normalizeRootLetters(root)
-        if (analyzeRoot(normalized).weakRootType != WeakRootType.HOLLOW) return emptyList()
-        return curatedWeakExamples(normalized)
+        val analysis = analyzeRoot(root)
+        if (analysis.weakRootType != WeakRootType.HOLLOW) return emptyList()
+        return curatedWeakExamples(analysis.root)
     }
 
     val starterPatterns = listOf(
@@ -161,9 +160,18 @@ internal object MorphologyEngine {
             character in '\u0621'..'\u064A' || character == '\u0671'
         }
 
+    private fun hasUnsupportedRootCharacters(text: String): Boolean = text.any { character ->
+        val isArabicLetter = character in '\u0621'..'\u064A' || character == '\u0671'
+        val isDiacritic = character in '\u0610'..'\u061A' ||
+            character in '\u064B'..'\u065F' ||
+            character == '\u0670' ||
+            character in '\u06D6'..'\u06ED'
+        !isArabicLetter && !isDiacritic && character != '\u0640' && !character.isWhitespace()
+    }
+
     fun analyzeRoot(root: String): RootAnalysis {
         val radicals = normalizeRootLetters(root)
-        val isTriliteral = radicals.length == 3
+        val isTriliteral = radicals.length == 3 && !hasUnsupportedRootCharacters(root)
         if (!isTriliteral) {
             return RootAnalysis(
                 root = radicals,
