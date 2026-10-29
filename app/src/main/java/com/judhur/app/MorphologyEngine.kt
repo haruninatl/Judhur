@@ -77,6 +77,18 @@ internal object MorphologyEngine {
             HollowRootExample("يَبِيعُ", "Present", "He sells"),
             HollowRootExample("بِعْ", "Imperative", "Sell!"),
             HollowRootExample("بَيْعٌ", "Verbal noun", "Sale / selling")
+        ),
+        "نوم" to listOf(
+            HollowRootExample("نَامَ", "Past", "He slept"),
+            HollowRootExample("يَنَامُ", "Present", "He sleeps"),
+            HollowRootExample("نَمْ", "Imperative", "Sleep!"),
+            HollowRootExample("نَوْمٌ", "Verbal noun", "Sleep")
+        ),
+        "خوف" to listOf(
+            HollowRootExample("خَافَ", "Past", "He feared"),
+            HollowRootExample("يَخَافُ", "Present", "He fears"),
+            HollowRootExample("خَفْ", "Imperative", "Fear!"),
+            HollowRootExample("خَوْفٌ", "Verbal noun", "Fear")
         )
     )
 
