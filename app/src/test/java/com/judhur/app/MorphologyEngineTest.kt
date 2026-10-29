@@ -155,7 +155,7 @@ class MorphologyEngineTest {
 
     @Test
     fun quranWordStudyDoesNotCreateCardsForUnreviewedVerses() {
-        assertTrue(buildQuranWordStudyPrompts(setOf("114:1 · سورة الناس")).isEmpty())
+        assertTrue(buildQuranWordStudyPrompts(setOf("115:1 · سورة الفيل")).isEmpty())
         assertTrue(buildQuranWordStudyPrompts(emptySet()).isEmpty())
     }
     @Test
@@ -164,7 +164,7 @@ class MorphologyEngineTest {
         assertEquals(10, buildQuranWordStudyPrompts(setOf("112:3 · سورة الإخلاص")).size)
         assertEquals(13, buildQuranWordStudyPrompts(setOf("112:4 · سورة الإخلاص")).size)
         assertEquals(38, buildQuranWordStudyPrompts(starterQuranVerses.filter { it.reference.startsWith("112:") }.map { it.reference }.toSet()).size)
-        assertEquals(99, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+        assertEquals(155, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
     }
 
     @Test
@@ -177,6 +177,28 @@ class MorphologyEngineTest {
         assertTrue(prompts.any { it.question.endsWith("ٱلنَّفَّاثَاتِ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "نفث" })
         assertTrue(prompts.any { it.question.endsWith("حَاسِدٍ") && it.kind == "QUR'AN WORD MEANING" && it.answer == "An envier" })
         assertEquals(5, buildQuranStudyPrompts(references.toSet()).size)
+    }
+
+    @Test
+    fun quranStudyPromptsCoverAllSixAnNasVerses() {
+        val references = (1..6).map { "114:$it · سورة الناس" }
+        val prompts = buildQuranStudyPrompts(references.toSet())
+
+        assertEquals(6, prompts.size)
+        assertEquals("قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ", prompts.first().answer)
+        assertEquals("مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ", prompts.last().answer)
+    }
+
+    @Test
+    fun quranWordStudyCoversAnNasMeaningsRootsAndGrammar() {
+        val references = (1..6).map { "114:$it · سورة الناس" }
+        val prompts = buildQuranWordStudyPrompts(references.toSet())
+
+        assertEquals(56, prompts.size)
+        assertTrue(prompts.any { it.question.endsWith("يُوَسْوِسُ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "وسوس" })
+        assertTrue(prompts.any { it.question.endsWith("ٱلْخَنَّاسِ") && it.kind == "QUR'AN WORD MEANING" && it.answer == "The one who withdraws" })
+        assertTrue(prompts.any { it.question.endsWith("صُدُورِ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "صدر" })
+        assertEquals(6, buildQuranStudyPrompts(references.toSet()).size)
     }
 
 }
