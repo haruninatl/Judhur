@@ -93,6 +93,23 @@ class MorphologyEngineTest {
     }
 
     @Test
+    fun applyRejectsMalformedTemplatesWithoutAllThreeRadicalSlotsExactlyOnce() {
+        val root = "كتب"
+
+        assertNull(MorphologyEngine.apply(root, MorphologyPattern("مَفْعَل", "missing ل slot")))
+        assertNull(MorphologyEngine.apply(root, MorphologyPattern("فَعْعَل", "repeated ع slot")))
+        assertNull(MorphologyEngine.apply(root, MorphologyPattern("فَعْلَلَ", "quadriliteral template")))
+    }
+
+    @Test
+    fun applyAcceptsValidTemplatesWithEachRadicalSlotOnce() {
+        val root = "كتب"
+
+        assertEquals("كَاتِب", MorphologyEngine.apply(root, MorphologyPattern("فَاعِل", "active participle"))?.form)
+        assertEquals("مَكْتُوب", MorphologyEngine.apply(root, MorphologyPattern("مَفْعُول", "passive participle"))?.form)
+    }
+
+    @Test
     fun applyRejectsRootsThatAreNotTriliteral() {
         assertNull(MorphologyEngine.apply("كتبب", MorphologyPattern("فَعَلَ", "test")))
         assertNull(MorphologyEngine.apply("كت", MorphologyPattern("فَعَلَ", "test")))
