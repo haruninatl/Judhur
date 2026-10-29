@@ -201,15 +201,15 @@ private fun RootClassResult(input: String) {
                 Spacer(Modifier.height(4.dp))
                 Text("Weak subtype is a spelling-based study hint, not a complete grammatical diagnosis.", color = Muted, fontSize = 11.sp)
             }
-            val hollowExamples = MorphologyEngine.hollowExamples(analysis.root)
-            if (hollowExamples.isNotEmpty()) {
+            val curatedExamples = MorphologyEngine.curatedWeakExamples(analysis.root)
+            if (curatedExamples.isNotEmpty()) {
                 Spacer(Modifier.height(12.dp))
                 Divider(color = PalePurple)
                 Spacer(Modifier.height(10.dp))
-                Text("CURATED HOLLOW-ROOT EXAMPLES", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Text("CURATED WEAK-ROOT EXAMPLES", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                 Spacer(Modifier.height(4.dp))
-                Text("Reviewed examples for this root—not forms inferred automatically from a template.", color = Muted, fontSize = 12.sp)
-                hollowExamples.forEach { example ->
+                Text("Reviewed forms for this specific root—not forms inferred automatically from a template.", color = Muted, fontSize = 12.sp)
+                curatedExamples.forEach { example ->
                     Row(
                         Modifier.fillMaxWidth().padding(vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
