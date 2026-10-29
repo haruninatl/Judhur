@@ -414,7 +414,7 @@ private fun PracticeScreen() {
             }
         }
         Spacer(Modifier.height(10.dp))
-        Text("SELECT VERSES · SURAH AL-IKHLAS", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Text("SELECT VERSES · AL-IKHLAS & AL-FALAQ", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
         Spacer(Modifier.height(4.dp))
         Text(if (quranStudyMode == "Verse recall") "Choose verses to recite from memory. The full verse is revealed on the review card." else "Choose verses to study word by word. Each card asks for a short gloss, a curated root where available, or a grammar note.", color = Muted, fontSize = 13.sp)
         Spacer(Modifier.height(6.dp))
@@ -435,7 +435,7 @@ private fun PracticeScreen() {
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text("Arabic text is kept separate from ordinary vocabulary examples. This starter set contains Surah Al-Ikhlas only.", color = Muted, fontSize = 12.sp)
+        Text("Arabic text is kept separate from ordinary vocabulary examples. This reviewed starter set contains Surah Al-Ikhlas and Surah Al-Falaq.", color = Muted, fontSize = 12.sp)
     }
     Text("SESSION SIZE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
     Spacer(Modifier.height(6.dp))
