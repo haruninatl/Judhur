@@ -201,4 +201,16 @@ class MorphologyEngineTest {
         assertEquals(6, buildQuranStudyPrompts(references.toSet()).size)
     }
 
+
+    @Test
+    fun hollowExamplesIncludeReviewedSleepAndFearRoots() {
+        val sleep = MorphologyEngine.hollowExamples("نوم")
+        assertEquals(listOf("نَامَ", "يَنَامُ", "نَمْ", "نَوْمٌ"), sleep.map { it.form })
+
+        val fear = MorphologyEngine.hollowExamples("خوف")
+        assertEquals(listOf("خَافَ", "يَخَافُ", "خَفْ", "خَوْفٌ"), fear.map { it.form })
+
+        assertTrue(MorphologyEngine.hollowExamples("نوم").all { it.note.isNotBlank() })
+        assertTrue(MorphologyEngine.hollowExamples("خوف").all { it.note.isNotBlank() })
+    }
 }
