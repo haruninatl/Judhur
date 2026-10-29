@@ -213,4 +213,16 @@ class MorphologyEngineTest {
         assertTrue(MorphologyEngine.hollowExamples("نوم").all { it.note.isNotBlank() })
         assertTrue(MorphologyEngine.hollowExamples("خوف").all { it.note.isNotBlank() })
     }
+
+    @Test
+    fun curatedWeakExamplesIncludeInitialWeakRoots() {
+        val promise = MorphologyEngine.curatedWeakExamples("وعد")
+        assertEquals(listOf("وَعَدَ", "يَعِدُ", "عِدْ", "وَعْدٌ"), promise.map { it.form })
+
+        val connection = MorphologyEngine.curatedWeakExamples("وصل")
+        assertEquals(listOf("وَصَلَ", "يَصِلُ", "صِلْ", "وَصْلٌ"), connection.map { it.form })
+
+        assertTrue(MorphologyEngine.curatedWeakExamples("كتب").isEmpty())
+        assertTrue(MorphologyEngine.curatedWeakExamples("وعد").all { it.note.isNotBlank() })
+    }
 }
