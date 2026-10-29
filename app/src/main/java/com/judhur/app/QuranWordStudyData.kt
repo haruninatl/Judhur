@@ -284,7 +284,7 @@ internal val starterQuranWordStudy = listOf(
         gloss = "He envies",
         root = "حسد",
         grammar = "فعل ماضٍ؛ معلوم؛ للغائب المفرد المذكر"
-    )
+    ),
     QuranWordStudyEntry(
         reference = "114:1 · سورة الناس",
         arabic = "قُلْ",
