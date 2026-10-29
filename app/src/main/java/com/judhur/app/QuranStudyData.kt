@@ -2,8 +2,8 @@ package com.judhur.app
 
 /**
  * Small, reviewed Qur'an passage starter set.
- * Arabic text for Surah Al-Ikhlas (112:1-4) and Al-Falaq (113:1-5)
- * checked against Quran.com: https://quran.com/al-ikhlas and https://quran.com/al-falaq
+ * Arabic text for Surah Al-Ikhlas (112:1-4), Al-Falaq (113:1-5), and An-Nas (114:1-6)
+ * checked against Quran.com: https://quran.com/al-ikhlas, https://quran.com/al-falaq, and https://quran.com/an-nas
  *
  * This screen is for verse recall only; no translation or lexical analysis is
  * inferred here. Add further passages only after checking the text and references.
@@ -22,7 +22,13 @@ internal val starterQuranVerses = listOf(
     QuranVerse("113:2 · سورة الفلق", "مِن شَرِّ مَا خَلَقَ"),
     QuranVerse("113:3 · سورة الفلق", "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ"),
     QuranVerse("113:4 · سورة الفلق", "وَمِن شَرِّ ٱلنَّفَّاثَاتِ فِي ٱلْعُقَدِ"),
-    QuranVerse("113:5 · سورة الفلق", "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ")
+    QuranVerse("113:5 · سورة الفلق", "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"),
+    QuranVerse("114:1 · سورة الناس", "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ"),
+    QuranVerse("114:2 · سورة الناس", "مَلِكِ ٱلنَّاسِ"),
+    QuranVerse("114:3 · سورة الناس", "إِلَٰهِ ٱلنَّاسِ"),
+    QuranVerse("114:4 · سورة الناس", "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ"),
+    QuranVerse("114:5 · سورة الناس", "ٱلَّذِي يُوَسْوِسُ فِي صُدُورِ ٱلنَّاسِ"),
+    QuranVerse("114:6 · سورة الناس", "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ")
 )
 
 internal fun buildQuranStudyPrompts(selectedReferences: Set<String>): List<StudyPrompt> =
