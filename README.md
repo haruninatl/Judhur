@@ -11,13 +11,13 @@ Judhur is a native Android study app for exploring Arabic roots, word patterns (
 - Curated hollow-root examples for قول and بيع
 - Vocabulary, root, and pattern recall practice with selectable root groups
 - Persistent study totals and per-prompt spaced review scheduling
-- Qur'an verse recall for سورة الإخلاص (112:1–4) and سورة الفلق (113:1–5)
-- Qur'an word-study cards for meanings, selected roots, and concise grammar notes across both surahs
+- Qur'an verse recall for سورة الإخلاص (112:1–4), سورة الفلق (113:1–5), and سورة الناس (114:1–6)
+- Qur'an word-study cards for meanings, selected roots, and concise grammar notes across all three surahs
 - Review queue for all selected cards or cards due for review
 
 ## Qur'anic data and scope
 
-The Qur'anic Arabic is checked against Quran.com. Word-level root and grammar notes are manually curated with reference to the Quranic Arabic Corpus. The Corpus states that it is available under the GNU General Public License; its licensing and attribution terms apply to Corpus material used from it. This project does not claim that every app component or every manually authored entry is licensed under the same terms.
+The Qur'anic Arabic is checked against Quran.com. Word-level root and grammar notes for Al-Ikhlas and selected Al-Falaq entries are manually curated with reference to the Quranic Arabic Corpus; An-Nas entries are concise manually curated study notes. The Corpus states that it is available under the GNU General Public License; its licensing and attribution terms apply to Corpus material used from it. This project does not claim that every app component or every manually authored entry is licensed under the same terms.
 
 Short glosses are study aids, not a full translation or tafsir. Null root fields mean no triliteral root is assigned for that token in this starter set. Entries are intentionally limited to reviewed passages; unreviewed verses do not generate cards.
 
