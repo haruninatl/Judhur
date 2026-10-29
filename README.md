@@ -4,26 +4,35 @@
 
 Judhur is a native Android study app for exploring Arabic roots, word patterns (أوزان), and relationships between words. It is a separate project from Hadiqat.
 
-## Current starter features
+## Current features
 
-- Root explorer with a small sample set of roots
-- Related-word cards showing Arabic forms, patterns, and introductory glosses
-- Pattern reference for a few common forms
-- Simple root-recognition practice
-- Arabic-first display with a restrained purple visual identity
+- Root explorer with a small curated sample set and related-word cards
+- Pattern explorer and root-class checker, including spelling-based weak-root hints
+- Curated hollow-root examples for قول and بيع
+- Vocabulary, root, and pattern recall practice with selectable root groups
+- Persistent study totals and per-prompt spaced review scheduling
+- Qur'an verse recall for سورة الإخلاص (112:1–4) and سورة الفلق (113:1–5)
+- Qur'an word-study cards for meanings, selected roots, and concise grammar notes across both surahs
+- Review queue for all selected cards or cards due for review
+
+## Qur'anic data and scope
+
+The Qur'anic Arabic is checked against Quran.com. Word-level root and grammar notes are manually curated with reference to the Quranic Arabic Corpus. The Corpus states that it is available under the GNU General Public License; its licensing and attribution terms apply to Corpus material used from it. This project does not claim that every app component or every manually authored entry is licensed under the same terms.
+
+Short glosses are study aids, not a full translation or tafsir. Null root fields mean no triliteral root is assigned for that token in this starter set. Entries are intentionally limited to reviewed passages; unreviewed verses do not generate cards.
 
 ## Important scope notes
 
-The current entries are a small learning/demo set, not a comprehensive or authoritative lexicon. Pattern labels and glosses are introductory aids; actual word meanings depend on established usage and context. Future dictionary expansion should use sources whose licensing permits redistribution, with source attribution recorded for each entry.
+The Arabic root and word data remain a small learning set, not a comprehensive or authoritative lexicon. Template-generated forms do not prove that a word is attested or establish its meaning. Weak, hamzated, and doubled roots require dedicated rules, and generated forms are withheld where the current engine does not handle those rules. Lexical expansion should use sources whose licensing permits redistribution, with source and provenance recorded.
 
 ## Build
 
 Open this repository in Android Studio (current stable version recommended) and allow Gradle sync to complete. The project uses Kotlin, Jetpack Compose, Material 3, and Java 17. Application ID: `com.judhur.app`.
 
-## Planned next steps
+## Next steps
 
-1. Verify the starter project builds and runs on an Android device.
-2. Separate lexical data from the UI and add source/provenance metadata.
-3. Improve root normalization and word search.
-4. Build and test the morphology engine, including weak and irregular roots.
-5. Expand the verified lexicon and add study/export features.
+1. Continue expanding the reviewed Qur'anic passage bank one passage at a time.
+2. Add source/provenance metadata to lexical entries.
+3. Expand the root dictionary using appropriately licensed sources.
+4. Improve morphology coverage for weak, hamzated, and doubled roots.
+5. Verify the app on a physical Android device and refine the study workflow.
