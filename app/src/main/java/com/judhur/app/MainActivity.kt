@@ -186,6 +186,12 @@ private fun RootClassResult(input: String) {
             Text(analysis.root.ifBlank { "—" }, color = DeepPurple, fontSize = 25.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
             Text(title, color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "Primary class is a shortcut; a root can have overlapping features listed below.",
+                color = Muted,
+                fontSize = 12.sp
+            )
             Spacer(Modifier.height(8.dp))
             Text("FEATURES", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
             analysis.features.forEach { feature ->
