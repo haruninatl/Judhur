@@ -57,7 +57,10 @@ private fun HomeScreen() {
     val normalizedQuery = normalizeArabic(query)
     val match = if (!validSearchInput || normalizedQuery.isBlank()) null else roots.firstOrNull { root ->
         normalizeArabic(root.letters) == normalizedQuery ||
-            root.words.any { word -> normalizeArabic(word.arabic) == normalizedQuery }
+            root.words.any { word -> normalizeArabic(word.arabic) == normalizedQuery } ||
+            starterQuranWordStudy.any { entry ->
+                entry.root == root.letters && normalizeArabic(entry.arabic) == normalizedQuery
+            }
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
