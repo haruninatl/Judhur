@@ -266,6 +266,18 @@ class MorphologyEngineTest {
     }
 
     @Test
+    fun studyPromptKeysSeparateCardsWithDifferentContext() {
+        val first = StudyPrompt("QURAN WORD MEANING", "ٱلنَّاسِ", "Mankind", "114:1 · سورة الناس")
+        val sameCard = first.copy()
+        val otherVerse = first.copy(detail = "114:2 · سورة الناس")
+        val otherAnswer = first.copy(answer = "People")
+
+        assertEquals(studyPromptKey(first), studyPromptKey(sameCard))
+        assertTrue(studyPromptKey(first) != studyPromptKey(otherVerse))
+        assertTrue(studyPromptKey(first) != studyPromptKey(otherAnswer))
+    }
+
+    @Test
     fun rootExplorerSearchValidationRejectsContaminatedInputBeforeNormalization() {
         assertTrue(isValidArabicSearchInput("كَاتِب"))
         assertTrue(isValidArabicSearchInput(" كَاتِـب "))
