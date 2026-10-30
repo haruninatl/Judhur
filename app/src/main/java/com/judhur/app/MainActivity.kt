@@ -53,8 +53,9 @@ private fun HomeScreen() {
     var rootToAnalyze by remember { mutableStateOf("") }
     var tab by remember { mutableStateOf("Explore") }
     var selected by remember { mutableStateOf<Root?>(null) }
+    val validSearchInput = isValidArabicSearchInput(query)
     val normalizedQuery = normalizeArabic(query)
-    val match = if (normalizedQuery.isBlank()) null else roots.firstOrNull { root ->
+    val match = if (!validSearchInput || normalizedQuery.isBlank()) null else roots.firstOrNull { root ->
         normalizeArabic(root.letters) == normalizedQuery ||
             root.words.any { word -> normalizeArabic(word.arabic) == normalizedQuery }
     }
@@ -97,8 +98,10 @@ private fun HomeScreen() {
                     if (selected != null) {
                         RootDetail(selected!!)
                     } else if (query.isNotBlank()) {
-                        if (match != null) RootCard(match) { selected = match }
-                        else InfoCard("This starter dictionary is intentionally small. This root has not been added yet.")
+                        if (!validSearchInput) {
+                            InfoCard("Use Arabic letters only. Vowel marks, Qur'anic marks, tatweel, and spaces are allowed; Latin letters and punctuation are not.")
+                        } else if (match != null) RootCard(match) { selected = match }
+                        else InfoCard("This starter dictionary is intentionally small. This root or word has not been added yet.")
                     } else {
                         Text("START EXPLORING", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                         Spacer(Modifier.height(10.dp))
