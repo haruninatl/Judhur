@@ -38,6 +38,31 @@ internal val roots = listOf(
         Word("دَارِس", "فَاعِل", "one who studies"),
         Word("مَدْرُوس", "مَفْعُول", "studied")
     ))
+,
+    Root("فتح", "opening and making accessible", listOf(
+        Word("فَتَحَ", "فَعَلَ", "he opened"),
+        Word("فَتْح", "فَعْل", "opening; victory"),
+        Word("فَاتِح", "فَاعِل", "one who opens; conqueror"),
+        Word("مَفْتُوح", "مَفْعُول", "open")
+    )),
+    Root("نصر", "helping and giving victory", listOf(
+        Word("نَصَرَ", "فَعَلَ", "he helped; he gave victory"),
+        Word("نَصْر", "فَعْل", "help; victory"),
+        Word("نَاصِر", "فَاعِل", "helper; supporter"),
+        Word("مَنْصُور", "مَفْعُول", "helped; granted victory")
+    )),
+    Root("دخل", "entering and going in", listOf(
+        Word("دَخَلَ", "فَعَلَ", "he entered"),
+        Word("دُخُول", "فُعُول", "entering"),
+        Word("دَاخِل", "فَاعِل", "one who enters; inside"),
+        Word("مَدْخَل", "مَفْعَل", "entrance; entry point")
+    )),
+    Root("خرج", "going out and emerging", listOf(
+        Word("خَرَجَ", "فَعَلَ", "he went out"),
+        Word("خُرُوج", "فُعُول", "going out; emergence"),
+        Word("خَارِج", "فَاعِل", "one who goes out; outside"),
+        Word("مَخْرَج", "مَفْعَل", "exit; way out")
+    ))
 )
 
 /**
