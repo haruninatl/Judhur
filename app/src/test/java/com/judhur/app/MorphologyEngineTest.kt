@@ -265,4 +265,15 @@ class MorphologyEngineTest {
         assertTrue(MorphologyEngine.hollowExamples("رمي").isEmpty())
     }
 
+    @Test
+    fun rootExplorerSearchValidationRejectsContaminatedInputBeforeNormalization() {
+        assertTrue(isValidArabicSearchInput("كَاتِب"))
+        assertTrue(isValidArabicSearchInput(" كَاتِـب "))
+        assertTrue(isValidArabicSearchInput("ٱلْقُرْآن"))
+        assertFalse(isValidArabicSearchInput("abcكتب"))
+        assertFalse(isValidArabicSearchInput("كtب"))
+        assertFalse(isValidArabicSearchInput("كتب!"))
+        assertFalse(isValidArabicSearchInput("كتب123"))
+    }
+
 }
