@@ -155,7 +155,6 @@ private fun HomeScreen() {
     }
 }
 
-@Composable
 internal fun findRootForSearch(query: String): Root? {
     if (!isValidArabicSearchInput(query)) return null
     val normalizedQuery = normalizeArabic(query)
