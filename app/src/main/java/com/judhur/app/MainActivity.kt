@@ -339,8 +339,10 @@ private fun buildStudyPrompts(selectedRoots: List<Root> = roots): List<StudyProm
     }
 }
 
-private fun studyPromptKey(prompt: StudyPrompt): String {
-    val source = "${prompt.kind}|${prompt.question}"
+internal fun studyPromptKey(prompt: StudyPrompt): String {
+    // Include answer and detail so repeated words in different verses or contexts
+    // keep independent review schedules.
+    val source = "${prompt.kind}|${prompt.question}|${prompt.answer}|${prompt.detail}"
     val bytes = MessageDigest.getInstance("SHA-256").digest(source.toByteArray(Charsets.UTF_8))
     return bytes.joinToString("") { "%02x".format(it) }
 }
