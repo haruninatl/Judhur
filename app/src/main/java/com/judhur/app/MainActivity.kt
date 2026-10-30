@@ -55,13 +55,7 @@ private fun HomeScreen() {
     var selected by remember { mutableStateOf<Root?>(null) }
     val validSearchInput = isValidArabicSearchInput(query)
     val normalizedQuery = normalizeArabic(query)
-    val match = if (!validSearchInput || normalizedQuery.isBlank()) null else roots.firstOrNull { root ->
-        normalizeArabic(root.letters) == normalizedQuery ||
-            root.words.any { word -> normalizeArabic(word.arabic) == normalizedQuery } ||
-            starterQuranWordStudy.any { entry ->
-                entry.root == root.letters && normalizeArabic(entry.arabic) == normalizedQuery
-            }
-    }
+    val match = findRootForSearch(query)
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Column(Modifier.fillMaxWidth().background(DeepPurple).padding(22.dp)) {
@@ -162,6 +156,20 @@ private fun HomeScreen() {
 }
 
 @Composable
+internal fun findRootForSearch(query: String): Root? {
+    if (!isValidArabicSearchInput(query)) return null
+    val normalizedQuery = normalizeArabic(query)
+    if (normalizedQuery.isBlank()) return null
+
+    return roots.firstOrNull { root ->
+        normalizeArabic(root.letters) == normalizedQuery ||
+            root.words.any { word -> normalizeArabic(word.arabic) == normalizedQuery } ||
+            starterQuranWordStudy.any { entry ->
+                entry.root == root.letters && normalizeArabic(entry.arabic) == normalizedQuery
+            }
+    }
+}
+
 private fun RootClassResult(input: String) {
     val analysis = MorphologyEngine.analyzeRoot(input)
     val title = when (analysis.primaryClass) {
