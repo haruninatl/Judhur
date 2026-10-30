@@ -64,6 +64,12 @@ internal val roots = listOf(
         Word("مَخْرَج", "مَفْعَل", "exit; way out")
     ))
 ,
+    Root("قول", "saying and speaking", listOf(
+        Word("قَالَ", "فَعَلَ", "he said"),
+        Word("قَوْل", "فَعْل", "speech; saying"),
+        Word("قَائِل", "فَاعِل", "speaker; one who says"),
+        Word("مَقُول", "مَفْعُول", "said; uttered")
+    )),
     Root("خلق", "creating and bringing into existence", listOf(
         Word("خَلَقَ", "فَعَلَ", "he created"),
         Word("خَلْق", "فَعْل", "creation"),
