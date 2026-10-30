@@ -271,6 +271,21 @@ private fun RootDetail(root: Root) {
                     Text(word.pattern, color = Purple, fontSize = 17.sp, fontWeight = FontWeight.Medium)
                 }
             }
+            val quranOccurrences = quranOccurrencesForRoot(root.letters)
+            if (quranOccurrences.isNotEmpty()) {
+                Spacer(Modifier.height(14.dp))
+                Divider(color = PalePurple)
+                Spacer(Modifier.height(10.dp))
+                Text("IN THE QUR'AN", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                Text("Reviewed word-study entries from the current Qur'an study set", color = Muted, fontSize = 12.sp)
+                quranOccurrences.forEach { occurrence ->
+                    Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+                        Text(occurrence.arabic, color = DeepPurple, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        Text(occurrence.gloss, color = Ink, fontSize = 13.sp)
+                        Text(occurrence.reference, color = Muted, fontSize = 11.sp)
+                    }
+                }
+            }
             Spacer(Modifier.height(5.dp))
             Text("Related words can differ in meaning and usage; a root is a starting point, not a complete definition.", color = Muted, fontSize = 12.sp)
         }
