@@ -290,4 +290,28 @@ class MorphologyEngineTest {
         assertTrue(roots.any { it.letters == "خرج" && it.words.any { word -> word.arabic == "مَخْرَج" } })
     }
 
+    @Test
+    fun rootExplorerConnectsReviewedRootsToQuranWordStudyOccurrences() {
+        val creation = quranOccurrencesForRoot("خلق")
+        assertEquals(1, creation.size)
+        assertEquals("خَلَقَ", creation.single().arabic)
+        assertEquals("113:2 · سورة الفلق", creation.single().reference)
+
+        val envy = quranOccurrencesForRoot("حسد")
+        assertEquals(2, envy.size)
+        assertTrue(envy.any { it.arabic == "حَاسِدٍ" && it.reference == "113:5 · سورة الفلق" })
+        assertTrue(envy.any { it.arabic == "حَسَدَ" && it.reference == "113:5 · سورة الفلق" })
+
+        assertTrue(quranOccurrencesForRoot("كتب").isEmpty())
+    }
+
+    @Test
+    fun starterRootBankIncludesRootsLinkedToQuranStudyWords() {
+        assertEquals(9, roots.size)
+        assertTrue(roots.any { it.letters == "خلق" })
+        assertTrue(roots.any { it.letters == "حسد" })
+        assertTrue(roots.filter { it.letters == "خلق" || it.letters == "حسد" }
+            .all { it.words.size == 4 && it.words.all { word -> word.pattern.isNotBlank() } })
+    }
+
 }
