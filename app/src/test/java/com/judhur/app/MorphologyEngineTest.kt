@@ -276,4 +276,18 @@ class MorphologyEngineTest {
         assertFalse(isValidArabicSearchInput("كتب123"))
     }
 
+    @Test
+    fun starterRootBankHasUniqueRootsAndWellFormedWordEntries() {
+        assertEquals(7, roots.size)
+        assertEquals(roots.size, roots.map { it.letters }.distinct().size)
+        assertTrue(roots.all { root -> root.letters.length == 3 && root.words.isNotEmpty() })
+        assertTrue(roots.all { root -> root.words.all { word ->
+            word.arabic.isNotBlank() && word.pattern.isNotBlank() && word.meaning.isNotBlank()
+        } })
+        assertTrue(roots.any { it.letters == "فتح" && it.words.any { word -> word.arabic == "مَفْتُوح" } })
+        assertTrue(roots.any { it.letters == "نصر" && it.words.any { word -> word.arabic == "مَنْصُور" } })
+        assertTrue(roots.any { it.letters == "دخل" && it.words.any { word -> word.arabic == "دُخُول" } })
+        assertTrue(roots.any { it.letters == "خرج" && it.words.any { word -> word.arabic == "مَخْرَج" } })
+    }
+
 }
