@@ -306,6 +306,16 @@ class MorphologyEngineTest {
     }
 
     @Test
+    fun rootExplorerSearchFindsQuranWordsByTheirReviewedRoot() {
+        assertEquals("خلق", findRootForSearch("خَلَقَ")?.letters)
+        assertEquals("حسد", findRootForSearch("حَاسِدٍ")?.letters)
+        assertEquals("حسد", findRootForSearch("حَسَدَ")?.letters)
+        assertEquals("قول", findRootForSearch("قُلْ")?.letters)
+        assertNull(findRootForSearch("abcخَلَقَ"))
+        assertNull(findRootForSearch("كلمةغيرموجودة"))
+    }
+
+    @Test
     fun starterRootBankIncludesRootsLinkedToQuranStudyWords() {
         assertEquals(9, roots.size)
         assertTrue(roots.any { it.letters == "خلق" })
