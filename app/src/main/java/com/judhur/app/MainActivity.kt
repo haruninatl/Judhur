@@ -170,7 +170,7 @@ private fun RootClassResult(input: String) {
         RootClass.WEAK -> "Generic templates are withheld until dedicated weak-root rules are implemented."
         RootClass.HAMZATED -> "Hamza is present. Dedicated spelling and morphology handling is needed."
         RootClass.DOUBLED -> "The second and third radicals match. Assimilation and spelling need dedicated handling."
-        RootClass.NOT_TRILITERAL -> "Enter three Arabic root letters without spaces. Vowel marks are optional."
+        RootClass.NOT_TRILITERAL -> "Enter three Arabic root letters. Vowel marks, tatweel, and spaces are okay; Latin letters and punctuation are not."
     }
     val weakDescription = when (analysis.weakRootType) {
         WeakRootType.INITIAL -> "Initial weak (مثال): weak letter in the first radical"
@@ -207,7 +207,9 @@ private fun RootClassResult(input: String) {
                 Spacer(Modifier.height(4.dp))
                 Text("Weak subtype is a spelling-based study hint, not a complete grammatical diagnosis.", color = Muted, fontSize = 11.sp)
             }
-            val curatedExamples = MorphologyEngine.curatedWeakExamples(analysis.root)
+            // Validate the original input; using the cleaned display root could
+            // accidentally show examples for contaminated input such as "abcوعد".
+            val curatedExamples = MorphologyEngine.curatedWeakExamples(input)
             if (curatedExamples.isNotEmpty()) {
                 Spacer(Modifier.height(12.dp))
                 Divider(color = PalePurple)
