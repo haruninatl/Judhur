@@ -464,3 +464,10 @@ internal fun buildQuranWordStudyPrompts(selectedReferences: Set<String>): List<S
                 )
             }
         }
+
+
+/** Qur'anic word occurrences already reviewed in the curated word-study bank. */
+internal fun quranOccurrencesForRoot(root: String): List<QuranWordStudyEntry> =
+    starterQuranWordStudy
+        .filter { it.root == root }
+        .distinctBy { it.reference to it.arabic }
