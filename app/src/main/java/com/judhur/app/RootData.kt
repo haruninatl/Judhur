@@ -63,6 +63,19 @@ internal val roots = listOf(
         Word("خَارِج", "فَاعِل", "one who goes out; outside"),
         Word("مَخْرَج", "مَفْعَل", "exit; way out")
     ))
+,
+    Root("خلق", "creating and bringing into existence", listOf(
+        Word("خَلَقَ", "فَعَلَ", "he created"),
+        Word("خَلْق", "فَعْل", "creation"),
+        Word("خَالِق", "فَاعِل", "creator"),
+        Word("مَخْلُوق", "مَفْعُول", "created being")
+    )),
+    Root("حسد", "envy and begrudging another's favor", listOf(
+        Word("حَسَدَ", "فَعَلَ", "he envied"),
+        Word("حَسَد", "فَعَل", "envy"),
+        Word("حَاسِد", "فَاعِل", "one who envies"),
+        Word("مَحْسُود", "مَفْعُول", "one who is envied")
+    ))
 )
 
 /**
