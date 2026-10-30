@@ -59,3 +59,20 @@ internal fun normalizeArabic(text: String): String = text
         }
     }
     .joinToString("")
+
+
+/**
+ * Search accepts Arabic words with optional vowel/Qur'anic marks, tatweel,
+ * and whitespace. Reject other characters before normalization so mixed
+ * scripts or punctuation cannot silently become a different search term.
+ */
+internal fun isValidArabicSearchInput(text: String): Boolean = text.all { character ->
+    character in '\u0621'..'\u064A' ||
+        character == '\u0671' ||
+        character in '\u0610'..'\u061A' ||
+        character in '\u064B'..'\u065F' ||
+        character == '\u0670' ||
+        character in '\u06D6'..'\u06ED' ||
+        character == '\u0640' ||
+        character.isWhitespace()
+}
