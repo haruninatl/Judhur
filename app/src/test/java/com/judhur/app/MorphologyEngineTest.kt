@@ -290,7 +290,7 @@ class MorphologyEngineTest {
 
     @Test
     fun starterRootBankHasUniqueRootsAndWellFormedWordEntries() {
-        assertEquals(9, roots.size)
+        assertEquals(10, roots.size)
         assertEquals(roots.size, roots.map { it.letters }.distinct().size)
         assertTrue(roots.all { root -> root.letters.length == 3 && root.words.isNotEmpty() })
         assertTrue(roots.all { root -> root.words.all { word ->
@@ -329,7 +329,7 @@ class MorphologyEngineTest {
 
     @Test
     fun starterRootBankIncludesRootsLinkedToQuranStudyWords() {
-        assertEquals(9, roots.size)
+        assertEquals(10, roots.size)
         assertTrue(roots.any { it.letters == "خلق" })
         assertTrue(roots.any { it.letters == "حسد" })
         assertTrue(roots.filter { it.letters == "خلق" || it.letters == "حسد" }
