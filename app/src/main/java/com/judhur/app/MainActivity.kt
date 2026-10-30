@@ -169,6 +169,7 @@ internal fun findRootForSearch(query: String): Root? {
     }
 }
 
+@Composable
 private fun RootClassResult(input: String) {
     val analysis = MorphologyEngine.analyzeRoot(input)
     val title = when (analysis.primaryClass) {
