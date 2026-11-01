@@ -147,7 +147,11 @@ private fun HomeScreen() {
                         Spacer(Modifier.height(8.dp))
                     }
                 }
-                else -> PracticeScreen()
+                else -> PracticeScreen(onOpenRoot = { root ->
+                    tab = "Explore"
+                    query = root.letters
+                    selected = root
+                })
             }
         }
         Divider(color = PalePurple)
@@ -372,7 +376,7 @@ private fun isPromptDue(prompt: StudyPrompt, prefs: android.content.SharedPrefer
 }
 
 @Composable
-private fun PracticeScreen() {
+private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     val context = LocalContext.current
     val progressPrefs = remember { context.getSharedPreferences("judhur_study_progress", android.content.Context.MODE_PRIVATE) }
     var lifetimeReviewed by remember { mutableIntStateOf(progressPrefs.getInt("lifetime_reviewed", 0)) }
@@ -585,6 +589,15 @@ private fun PracticeScreen() {
                     Text(item.answer, color = Ink, fontSize = 23.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(6.dp))
                     Text(item.detail, color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center)
+                    val linkedRoot = if (studySource == "Quran" && quranStudyMode == "Word study" && item.kind == "ROOT") {
+                        roots.firstOrNull { it.letters == item.answer }
+                    } else null
+                    if (linkedRoot != null) {
+                        Spacer(Modifier.height(10.dp))
+                        OutlinedButton(onClick = { onOpenRoot(linkedRoot) }) {
+                            Text("Open root details · ${linkedRoot.letters}")
+                        }
+                    }
                     Spacer(Modifier.height(18.dp))
                     Text("How well did you recall it?", color = Muted, fontSize = 13.sp)
                     Spacer(Modifier.height(8.dp))
