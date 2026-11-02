@@ -432,6 +432,11 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
         Text("CHOOSE YOUR WORD BANK", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
         Spacer(Modifier.height(4.dp))
         Text("Select the root groups you want to study. Each selected word can prompt you for its root, meaning, and pattern.", color = Muted, fontSize = 13.sp)
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = { selectedRootLetters = roots.map { it.letters }.toSet() }, modifier = Modifier.weight(1f)) { Text("Select all") }
+            OutlinedButton(onClick = { selectedRootLetters = emptySet() }, modifier = Modifier.weight(1f)) { Text("Clear selection") }
+        }
         Spacer(Modifier.height(6.dp))
         roots.forEach { root ->
             Row(Modifier.fillMaxWidth().clickable {
@@ -480,6 +485,11 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
         Text("SELECT VERSES · AL-IKHLAS, AL-FALAQ & AN-NAS", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
         Spacer(Modifier.height(4.dp))
         Text(if (quranStudyMode == "Verse recall") "Choose verses to recite from memory. The full verse is revealed on the review card." else "Choose verses to study word by word. Each card asks for a short gloss, a curated root where available, or a grammar note.", color = Muted, fontSize = 13.sp)
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = { selectedVerseReferences = starterQuranVerses.map { it.reference }.toSet() }, modifier = Modifier.weight(1f)) { Text("Select all") }
+            OutlinedButton(onClick = { selectedVerseReferences = emptySet() }, modifier = Modifier.weight(1f)) { Text("Clear selection") }
+        }
         Spacer(Modifier.height(6.dp))
         starterQuranVerses.forEach { verse ->
             Row(
