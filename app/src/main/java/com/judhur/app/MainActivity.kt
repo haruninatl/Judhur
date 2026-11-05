@@ -167,6 +167,9 @@ internal fun findRootForSearch(query: String): Root? {
     return roots.firstOrNull { root ->
         normalizeArabic(root.letters) == normalizedQuery ||
             root.words.any { word -> normalizeArabic(word.arabic) == normalizedQuery } ||
+            MorphologyEngine.curatedWeakExamples(root.letters).any { example ->
+                normalizeArabic(example.form) == normalizedQuery
+            } ||
             starterQuranWordStudy.any { entry ->
                 entry.root == root.letters && normalizeArabic(entry.arabic) == normalizedQuery
             }
