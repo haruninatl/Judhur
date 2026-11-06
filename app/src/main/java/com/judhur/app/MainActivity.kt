@@ -164,7 +164,7 @@ internal fun findRootForSearch(query: String): Root? {
     val normalizedQuery = normalizeArabic(query)
     if (normalizedQuery.isBlank()) return null
 
-    return roots.firstOrNull { root ->
+    val starterMatch = roots.firstOrNull { root ->
         normalizeArabic(root.letters) == normalizedQuery ||
             root.words.any { word -> normalizeArabic(word.arabic) == normalizedQuery } ||
             MorphologyEngine.curatedWeakExamples(root.letters).any { example ->
@@ -173,6 +173,13 @@ internal fun findRootForSearch(query: String): Root? {
             starterQuranWordStudy.any { entry ->
                 entry.root == root.letters && normalizeArabic(entry.arabic) == normalizedQuery
             }
+    }
+    if (starterMatch != null) return starterMatch
+
+    // Curated weak roots such as وعد and رمي have reviewed conjugations but
+    // are not yet part of the general starter lexicon.
+    return MorphologyEngine.curatedWeakRootForSearch(query)?.let { root ->
+        Root(root, "Curated weak-root study examples", emptyList())
     }
 }
 
