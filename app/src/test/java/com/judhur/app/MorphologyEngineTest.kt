@@ -342,4 +342,41 @@ class MorphologyEngineTest {
             .all { it.words.size == 4 && it.words.all { word -> word.pattern.isNotBlank() } })
     }
 
+
+    @Test
+    fun derivedFormsApplyTemplatesToSoundTriliteralRoots() {
+        val expectedPast = listOf(
+            "كَتَّبَ", "كَاتَبَ", "أَكْتَبَ", "تَكَتَّبَ",
+            "تَكَاتَبَ", "اِنْكَتَبَ", "اِكْتَتَبَ", "اِكْتَبَّ", "اِسْتَكْتَبَ"
+        )
+        val generatedPast = (2..10).map { number ->
+            val study = formStudyByNumber(number)!!
+            applyDerivedFormPattern("كتب", study.past).single()
+        }
+        assertEquals(expectedPast, generatedPast)
+    }
+
+    @Test
+    fun derivedFormPatternsGenerateSoundRootParticiplesAndVerbalNouns() {
+        (2..10).forEach { number ->
+            val study = formStudyByNumber(number)!!
+            assertTrue("Form $number past", applyDerivedFormPattern("كتب", study.past).isNotEmpty())
+            assertTrue("Form $number present", applyDerivedFormPattern("كتب", study.present).isNotEmpty())
+            assertTrue("Form $number verbal noun", applyDerivedFormPattern("كتب", study.verbalNoun).isNotEmpty())
+            assertTrue("Form $number active participle", applyDerivedFormPattern("كتب", study.activeParticiple).isNotEmpty())
+            if (study.passiveParticiple != "—") {
+                assertTrue("Form $number passive participle", applyDerivedFormPattern("كتب", study.passiveParticiple).isNotEmpty())
+            } else {
+                assertTrue(applyDerivedFormPattern("كتب", study.passiveParticiple).isEmpty())
+            }
+        }
+    }
+
+    @Test
+    fun derivedFormApplicationDoesNotGuessForWeakOrHamzatedRoots() {
+        assertTrue(applyDerivedFormPattern("قول", formStudyByNumber(10)!!.past).isEmpty())
+        assertTrue(applyDerivedFormPattern("أكل", formStudyByNumber(10)!!.past).isEmpty())
+        assertTrue(applyDerivedFormPattern("مدد", formStudyByNumber(10)!!.past).isEmpty())
+    }
+
 }
