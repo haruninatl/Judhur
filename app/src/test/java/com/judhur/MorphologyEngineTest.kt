@@ -1,0 +1,356 @@
+package com.judhur.app
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class MorphologyEngineTest {
+
+    @Test
+    fun normalizeArabicRemovesVowelsTatweelAndWhitespace() {
+        assertEquals("كاتب", normalizeArabic(" كَاتِـب "))
+    }
+
+    @Test
+    fun normalizeArabicNormalizesAlifVariantsAndMaqsuraForSearch() {
+        assertEquals("ايماني", normalizeArabic("إيمانى"))
+        assertEquals("القران", normalizeArabic("ٱلْقُرْآن"))
+    }
+
+    @Test
+    fun applyReplacesTemplateRadicalsWithRootLetters() {
+        val pattern = MorphologyPattern("فَاعِل", "active participle")
+        val result = MorphologyEngine.apply("كتب", pattern)
+
+        assertEquals("كَاتِب", result?.form)
+        assertEquals("كتب", result?.root)
+        assertEquals("فَاعِل", result?.template)
+    }
+
+    @Test
+    fun applyAcceptsRootWithVowelMarks() {
+        val result = MorphologyEngine.apply("كُتُب", MorphologyPattern("فَاعِل", "active participle"))
+
+        assertEquals("كَاتِب", result?.form)
+    }
+
+    @Test
+    fun classifyRootRecognizesSoundAndIrregularClasses() {
+        assertEquals(RootClass.SOUND_TRILITERAL, MorphologyEngine.classifyRoot("كتب"))
+        assertEquals(RootClass.WEAK, MorphologyEngine.classifyRoot("قول"))
+        assertEquals(RootClass.HAMZATED, MorphologyEngine.classifyRoot("أكل"))
+        assertEquals(RootClass.DOUBLED, MorphologyEngine.classifyRoot("مدد"))
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("كت"))
+    }
+
+    @Test
+    fun rootNormalizationRemovesArabicDiacriticsButPreservesRadicalIdentity() {
+        assertEquals("كتب", MorphologyEngine.normalizeRootLetters("كْتُبٌ"))
+        assertEquals("أكل", MorphologyEngine.normalizeRootLetters("أَكَلَ"))
+        assertEquals("ى", MorphologyEngine.normalizeRootLetters("ى"))
+    }
+
+    @Test
+    fun rootClassificationRejectsLatinAndMixedScriptInput() {
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("abc"))
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("كtب"))
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("abcكتب"))
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("كتب!"))
+        assertEquals(RootClass.NOT_TRILITERAL, MorphologyEngine.classifyRoot("كتة"))
+        assertEquals(RootClass.SOUND_TRILITERAL, MorphologyEngine.classifyRoot(" كَتـب "))
+    }
+
+    @Test
+    fun curatedExamplesRejectInvalidCharactersInsteadOfSilentlyCleaningInput() {
+        assertTrue(MorphologyEngine.curatedWeakExamples("abcوعد").isEmpty())
+        assertTrue(MorphologyEngine.hollowExamples("قول!").isEmpty())
+    }
+
+    @Test
+    fun analysisReportsOverlappingFeaturesInsteadOfOnlyOneClass() {
+        val weakHamzated = MorphologyEngine.analyzeRoot("أوى")
+        assertTrue(weakHamzated.isTriliteral)
+        assertTrue(weakHamzated.hasHamza)
+        assertTrue(weakHamzated.hasWeakRadical)
+        assertEquals(RootClass.HAMZATED, weakHamzated.primaryClass)
+
+        val doubled = MorphologyEngine.analyzeRoot("مدد")
+        assertTrue(doubled.isDoubled)
+        assertFalse(doubled.hasWeakRadical)
+        assertEquals(RootClass.DOUBLED, doubled.primaryClass)
+    }
+
+    @Test
+    fun weakRootsAreGroupedByWeakRadicalPosition() {
+        assertEquals(WeakRootType.INITIAL, MorphologyEngine.analyzeRoot("وعد").weakRootType)
+        assertEquals(WeakRootType.HOLLOW, MorphologyEngine.analyzeRoot("قول").weakRootType)
+        assertEquals(WeakRootType.DEFECTIVE, MorphologyEngine.analyzeRoot("رمي").weakRootType)
+        assertEquals(WeakRootType.LAFIF_MAFRUQ, MorphologyEngine.analyzeRoot("وقي").weakRootType)
+        assertEquals(WeakRootType.LAFIF_MAQRUN, MorphologyEngine.analyzeRoot("طوي").weakRootType)
+        assertEquals(WeakRootType.POSITION_UNCERTAIN, MorphologyEngine.analyzeRoot("قال").weakRootType)
+    }
+
+    @Test
+    fun applyPreservesHamzaAndRejectsRootsNeedingSpecialRules() {
+        val pattern = MorphologyPattern("فَاعِل", "active participle")
+
+        assertNull(MorphologyEngine.apply("قول", pattern))
+        assertNull(MorphologyEngine.apply("أكل", pattern))
+        assertNull(MorphologyEngine.apply("مدد", pattern))
+        assertNull(MorphologyEngine.apply("abc", pattern))
+    }
+
+    @Test
+    fun applyRejectsMalformedTemplatesWithoutAllThreeRadicalSlotsExactlyOnce() {
+        val root = "كتب"
+
+        assertNull(MorphologyEngine.apply(root, MorphologyPattern("مَفْعَ", "missing ل slot")))
+        assertNull(MorphologyEngine.apply(root, MorphologyPattern("فَعْعَل", "repeated ع slot")))
+        assertNull(MorphologyEngine.apply(root, MorphologyPattern("فَعْلَلَ", "quadriliteral template")))
+    }
+
+    @Test
+    fun applyAcceptsValidTemplatesWithEachRadicalSlotOnce() {
+        val root = "كتب"
+
+        assertEquals("كَاتِب", MorphologyEngine.apply(root, MorphologyPattern("فَاعِل", "active participle"))?.form)
+        assertEquals("مَكْتُوب", MorphologyEngine.apply(root, MorphologyPattern("مَفْعُول", "passive participle"))?.form)
+    }
+
+    @Test
+    fun applyRejectsRootsThatAreNotTriliteral() {
+        assertNull(MorphologyEngine.apply("كتبب", MorphologyPattern("فَعَلَ", "test")))
+        assertNull(MorphologyEngine.apply("كت", MorphologyPattern("فَعَلَ", "test")))
+    }
+
+    @Test
+    fun starterFormsContainsOneResultPerStarterPatternForSoundRoot() {
+        assertEquals(
+            MorphologyEngine.starterPatterns.size,
+            MorphologyEngine.generateStarterForms("درس").size
+        )
+    }
+
+    @Test
+    fun starterFormsDoesNotGenerateGenericFormsForIrregularRoot() {
+        assertEquals(emptyList<PatternResult>(), MorphologyEngine.generateStarterForms("قول"))
+    }
+
+    @Test
+    fun hollowExamplesReturnCuratedFormsForReviewedRootsOnly() {
+        val qawl = MorphologyEngine.hollowExamples("قَوْل")
+        assertEquals(listOf("قَالَ", "يَقُولُ", "قُلْ", "قَوْلٌ"), qawl.map { it.form })
+
+        val sale = MorphologyEngine.hollowExamples("بيع")
+        assertEquals(listOf("بَاعَ", "يَبِيعُ", "بِعْ", "بَيْعٌ"), sale.map { it.form })
+
+        assertTrue(MorphologyEngine.hollowExamples("كتب").isEmpty())
+        assertTrue(MorphologyEngine.hollowExamples("نور").isEmpty())
+    }
+
+    @Test
+    fun quranStudyPromptsUseVerifiedVerseReferencesAndText() {
+        val prompts = buildQuranStudyPrompts(setOf("112:3 · سورة الإخلاص"))
+
+        assertEquals(1, prompts.size)
+        assertEquals("QUR'AN VERSE", prompts.single().kind)
+        assertEquals("112:3 · سورة الإخلاص", prompts.single().question)
+        assertEquals("لَمْ يَلِدْ وَلَمْ يُولَدْ", prompts.single().answer)
+    }
+
+    @Test
+    fun quranStudyPromptsRespectSelectedVerseBank() {
+        assertEquals(starterQuranVerses.size, buildQuranStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+        assertTrue(buildQuranStudyPrompts(emptySet()).isEmpty())
+    }
+
+    @Test
+    fun quranWordStudyCreatesMeaningGrammarAndAvailableRootCards() {
+        val prompts = buildQuranWordStudyPrompts(setOf("112:1 · سورة الإخلاص"))
+
+        assertEquals(10, prompts.size)
+        assertEquals(4, prompts.count { it.kind == "QUR'AN WORD MEANING" })
+        assertEquals(4, prompts.count { it.kind == "QUR'AN WORD GRAMMAR" })
+        assertEquals(2, prompts.count { it.kind == "QUR'AN WORD ROOT" })
+        assertTrue(prompts.any { it.question.endsWith("قُلْ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "قول" })
+        assertTrue(prompts.any { it.question.endsWith("هُوَ") && it.kind == "QUR'AN WORD MEANING" && it.answer == "He" })
+        assertFalse(prompts.any { it.question.endsWith("هُوَ") && it.kind == "QUR'AN WORD ROOT" })
+        assertFalse(prompts.any { it.question.endsWith("ٱللَّهُ") && it.kind == "QUR'AN WORD ROOT" })
+    }
+
+    @Test
+    fun quranWordStudyDoesNotCreateCardsForUnreviewedVerses() {
+        assertTrue(buildQuranWordStudyPrompts(setOf("115:1 · سورة الفيل")).isEmpty())
+        assertTrue(buildQuranWordStudyPrompts(emptySet()).isEmpty())
+    }
+    @Test
+    fun quranWordStudyCoversReviewedWordsInAllFourIkhlasVerses() {
+        assertEquals(5, buildQuranWordStudyPrompts(setOf("112:2 · سورة الإخلاص")).size)
+        assertEquals(10, buildQuranWordStudyPrompts(setOf("112:3 · سورة الإخلاص")).size)
+        assertEquals(13, buildQuranWordStudyPrompts(setOf("112:4 · سورة الإخلاص")).size)
+        assertEquals(38, buildQuranWordStudyPrompts(starterQuranVerses.filter { it.reference.startsWith("112:") }.map { it.reference }.toSet()).size)
+        assertEquals(155, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+    }
+
+    @Test
+    fun quranWordStudyCoversAllFiveAlFalaqVerses() {
+        val references = (1..5).map { "113:$it · سورة الفلق" }
+        val prompts = buildQuranWordStudyPrompts(references.toSet())
+
+        assertTrue(prompts.isNotEmpty())
+        assertTrue(prompts.any { it.question.endsWith("أَعُوذُ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "عوذ" })
+        assertTrue(prompts.any { it.question.endsWith("ٱلنَّفَّاثَاتِ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "نفث" })
+        assertTrue(prompts.any { it.question.endsWith("حَاسِدٍ") && it.kind == "QUR'AN WORD MEANING" && it.answer == "An envier" })
+        assertEquals(5, buildQuranStudyPrompts(references.toSet()).size)
+    }
+
+    @Test
+    fun quranStudyPromptsCoverAllSixAnNasVerses() {
+        val references = (1..6).map { "114:$it · سورة الناس" }
+        val prompts = buildQuranStudyPrompts(references.toSet())
+
+        assertEquals(6, prompts.size)
+        assertEquals("قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ", prompts.first().answer)
+        assertEquals("مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ", prompts.last().answer)
+    }
+
+    @Test
+    fun quranWordStudyCoversAnNasMeaningsRootsAndGrammar() {
+        val references = (1..6).map { "114:$it · سورة الناس" }
+        val prompts = buildQuranWordStudyPrompts(references.toSet())
+
+        assertEquals(56, prompts.size)
+        assertTrue(prompts.any { it.question.endsWith("يُوَسْوِسُ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "وسوس" })
+        assertTrue(prompts.any { it.question.endsWith("ٱلْخَنَّاسِ") && it.kind == "QUR'AN WORD MEANING" && it.answer == "The one who withdraws" })
+        assertTrue(prompts.any { it.question.endsWith("صُدُورِ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "صدر" })
+        assertEquals(6, buildQuranStudyPrompts(references.toSet()).size)
+    }
+
+
+    @Test
+    fun hollowExamplesIncludeReviewedSleepAndFearRoots() {
+        val sleep = MorphologyEngine.hollowExamples("نوم")
+        assertEquals(listOf("نَامَ", "يَنَامُ", "نَمْ", "نَوْمٌ"), sleep.map { it.form })
+
+        val fear = MorphologyEngine.hollowExamples("خوف")
+        assertEquals(listOf("خَافَ", "يَخَافُ", "خَفْ", "خَوْفٌ"), fear.map { it.form })
+
+        assertTrue(MorphologyEngine.hollowExamples("نوم").all { it.note.isNotBlank() })
+        assertTrue(MorphologyEngine.hollowExamples("خوف").all { it.note.isNotBlank() })
+    }
+
+    @Test
+    fun curatedWeakExamplesIncludeInitialWeakRoots() {
+        val promise = MorphologyEngine.curatedWeakExamples("وعد")
+        assertEquals(listOf("وَعَدَ", "يَعِدُ", "عِدْ", "وَعْدٌ"), promise.map { it.form })
+
+        val connection = MorphologyEngine.curatedWeakExamples("وصل")
+        assertEquals(listOf("وَصَلَ", "يَصِلُ", "صِلْ", "وَصْلٌ"), connection.map { it.form })
+
+        assertTrue(MorphologyEngine.curatedWeakExamples("كتب").isEmpty())
+        assertTrue(MorphologyEngine.curatedWeakExamples("وعد").all { it.note.isNotBlank() })
+    }
+    @Test
+    fun curatedWeakExamplesIncludeDefectiveWeakRoots() {
+        val throwing = MorphologyEngine.curatedWeakExamples("رمي")
+        assertEquals(listOf("رَمَى", "يَرْمِي", "اِرْمِ", "رَمْيٌ"), throwing.map { it.form })
+
+        val supplication = MorphologyEngine.curatedWeakExamples("دعو")
+        assertEquals(listOf("دَعَا", "يَدْعُو", "اُدْعُ", "دُعَاءٌ"), supplication.map { it.form })
+
+        assertTrue(MorphologyEngine.curatedWeakExamples("رمي").all { it.note.isNotBlank() })
+        assertTrue(MorphologyEngine.curatedWeakExamples("دعو").all { it.note.isNotBlank() })
+        assertTrue(MorphologyEngine.hollowExamples("رمي").isEmpty())
+    }
+
+    @Test
+    fun studyPromptKeysSeparateCardsWithDifferentContext() {
+        val first = StudyPrompt("QURAN WORD MEANING", "ٱلنَّاسِ", "Mankind", "114:1 · سورة الناس")
+        val sameCard = first.copy()
+        val otherVerse = first.copy(detail = "114:2 · سورة الناس")
+        val otherAnswer = first.copy(answer = "People")
+
+        assertEquals(studyPromptKey(first), studyPromptKey(sameCard))
+        assertTrue(studyPromptKey(first) != studyPromptKey(otherVerse))
+        assertTrue(studyPromptKey(first) != studyPromptKey(otherAnswer))
+    }
+
+    @Test
+    fun rootExplorerSearchValidationRejectsContaminatedInputBeforeNormalization() {
+        assertTrue(isValidArabicSearchInput("كَاتِب"))
+        assertTrue(isValidArabicSearchInput(" كَاتِـب "))
+        assertTrue(isValidArabicSearchInput("ٱلْقُرْآن"))
+        assertFalse(isValidArabicSearchInput("abcكتب"))
+        assertFalse(isValidArabicSearchInput("كtب"))
+        assertFalse(isValidArabicSearchInput("كتب!"))
+        assertFalse(isValidArabicSearchInput("كتب123"))
+    }
+
+    @Test
+    fun starterRootBankHasUniqueRootsAndWellFormedWordEntries() {
+        assertEquals(10, roots.size)
+        assertEquals(roots.size, roots.map { it.letters }.distinct().size)
+        assertTrue(roots.all { root -> root.letters.length == 3 && root.words.isNotEmpty() })
+        assertTrue(roots.all { root -> root.words.all { word ->
+            word.arabic.isNotBlank() && word.pattern.isNotBlank() && word.meaning.isNotBlank()
+        } })
+        assertTrue(roots.any { it.letters == "فتح" && it.words.any { word -> word.arabic == "مَفْتُوح" } })
+        assertTrue(roots.any { it.letters == "نصر" && it.words.any { word -> word.arabic == "مَنْصُور" } })
+        assertTrue(roots.any { it.letters == "دخل" && it.words.any { word -> word.arabic == "دُخُول" } })
+        assertTrue(roots.any { it.letters == "خرج" && it.words.any { word -> word.arabic == "مَخْرَج" } })
+    }
+
+    @Test
+    fun rootExplorerConnectsReviewedRootsToQuranWordStudyOccurrences() {
+        val creation = quranOccurrencesForRoot("خلق")
+        assertEquals(1, creation.size)
+        assertEquals("خَلَقَ", creation.single().arabic)
+        assertEquals("113:2 · سورة الفلق", creation.single().reference)
+
+        val envy = quranOccurrencesForRoot("حسد")
+        assertEquals(2, envy.size)
+        assertTrue(envy.any { it.arabic == "حَاسِدٍ" && it.reference == "113:5 · سورة الفلق" })
+        assertTrue(envy.any { it.arabic == "حَسَدَ" && it.reference == "113:5 · سورة الفلق" })
+
+        assertTrue(quranOccurrencesForRoot("كتب").isEmpty())
+    }
+
+    @Test
+    fun rootExplorerSearchFindsQuranWordsByTheirReviewedRoot() {
+        assertEquals("خلق", findRootForSearch("خَلَقَ")?.letters)
+        assertEquals("حسد", findRootForSearch("حَاسِدٍ")?.letters)
+        assertEquals("حسد", findRootForSearch("حَسَدَ")?.letters)
+        assertEquals("قول", findRootForSearch("قُلْ")?.letters)
+        assertEquals("قول", findRootForSearch("يَقُولُ")?.letters)
+        assertEquals("قول", findRootForSearch("قَالَ")?.letters)
+        assertEquals("وعد", findRootForSearch("يَعِدُ")?.letters)
+        assertEquals("رمي", findRootForSearch("اِرْمِ")?.letters)
+        assertEquals("وعد", findRootForSearch("وعد")?.letters)
+        assertEquals("رمي", findRootForSearch("رمي")?.letters)
+        assertNull(findRootForSearch("abcخَلَقَ"))
+        assertNull(findRootForSearch("كلمةغيرموجودة"))
+    }
+
+    @Test
+    fun starterRootBankIncludesRootsLinkedToQuranStudyWords() {
+        assertEquals(10, roots.size)
+        assertTrue(roots.any { it.letters == "خلق" })
+        assertTrue(roots.any { it.letters == "حسد" })
+        assertTrue(roots.filter { it.letters == "خلق" || it.letters == "حسد" }
+            .all { it.words.size == 4 && it.words.all { word -> word.pattern.isNotBlank() } })
+    }
+
+
+    @Test
+    fun derivedFormReferenceCoversFormsOneThroughTen() {
+        assertEquals((1..10).toList(), derivedFormStudies.map { it.number })
+        assertEquals("Multiple سماعي patterns", formStudyByNumber(1)?.verbalNoun)
+        assertEquals("اِفْتَعَلَ", formStudyByNumber(8)?.past)
+        assertEquals("اِسْتَفْعَلَ", formStudyByNumber(10)?.past)
+        assertNull(formStudyByNumber(0))
+        assertNull(formStudyByNumber(11))
+        assertTrue(derivedFormStudies.all { it.note.isNotBlank() && it.present.isNotBlank() })
+    }
+}
