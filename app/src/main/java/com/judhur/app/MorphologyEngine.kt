@@ -116,6 +116,19 @@ internal object MorphologyEngine {
         )
     )
 
+    /**
+     * Resolves a reviewed weak root from either its three radicals or one of
+     * its curated forms. This lets search reach roots outside the starter bank.
+     */
+    fun curatedWeakRootForSearch(query: String): String? {
+        val normalized = normalizeArabic(query)
+        if (normalized.isBlank()) return null
+        return curatedRootExamples.entries.firstOrNull { (root, examples) ->
+            normalizeArabic(root) == normalized ||
+                examples.any { normalizeArabic(it.form) == normalized }
+        }?.key
+    }
+
     /** Returns only reviewed examples for supported weak-root families. */
     fun curatedWeakExamples(root: String): List<CuratedRootExample> {
         val analysis = analyzeRoot(root)
