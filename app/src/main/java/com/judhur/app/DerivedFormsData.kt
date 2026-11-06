@@ -20,3 +20,16 @@ internal val derivedFormStudies = listOf(
 
 internal fun formStudyByNumber(number: Int): DerivedFormStudy? =
     derivedFormStudies.firstOrNull { it.number == number }
+
+
+/**
+ * Applies slash-separated وزن templates to a sound triliteral root.
+ * Unsupported or descriptive entries (such as "—") are omitted rather than guessed.
+ */
+internal fun applyDerivedFormPattern(root: String, patternText: String): List<String> =
+    patternText.split("/")
+        .map { it.trim() }
+        .filter { it.isNotBlank() && it != "—" }
+        .mapNotNull { template ->
+            MorphologyEngine.apply(root, MorphologyPattern(template, "Derived-form study pattern"))?.form
+        }
