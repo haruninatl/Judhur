@@ -67,7 +67,7 @@ private fun HomeScreen() {
             Text("Explore roots, patterns, and related words.", color = Color(0xFFE8E0F1), fontSize = 14.sp)
         }
         Row(Modifier.fillMaxWidth().background(Color.White).padding(horizontal = 10.dp, vertical = 6.dp)) {
-            listOf("Explore", "Patterns", "Practice").forEach { label ->
+            listOf("Explore", "Patterns", "Forms I–X", "Practice").forEach { label ->
                 TextButton(onClick = { tab = label; selected = null }, modifier = Modifier.weight(1f)) {
                     Text(label, color = if (tab == label) Purple else Muted, fontWeight = if (tab == label) FontWeight.Bold else FontWeight.Normal)
                 }
@@ -147,6 +147,7 @@ private fun HomeScreen() {
                         Spacer(Modifier.height(8.dp))
                     }
                 }
+                "Forms I–X" -> FormStudyScreen()
                 else -> PracticeScreen(onOpenRoot = { root ->
                     tab = "Explore"
                     query = root.letters
