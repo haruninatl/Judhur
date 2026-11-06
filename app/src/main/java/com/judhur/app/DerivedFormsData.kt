@@ -1,4 +1,4 @@
-package com.judhur
+package com.judhur.app
 
 internal data class DerivedFormStudy(
     val number: Int, val name: String, val past: String, val present: String,
