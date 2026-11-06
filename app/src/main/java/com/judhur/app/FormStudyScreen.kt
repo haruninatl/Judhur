@@ -21,14 +21,17 @@ internal fun FormStudyScreen() {
     var selectedForm by remember { mutableIntStateOf(1) }
     var root by remember { mutableStateOf("كتب") }
     val study = formStudyByNumber(selectedForm)!!
+    val analysis = MorphologyEngine.analyzeRoot(root)
+    val canGenerate = analysis.isTriliteral &&
+        analysis.primaryClass == RootClass.SOUND_TRILITERAL
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("THE TEN DERIVED FORMS", color = FormPurple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.3.sp)
         Text("الأَوْزَانُ الصَّرْفِيَّة", color = FormDeepPurple, fontSize = 27.sp, fontWeight = FontWeight.Bold)
-        Text("A reference for the common patterns of the ten derived triliteral forms. Select a form to study its principal patterns.", color = FormMuted, fontSize = 14.sp)
+        Text("Study the common patterns of the ten derived triliteral forms. For sound roots, the selected pattern can now be applied to the root.", color = FormMuted, fontSize = 14.sp)
         OutlinedTextField(
             value = root, onValueChange = { root = it },
             modifier = Modifier.fillMaxWidth(), singleLine = true,
-            label = { Text("Root for reference (جذر)") },
+            label = { Text("Triliteral root (جذر)") },
             placeholder = { Text("كتب") }
         )
         Text("Choose a form", color = FormInk, fontWeight = FontWeight.SemiBold)
@@ -48,18 +51,43 @@ internal fun FormStudyScreen() {
         Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(16.dp)) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(study.name, color = FormDeepPurple, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                Text("Root entered: ${root.ifBlank { "—" }}", color = FormMuted, fontSize = 12.sp)
+                Text("Root entered: ${analysis.root.ifBlank { "—" }}", color = FormMuted, fontSize = 12.sp)
                 FormPatternLine("Past · المَاضِي", study.past)
                 FormPatternLine("Present · المُضَارِع", study.present)
                 FormPatternLine("Verbal noun · المَصْدَر", study.verbalNoun)
                 FormPatternLine("Active participle · اِسْمُ الفَاعِل", study.activeParticiple)
                 FormPatternLine("Passive participle · اِسْمُ المَفْعُول", study.passiveParticiple)
                 Divider(color = FormPalePurple)
+                Text("Applied to this root · التَّطْبِيق", color = FormPurple, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                when {
+                    !analysis.isTriliteral -> Text("Enter exactly three Arabic root letters. Diacritics and spaces are ignored.", color = FormMuted, fontSize = 13.sp)
+                    !canGenerate -> Text("Automatic application is not enabled for this root class yet. This root may require weak-letter, hamza, or doubled-root rules. The patterns above remain available for study.", color = FormMuted, fontSize = 13.sp)
+                    selectedForm == 1 -> Text("Form I is not generated automatically: its past/present vowel patterns and verbal nouns are lexical and must be verified for each verb. The participle patterns are shown above as references.", color = FormMuted, fontSize = 13.sp)
+                    else -> {
+                        FormGeneratedLine("Past", applyDerivedFormPattern(analysis.root, study.past))
+                        FormGeneratedLine("Present", applyDerivedFormPattern(analysis.root, study.present))
+                        FormGeneratedLine("Verbal noun", applyDerivedFormPattern(analysis.root, study.verbalNoun))
+                        FormGeneratedLine("Active participle", applyDerivedFormPattern(analysis.root, study.activeParticiple))
+                        FormGeneratedLine("Passive participle", applyDerivedFormPattern(analysis.root, study.passiveParticiple))
+                        Text("Pattern application only: this does not prove that a word is attested or establish its meaning. Form VIII assimilation and other lexical exceptions still need review.", color = FormMuted, fontSize = 11.sp)
+                    }
+                }
+                Divider(color = FormPalePurple)
                 Text("Meaning and usage", color = FormPurple, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 Text(study.note, color = FormInk, fontSize = 14.sp)
             }
         }
-        Text("Important: these are وزن patterns, not automatically generated conjugations for the entered root. Form I has multiple lexical patterns; weak, hamzated, and doubled roots can require additional changes. A form’s meaning must be checked against actual usage.", color = FormMuted, fontSize = 12.sp)
+        Text("Automatic application currently supports sound triliteral roots only. Weak, hamzated, and doubled roots are deliberately held back until their specific rules are implemented; no guessed forms are displayed.", color = FormMuted, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun FormGeneratedLine(label: String, forms: List<String>) {
+    if (forms.isNotEmpty()) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(label, color = FormMuted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            Text(forms.joinToString(" / "), color = FormDeepPurple, fontSize = 21.sp, fontWeight = FontWeight.Medium)
+        }
     }
 }
 
