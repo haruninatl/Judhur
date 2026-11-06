@@ -327,6 +327,8 @@ class MorphologyEngineTest {
         assertEquals("قول", findRootForSearch("قَالَ")?.letters)
         assertEquals("وعد", findRootForSearch("يَعِدُ")?.letters)
         assertEquals("رمي", findRootForSearch("اِرْمِ")?.letters)
+        assertEquals("وعد", findRootForSearch("وعد")?.letters)
+        assertEquals("رمي", findRootForSearch("رمي")?.letters)
         assertNull(findRootForSearch("abcخَلَقَ"))
         assertNull(findRootForSearch("كلمةغيرموجودة"))
     }
