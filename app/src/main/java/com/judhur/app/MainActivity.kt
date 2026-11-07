@@ -345,6 +345,28 @@ private fun RootDetail(root: Root) {
                     }
                 }
             }
+            val doubledInflections = MorphologyEngine.doubledInflectionExamples(root.letters)
+            if (doubledInflections.isNotEmpty()) {
+                Spacer(Modifier.height(14.dp))
+                Divider(color = PalePurple)
+                Spacer(Modifier.height(10.dp))
+                Text("الإِدْغَامُ وَفَكُّ الإِدْغَامِ", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.1.sp)
+                Text(
+                    "The same two radicals may appear joined (shadda) or separately. The governing environment determines whether joining is required, separation is required, or both are permitted.",
+                    color = Muted,
+                    fontSize = 12.sp
+                )
+                doubledInflections.forEach { example ->
+                    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                        Text(example.context, color = Ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        if (example.contracted != null) {
+                            Text("إِدْغَام:  ${example.contracted}", color = DeepPurple, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        }
+                        Text("فَكّ:  ${example.uncontracted}", color = DeepPurple, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text(example.rule, color = Muted, fontSize = 12.sp)
+                    }
+                }
+            }
             val quranOccurrences = quranOccurrencesForRoot(root.letters)
             if (quranOccurrences.isNotEmpty()) {
                 Spacer(Modifier.height(14.dp))
