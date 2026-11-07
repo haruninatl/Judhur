@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "expected_total_rows": 435,
+  "batches": {
+    "al-adiyat-100.csv": 40,
+    "al-alaq-096-1-5.csv": 20,
+    "al-alaq-096-6-10.csv": 17,
+    "al-asr-103.csv": 14,
+    "al-bayyinah-098.csv": 38,
+    "al-falaq-113.csv": 23,
+    "al-fatihah-001.csv": 28,
+    "al-fil-105.csv": 23,
+    "al-ikhlas-112.csv": 15,
+    "al-kawthar-108.csv": 10,
+    "al-masad-111-1-2.csv": 11,
+    "al-masad-111-3.csv": 4,
+    "al-maun-107.csv": 25,
+    "al-qadr-097.csv": 30,
+    "al-qariah-101.csv": 36,
+    "an-nas-114.csv": 20,
+    "at-takathur-102.csv": 28,
+    "az-zalzalah-099.csv": 36,
+    "quraysh-106.csv": 17
+  }
+}

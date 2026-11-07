@@ -37,7 +37,7 @@ Before a batch is accepted, run:
 python3 tools/quran_batch/validate_batch.py path/to/your-batch.csv
 ```
 
-The validator checks required fields, references, token ordering, duplicate tokens, consistent verse text, root-field shape, HTTPS provenance, and review status. GitHub Actions validates each batch during generation on every build. **This is a structural check only**: it does not verify Qur'anic orthography, roots, glosses, or i'rab. Those remain subject to careful source checking and scholarly review. The generator now produces the Kotlin entries automatically. Existing legacy entries remain manually curated until they are migrated in reviewed batches.
+The validator checks required fields, references, token ordering, duplicate tokens, consistent verse text, root-field shape, HTTPS provenance, and review status. GitHub Actions validates each batch during generation on every build. A checked-in `tools/quran_batch/batch_counts.json` manifest also locks the expected row count of every batch and the total dataset size; CI fails if a file disappears, an untracked batch appears, or any row count changes. Update the manifest deliberately whenever a reviewed batch is intentionally expanded or corrected, and keep the per-file and total counts in sync. **This is a structural check only**: it does not verify Qur'anic orthography, roots, glosses, or i'rab. Those remain subject to careful source checking and scholarly review. The generator now produces the Kotlin entries automatically. Existing legacy entries remain manually curated until they are migrated in reviewed batches.
 
 ## Important scope notes
 

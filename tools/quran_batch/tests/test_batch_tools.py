@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools.quran_batch import generate_kotlin, validate_batch  # noqa: E402
+from tools.quran_batch import generate_kotlin, validate_batch, validate_counts  # noqa: E402
 
 FIELDS = list(validate_batch.REQUIRED_COLUMNS)
 BASE_ROW = {
@@ -87,6 +87,55 @@ class BatchValidatorTests(unittest.TestCase):
             path = self.write_csv(directory, [row])
             with self.assertRaisesRegex(ValueError, "failed validation"):
                 generate_kotlin.read_rows([path])
+
+
+class BatchCountManifestTests(unittest.TestCase):
+    def write_fixture(self, directory, rows_by_name, expected_counts, expected_total):
+        batch_dir = Path(directory) / "batches"
+        batch_dir.mkdir()
+        for name, rows in rows_by_name.items():
+            with (batch_dir / name).open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=FIELDS)
+                writer.writeheader()
+                writer.writerows(rows)
+        manifest_path = Path(directory) / "manifest.json"
+        manifest_path.write_text(
+            __import__("json").dumps({
+                "version": 1,
+                "expected_total_rows": expected_total,
+                "batches": expected_counts,
+            }),
+            encoding="utf-8",
+        )
+        return manifest_path, batch_dir
+
+    def test_manifest_accepts_exact_batch_and_total_counts(self):
+        rows = [{**BASE_ROW, "token_order": "1"}, {**BASE_ROW, "token_order": "2"}]
+        with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:
+            manifest, batches = self.write_fixture(
+                directory, {"sample.csv": rows}, {"sample.csv": 2}, 2
+            )
+            self.assertEqual([], validate_counts.validate(manifest, batches))
+
+    def test_manifest_detects_deleted_rows(self):
+        rows = [{**BASE_ROW, "token_order": "1"}]
+        with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:
+            manifest, batches = self.write_fixture(
+                directory, {"sample.csv": rows}, {"sample.csv": 2}, 2
+            )
+            errors = validate_counts.validate(manifest, batches)
+            self.assertTrue(any("expected 2 word rows, found 1" in e for e in errors))
+            self.assertTrue(any("Total word rows: expected 2, found 1" in e for e in errors))
+
+    def test_manifest_detects_missing_and_untracked_batch_files(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:
+            manifest, batches = self.write_fixture(
+                directory, {"extra.csv": [{**BASE_ROW}]},
+                {"missing.csv": 1}, 1
+            )
+            errors = validate_counts.validate(manifest, batches)
+            self.assertTrue(any("Missing batch file: missing.csv" in e for e in errors))
+            self.assertTrue(any("Untracked batch file: extra.csv" in e for e in errors))
 
 
 if __name__ == "__main__":
