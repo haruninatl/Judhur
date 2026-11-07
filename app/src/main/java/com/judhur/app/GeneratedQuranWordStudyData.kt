@@ -433,7 +433,7 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم بلم",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5"
-    )
+    ),
     QuranWordStudyEntry(
         reference = "97:1 · سورة القدر",
         arabic = "إِنَّآ",
@@ -3763,6 +3763,5 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + اسم معرف مجرور معطوف",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=6"
-    ),
-
+    )
 )
