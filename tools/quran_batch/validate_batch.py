@@ -79,8 +79,8 @@ def validate(path: Path) -> list[str]:
                 errors.append(f"{label}: verse_text differs within {values['reference']}.")
 
 
-        if values["root"] and len(values["root"]) != 3:
-            errors.append(f"{label}: root must be three Arabic letters or blank when no root is assigned.")
+        if values["root"] and (len(values["root"]) not in (3, 4) or not re.fullmatch(r"[\u0621-\u063A\u0641-\u064A\u0671-\u06D3]{3,4}", values["root"])):
+            errors.append(f"{label}: root must be a three- or four-letter Arabic root, or blank when no root is assigned.")
 
         if values["source_url"] and not values["source_url"].startswith("https://"):
             errors.append(f"{label}: source_url must use HTTPS.")

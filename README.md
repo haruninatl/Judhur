@@ -21,7 +21,7 @@ Judhur is a native Android study app for exploring Arabic roots, word patterns (
 
 ## Qur'anic data and scope
 
-The Qur'anic Arabic is checked against Quran.com. Word-level root and grammar notes for Al-Fatiha, Al-Ikhlas, and selected Al-Falaq entries are manually curated with reference to the Quranic Arabic Corpus; An-Nas entries are concise manually curated study notes. The Corpus states that it is available under the GNU General Public License; its licensing and attribution terms apply to Corpus material used from it. This project does not claim that every app component or every manually authored entry is licensed under the same terms.
+The Qur'anic Arabic is checked against Quran.com. Word-level root and grammar notes for Al-Fatiha, Al-Ikhlas, Al-Falaq, An-Nas, and Al-Masad are checked against the Quranic Arabic Corpus; An-Nas notes are manually curated study aids cross-checked against the Corpus. Al-Kawthar and Al-Asr lexical notes are manually curated, with verse text checked against Quran.com. The Corpus states that it is available under the GNU General Public License; its licensing and attribution terms apply to Corpus material used from it. This project does not claim that every app component or every manually authored entry is licensed under the same terms.
 
 Short glosses are study aids, not a full translation or tafsir. Null root fields mean no triliteral root is assigned for that token in this starter set. Entries are intentionally limited to reviewed passages; unreviewed verses do not generate cards.
 
@@ -29,7 +29,7 @@ Short glosses are study aids, not a full translation or tafsir. Null root fields
 
 New word-study passages are being moved toward a batch workflow rather than one Kotlin edit per verse. Start with the CSV schema in `tools/quran_batch/template.csv`; each row represents one token, and all rows for a verse repeat the same verse reference and verse text. Include token order, an app-authored gloss, an optional three-letter root, concise Arabic grammar, source name and URL, and a `reviewed` status.
 
-Place each reviewed CSV batch in `tools/quran_batch/batches/`. The generator combines all batch files in reference/token order and writes `GeneratedQuranWordStudyData.kt`; the app reads those generated entries alongside its existing curated entries. Source name and URL are retained with each generated entry. Do not edit the generated Kotlin file by hand. Run the generator after adding or changing CSV files, then commit both the CSV and generated Kotlin file. GitHub Actions regenerates the file and fails if the committed output is stale.
+Place each reviewed CSV batch in `tools/quran_batch/batches/`. The generator combines all batch files in reference/token order and writes `GeneratedQuranWordStudyData.kt`; the app reads its Qur'an word-study bank entirely from these generated entries. The previously hand-maintained starter entries have been migrated into reviewed CSV batches. Source name and URL are retained with each entry. Do not edit the generated Kotlin file by hand. Run the generator after adding or changing CSV files, then commit both the CSV and generated Kotlin file. GitHub Actions regenerates the file and fails if the committed output is stale.
 
 Before a batch is accepted, run:
 
@@ -49,12 +49,11 @@ Open this repository in Android Studio (current stable version recommended) and 
 
 ## Next steps
 
-1. Migrate remaining manually curated Qur'anic word-study entries into reviewed CSV batches.
-2. Expand the reviewed verse bank in efficient, checked batches.
-3. Add source/provenance metadata to lexical entries.
-4. Expand the root dictionary using appropriately licensed sources.
-5. Improve morphology coverage for weak, hamzated, and doubled roots.
-6. Verify the app on a physical Android device and refine the study workflow.
+1. Expand the reviewed verse bank in efficient, checked batches.
+2. Add source/provenance metadata to the remaining lexical dictionary entries.
+3. Expand the root dictionary using appropriately licensed sources.
+4. Improve morphology coverage for weak, hamzated, and doubled roots.
+5. Verify the app on a physical Android device and refine the study workflow.
 
 ### Hamza study scope
 - Initial hamza: curated Form I examples for أخذ and أكل, including خُذْ and كُلْ.

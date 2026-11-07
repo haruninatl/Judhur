@@ -85,4 +85,15 @@ class QuranWordStudyProvenanceTest {
         assertTrue(prompts.any { it.kind == "QUR'AN WORD ROOT" && it.answer == "تبب" })
         assertTrue(prompts.all { it.detail.contains("Quranic Arabic Corpus") })
     }
+    @Test
+    fun migratedBatchEntriesRetainProvenanceAndQuadriliteralRoots() {
+        assertTrue(starterQuranWordStudy.isNotEmpty())
+        assertTrue(starterQuranWordStudy.all {
+            it.sourceName != null && it.sourceUrl?.startsWith("https://") == true
+        })
+        assertTrue(starterQuranWordStudy.any { it.root == "وسوس" })
+        assertTrue(starterQuranWordStudy.first { it.reference.startsWith("114:") }
+            .sourceNote.contains("Quranic Arabic Corpus"))
+    }
+
 }
