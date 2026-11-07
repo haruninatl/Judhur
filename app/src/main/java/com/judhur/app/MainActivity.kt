@@ -970,7 +970,13 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                 } else {
                     Text("Try to recall the ${item.kind.lowercase()} before revealing the answer.", color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(18.dp))
-                    Button(onClick = { revealed = true }) { Text("Reveal answer") }
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedButton(onClick = {
+                            index++
+                            revealed = false
+                        }) { Text("Skip for now") }
+                        Button(onClick = { revealed = true }) { Text("Reveal answer") }
+                    }
                 }
             }
         }
