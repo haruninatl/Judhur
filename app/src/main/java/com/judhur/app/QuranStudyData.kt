@@ -37,6 +37,10 @@ internal val starterQuranVerses = listOf(
     QuranVerse("103:3 · سورة العصر", "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ")
 )
 
+/** Keeps the reviewed verse bank grouped in its authored surah order. */
+internal fun quranVersesGroupedBySurah(): List<List<QuranVerse>> =
+    starterQuranVerses.groupBy { it.reference.substringBefore(":") }.values.toList()
+
 internal fun buildQuranStudyPrompts(selectedReferences: Set<String>): List<StudyPrompt> =
     starterQuranVerses
         .filter { it.reference in selectedReferences }

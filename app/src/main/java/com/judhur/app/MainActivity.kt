@@ -614,20 +614,59 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             OutlinedButton(onClick = { selectedVerseReferences = emptySet() }, modifier = Modifier.weight(1f)) { Text("Clear selection") }
         }
         Spacer(Modifier.height(6.dp))
-        starterQuranVerses.forEach { verse ->
+        quranVersesGroupedBySurah().forEach { surahVerses ->
+            val surahReferences = surahVerses.map { it.reference }.toSet()
+            val surahFullySelected = selectedVerseReferences.containsAll(surahReferences)
+            val surahName = surahVerses.first().reference.substringAfter("·").trim()
             Row(
                 Modifier.fillMaxWidth().clickable {
-                    selectedVerseReferences = if (verse.reference in selectedVerseReferences) selectedVerseReferences - verse.reference else selectedVerseReferences + verse.reference
-                }.padding(vertical = 3.dp),
+                    selectedVerseReferences = if (surahFullySelected) {
+                        selectedVerseReferences - surahReferences
+                    } else {
+                        selectedVerseReferences + surahReferences
+                    }
+                }.padding(top = 10.dp, bottom = 3.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Checkbox(
-                    checked = verse.reference in selectedVerseReferences,
+                    checked = surahFullySelected,
                     onCheckedChange = { checked ->
-                        selectedVerseReferences = if (checked) selectedVerseReferences + verse.reference else selectedVerseReferences - verse.reference
+                        selectedVerseReferences = if (checked) {
+                            selectedVerseReferences + surahReferences
+                        } else {
+                            selectedVerseReferences - surahReferences
+                        }
                     }
                 )
-                Text(verse.reference, color = Ink, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "$surahName  ·  ${surahVerses.size} verses",
+                    color = DeepPurple,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            surahVerses.forEach { verse ->
+                Row(
+                    Modifier.fillMaxWidth().clickable {
+                        selectedVerseReferences = if (verse.reference in selectedVerseReferences) {
+                            selectedVerseReferences - verse.reference
+                        } else {
+                            selectedVerseReferences + verse.reference
+                        }
+                    }.padding(start = 18.dp, vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = verse.reference in selectedVerseReferences,
+                        onCheckedChange = { checked ->
+                            selectedVerseReferences = if (checked) {
+                                selectedVerseReferences + verse.reference
+                            } else {
+                                selectedVerseReferences - verse.reference
+                            }
+                        }
+                    )
+                    Text(verse.reference, color = Ink, fontWeight = FontWeight.Medium)
+                }
             }
         }
         Spacer(Modifier.height(8.dp))

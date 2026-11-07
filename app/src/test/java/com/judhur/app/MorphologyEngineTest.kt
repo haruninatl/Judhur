@@ -167,6 +167,22 @@ class MorphologyEngineTest {
     }
 
     @Test
+    fun quranVerseBankGroupsAllReviewedVersesBySurahWithoutLoss() {
+        val groups = quranVersesGroupedBySurah()
+
+        assertEquals(5, groups.size)
+        assertEquals(listOf(4, 5, 6, 3, 3), groups.map { it.size })
+        assertEquals(
+            starterQuranVerses.map { it.reference }.toSet(),
+            groups.flatten().map { it.reference }.toSet()
+        )
+        assertEquals(
+            starterQuranVerses.size,
+            groups.flatten().map { it.reference }.distinct().size
+        )
+    }
+
+    @Test
     fun quranWordStudyCreatesMeaningGrammarAndAvailableRootCards() {
         val prompts = buildQuranWordStudyPrompts(setOf("112:1 · سورة الإخلاص"))
 
