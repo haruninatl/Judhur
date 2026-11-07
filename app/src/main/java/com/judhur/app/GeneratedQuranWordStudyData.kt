@@ -255,6 +255,258 @@ internal val generatedQuranWordStudy = listOf(
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7"
     ),
     QuranWordStudyEntry(
+        reference = "102:1 · سورة التكاثر",
+        arabic = "أَلْهَىٰكُمُ",
+        gloss = "Distracted you",
+        root = "لهو",
+        grammar = "فعل ماضٍ من ألهى؛ والكاف والميم ضمير متصل في محل نصب مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:1 · سورة التكاثر",
+        arabic = "ٱلتَّكَاثُرُ",
+        gloss = "Rivalry in increase",
+        root = "كثر",
+        grammar = "مصدر على وزن تَفَاعُل مرفوع؛ فاعل الفعل ألهى",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:2 · سورة التكاثر",
+        arabic = "حَتَّىٰ",
+        gloss = "Until",
+        root = null,
+        grammar = "حرف ابتداء وغاية",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:2 · سورة التكاثر",
+        arabic = "زُرْتُمُ",
+        gloss = "You visited",
+        root = "زور",
+        grammar = "فعل ماضٍ؛ والتاء فاعل والميم علامة جمع الذكور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:2 · سورة التكاثر",
+        arabic = "ٱلْمَقَابِرَ",
+        gloss = "The graves",
+        root = "قبر",
+        grammar = "مفعول به منصوب؛ جمع تكسير على وزن مَفَاعِل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:3 · سورة التكاثر",
+        arabic = "كَلَّا",
+        gloss = "No indeed / certainly not",
+        root = null,
+        grammar = "حرف ردع وزجر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:3 · سورة التكاثر",
+        arabic = "سَوْفَ",
+        gloss = "Soon / will",
+        root = null,
+        grammar = "حرف استقبال",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:3 · سورة التكاثر",
+        arabic = "تَعْلَمُونَ",
+        gloss = "You will know",
+        root = "علم",
+        grammar = "فعل مضارع مرفوع بثبوت النون؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:4 · سورة التكاثر",
+        arabic = "ثُمَّ",
+        gloss = "Then / thereafter",
+        root = null,
+        grammar = "حرف عطف يفيد الترتيب مع التراخي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:4 · سورة التكاثر",
+        arabic = "كَلَّا",
+        gloss = "No indeed / certainly not",
+        root = null,
+        grammar = "حرف ردع وزجر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:4 · سورة التكاثر",
+        arabic = "سَوْفَ",
+        gloss = "Soon / will",
+        root = null,
+        grammar = "حرف استقبال",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:4 · سورة التكاثر",
+        arabic = "تَعْلَمُونَ",
+        gloss = "You will know",
+        root = "علم",
+        grammar = "فعل مضارع مرفوع بثبوت النون؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:5 · سورة التكاثر",
+        arabic = "كَلَّا",
+        gloss = "No indeed / certainly not",
+        root = null,
+        grammar = "حرف ردع وزجر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:5 · سورة التكاثر",
+        arabic = "لَوْ",
+        gloss = "If",
+        root = null,
+        grammar = "حرف شرط",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:5 · سورة التكاثر",
+        arabic = "تَعْلَمُونَ",
+        gloss = "You knew",
+        root = "علم",
+        grammar = "فعل مضارع مرفوع بثبوت النون؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:5 · سورة التكاثر",
+        arabic = "عِلْمَ",
+        gloss = "Knowledge / knowing",
+        root = "علم",
+        grammar = "مفعول مطلق منصوب؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:5 · سورة التكاثر",
+        arabic = "ٱلْيَقِينِ",
+        gloss = "Certainty",
+        root = "يقن",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:6 · سورة التكاثر",
+        arabic = "لَتَرَوُنَّ",
+        gloss = "You will surely see",
+        root = "رأي",
+        grammar = "اللام للتوكيد؛ فعل مضارع والنون للتوكيد",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:6 · سورة التكاثر",
+        arabic = "ٱلْجَحِيمَ",
+        gloss = "The Hellfire",
+        root = "جحم",
+        grammar = "مفعول به منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:7 · سورة التكاثر",
+        arabic = "ثُمَّ",
+        gloss = "Then / thereafter",
+        root = null,
+        grammar = "حرف عطف يفيد الترتيب مع التراخي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:7 · سورة التكاثر",
+        arabic = "لَتَرَوُنَّهَا",
+        gloss = "You will surely see it",
+        root = "رأي",
+        grammar = "اللام للتوكيد؛ فعل مضارع والنون للتوكيد؛ و«ها» مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:7 · سورة التكاثر",
+        arabic = "عَيْنَ",
+        gloss = "The eye / direct sight",
+        root = "عين",
+        grammar = "مفعول مطلق منصوب؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:7 · سورة التكاثر",
+        arabic = "ٱلْيَقِينِ",
+        gloss = "Certainty",
+        root = "يقن",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:8 · سورة التكاثر",
+        arabic = "ثُمَّ",
+        gloss = "Then / thereafter",
+        root = null,
+        grammar = "حرف عطف يفيد الترتيب مع التراخي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:8 · سورة التكاثر",
+        arabic = "لَتُسْـَٔلُنَّ",
+        gloss = "You will surely be questioned",
+        root = "سأل",
+        grammar = "اللام للتوكيد؛ فعل مضارع مبني للمجهول والنون للتوكيد",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:8 · سورة التكاثر",
+        arabic = "يَوْمَئِذٍ",
+        gloss = "On that Day",
+        root = "يوم",
+        grammar = "ظرف زمان منصوب؛ و«إذ» مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:8 · سورة التكاثر",
+        arabic = "عَنِ",
+        gloss = "About / concerning",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "102:8 · سورة التكاثر",
+        arabic = "ٱلنَّعِيمِ",
+        gloss = "The blessings / pleasures",
+        root = "نعم",
+        grammar = "اسم مجرور بحرف الجر عن",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=8"
+    ),
+    QuranWordStudyEntry(
         reference = "103:1 · سورة العصر",
         arabic = "وَٱلْعَصْرِ",
         gloss = "By time",
