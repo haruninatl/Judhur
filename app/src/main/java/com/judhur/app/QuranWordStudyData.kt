@@ -495,9 +495,7 @@ internal val starterQuranWordStudy = listOf(
         gloss = "The one cut off",
         root = "بتر",
         grammar = "خبر إنَّ مرفوع"
-    )
-)
-
+    ),
     QuranWordStudyEntry(
         reference = "103:1 · سورة العصر",
         arabic = "وَٱلْعَصْرِ",
