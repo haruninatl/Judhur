@@ -518,6 +518,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     var revealed by remember { mutableStateOf(false) }
     var knownCount by remember { mutableIntStateOf(0) }
     var missedCount by remember { mutableIntStateOf(0) }
+    var missedPrompts by remember { mutableStateOf(listOf<StudyPrompt>()) }
     val item = session[index.coerceIn(0, session.lastIndex)]
 
     Text("MEMORIZATION", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
@@ -757,6 +758,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             revealed = false
             knownCount = 0
             missedCount = 0
+            missedPrompts = emptyList()
         },
         enabled = selectedPrompts.isNotEmpty(),
         modifier = Modifier.fillMaxWidth()
@@ -773,11 +775,24 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                 Text("Remembered: $knownCount", color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 Text("Needs review: $missedCount", color = Muted, fontSize = 14.sp)
                 Spacer(Modifier.height(18.dp))
+                if (missedPrompts.isNotEmpty()) {
+                    OutlinedButton(onClick = {
+                        session = missedPrompts
+                        missedPrompts = emptyList()
+                        index = 0
+                        revealed = false
+                        knownCount = 0
+                        missedCount = 0
+                    }) { Text("Retry missed prompts now · ${missedPrompts.size}") }
+                    Spacer(Modifier.height(8.dp))
+                }
                 Button(onClick = {
+                    session = session.shuffled()
                     index = 0
                     revealed = false
                     knownCount = 0
                     missedCount = 0
+                    missedPrompts = emptyList()
                 }) { Text("Review this session again") }
             } else {
                 Text("PROMPT ${index + 1} OF ${session.size}", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
@@ -811,6 +826,9 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedButton(onClick = {
                             missedCount++
+                            if (missedPrompts.none { studyPromptKey(it) == studyPromptKey(item) }) {
+                                missedPrompts = missedPrompts + item
+                            }
                             lifetimeReviewed++
                             val key = "card_${studyPromptKey(item)}"
                             progressPrefs.edit()
