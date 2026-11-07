@@ -16,7 +16,9 @@ internal data class QuranWordStudyEntry(
     val arabic: String,
     val gloss: String,
     val root: String?,
-    val grammar: String
+    val grammar: String,
+    val sourceName: String? = null,
+    val sourceUrl: String? = null
 ) {
     /**
      * Provenance is separated by what was actually checked:
@@ -25,7 +27,9 @@ internal data class QuranWordStudyEntry(
      * concise app-authored study aids, not copied translations.
      */
     val sourceNote: String
-        get() = when (reference.substringBefore(":")) {
+        get() = if (sourceName != null) {
+            "Root/grammar cross-check: $sourceName. Source: $sourceUrl. English gloss: app-authored study aid."
+        } else when (reference.substringBefore(":")) {
             "112", "113", "114" ->
                 "Root/grammar cross-check: Quranic Arabic Corpus. English gloss: app-authored study aid."
             "108", "103" ->
@@ -890,36 +894,8 @@ internal val starterQuranWordStudy = listOf(
     )
 
     ,
-    QuranWordStudyEntry(
-        reference = "111:3 · سورة المسد",
-        arabic = "سَيَصْلَىٰ",
-        gloss = "He will burn / be burnt",
-        root = "صلي",
-        grammar = "السين للاستقبال؛ فعل مضارع مرفوع؛ والفاعل ضمير مستتر تقديره هو"
-    ),
-    QuranWordStudyEntry(
-        reference = "111:3 · سورة المسد",
-        arabic = "نَارًا",
-        gloss = "A Fire",
-        root = "نور",
-        grammar = "مفعول به منصوب؛ اسم مؤنث نكرة"
-    ),
-    QuranWordStudyEntry(
-        reference = "111:3 · سورة المسد",
-        arabic = "ذَاتَ",
-        gloss = "Possessing / having",
-        root = null,
-        grammar = "نعت منصوب لـ نارًا؛ وهو مضاف"
-    ),
-    QuranWordStudyEntry(
-        reference = "111:3 · سورة المسد",
-        arabic = "لَهَبٍ",
-        gloss = "Flame",
-        root = "لهب",
-        grammar = "مضاف إليه مجرور"
-    )
 
-)
+) + generatedQuranWordStudy
 
 /**
  * Creates recall cards only for selected verses. Each card retains the verse

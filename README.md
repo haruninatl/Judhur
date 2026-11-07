@@ -29,6 +29,8 @@ Short glosses are study aids, not a full translation or tafsir. Null root fields
 
 New word-study passages are being moved toward a batch workflow rather than one Kotlin edit per verse. Start with the CSV schema in `tools/quran_batch/template.csv`; each row represents one token, and all rows for a verse repeat the same verse reference and verse text. Include token order, an app-authored gloss, an optional three-letter root, concise Arabic grammar, source name and URL, and a `reviewed` status.
 
+Place each reviewed CSV batch in `tools/quran_batch/batches/`. The generator combines all batch files in reference/token order and writes `GeneratedQuranWordStudyData.kt`; the app reads those generated entries alongside its existing curated entries. Source name and URL are retained with each generated entry. Do not edit the generated Kotlin file by hand. Run the generator after adding or changing CSV files, then commit both the CSV and generated Kotlin file. GitHub Actions regenerates the file and fails if the committed output is stale.
+
 Before a batch is accepted, run:
 
 ```bash
