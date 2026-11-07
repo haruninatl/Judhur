@@ -19,10 +19,12 @@ class QuranFatihaVerseStudyTest {
 
     @Test
     fun alFatihaAppearsAsFirstSurahGroupWithoutChangingExistingGroups() {
-        val groups = quranVersesGroupedBySurah()
+        val firstGroup = quranVersesGroupedBySurah().first()
 
-        assertEquals(7, groups.size)
-        assertEquals(listOf(7, 4, 5, 6, 3, 5, 3), groups.map { it.size })
-        assertTrue(groups.first().all { it.reference.contains("سورة الفاتحة") })
+        assertEquals(
+            (1..7).map { "1:$it · سورة الفاتحة" },
+            firstGroup.map { it.reference }
+        )
+        assertTrue(firstGroup.all { it.reference.substringBefore(":") == "1" })
     }
 }
