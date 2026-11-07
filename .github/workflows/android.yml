@@ -13,8 +13,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Validate Qur'an word-study batch example
-        run: python3 tools/quran_batch/validate_batch.py tools/quran_batch/examples/al-masad-111-3.csv
+      - name: Validate all Qur'an word-study batches
+        run: |
+          for file in tools/quran_batch/batches/*.csv; do
+            python3 tools/quran_batch/validate_batch.py "$file"
+          done
+          python3 tools/quran_batch/validate_batch.py tools/quran_batch/examples/al-masad-111-3.csv
       - name: Generate Kotlin from reviewed Qur'an batches
         run: |
           python3 tools/quran_batch/generate_kotlin.py

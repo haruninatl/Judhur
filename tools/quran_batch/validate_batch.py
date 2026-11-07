@@ -12,17 +12,9 @@ from collections import defaultdict
 from pathlib import Path
 
 REQUIRED_COLUMNS = (
-    "reference",
-    "surah_name",
-    "verse_text",
-    "token_order",
-    "arabic",
-    "gloss",
-    "root",
-    "grammar",
-    "source_name",
-    "source_url",
-    "review_status",
+    "reference", "surah_name", "verse_text", "token_order", "arabic",
+    "gloss", "root", "grammar", "source_name", "source_url",
+    "review_status", "bank",
 )
 ALLOWED_BANKS = {"PRIMARY", "EXPANDED"}
 REFERENCE_RE = re.compile(r"^([1-9][0-9]{0,2}):([1-9][0-9]{0,2})$")
@@ -51,16 +43,15 @@ def validate(path: Path) -> list[str]:
     for line_number, row in enumerate(rows, start=2):
         label = f"line {line_number}"
         values = {key: (row.get(key) or "").strip() for key in REQUIRED_COLUMNS}
-        bank = (row.get("bank") or "").strip().upper()
 
         for field in ("reference", "surah_name", "verse_text", "token_order",
                       "arabic", "gloss", "grammar", "source_name", "source_url",
-                      "review_status"):
+                      "review_status", "bank"):
             if not values[field]:
                 errors.append(f"{label}: '{field}' must not be blank.")
 
-        if bank and bank not in ALLOWED_BANKS:
-            errors.append(f"{label}: bank must be 'PRIMARY' or 'EXPANDED' when provided.")
+        if values["bank"] and values["bank"] not in ALLOWED_BANKS:
+            errors.append(f"{label}: bank must be exactly 'PRIMARY' or 'EXPANDED'.")
 
         match = REFERENCE_RE.fullmatch(values["reference"])
         if values["reference"] and not match:

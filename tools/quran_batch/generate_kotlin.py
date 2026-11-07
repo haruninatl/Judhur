@@ -30,9 +30,9 @@ def read_rows(paths: list[Path]) -> list[dict[str, str]]:
         with path.open("r", encoding="utf-8-sig", newline="") as handle:
             rows.extend(dict(row) for row in csv.DictReader(handle))
     for row in rows:
-        bank = (row.get("bank") or "").strip().upper() or "EXPANDED"
+        bank = (row.get("bank") or "").strip()
         if bank not in ALLOWED_BANKS:
-            raise ValueError(f"Invalid bank '{bank}' for {row['reference']} token {row['token_order']}")
+            raise ValueError(f"Invalid or missing bank '{bank}' for {row['reference']} token {row['token_order']}")
         row["bank"] = bank
     rows.sort(key=lambda row: (
         tuple(int(part) for part in row["reference"].split(":")),
