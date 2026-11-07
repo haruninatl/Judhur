@@ -31,11 +31,24 @@ def validate(manifest_path: Path = MANIFEST, batch_dir: Path = BATCH_DIR) -> lis
     for name in sorted(actual_names - expected_names):
         errors.append(f"Untracked batch file: {name}")
 
+    expected_banks = manifest.get("expected_bank_counts")
+    if not isinstance(expected_banks, dict) or not expected_banks:
+        errors.append("Manifest must contain a non-empty 'expected_bank_counts' object.")
+        expected_banks = {}
+    actual_banks = {bank: 0 for bank in expected_banks}
+
     actual_total = 0
     for name in sorted(expected_names & actual_names):
         try:
             with actual_paths[name].open("r", encoding="utf-8-sig", newline="") as handle:
-                row_count = sum(1 for _ in csv.DictReader(handle))
+                rows = list(csv.DictReader(handle))
+                row_count = len(rows)
+                for row in rows:
+                    bank = (row.get("bank") or "").strip()
+                    if bank not in actual_banks:
+                        errors.append(f"{name}: unrecognized or untracked bank '{bank}'.")
+                    else:
+                        actual_banks[bank] += 1
         except (OSError, UnicodeError, csv.Error) as exc:
             errors.append(f"Could not count {name}: {exc}")
             continue
@@ -56,6 +69,14 @@ def validate(manifest_path: Path = MANIFEST, batch_dir: Path = BATCH_DIR) -> lis
             f"Total word rows: expected {expected_total}, found {actual_total}."
         )
 
+    for bank, expected_count in expected_banks.items():
+        if not isinstance(expected_count, int) or expected_count < 0:
+            errors.append(f"Manifest bank count for {bank} must be a non-negative integer.")
+        elif actual_banks.get(bank, 0) != expected_count:
+            errors.append(
+                f"{bank} bank rows: expected {expected_count}, found {actual_banks.get(bank, 0)}."
+            )
+
     return errors
 
 
@@ -73,7 +94,8 @@ def main() -> int:
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     print(
         f"PASS: {len(manifest['batches'])} batches; "
-        f"{manifest['expected_total_rows']} word rows match the count manifest."
+        f"{manifest['expected_total_rows']} word rows match the count manifest; "
+        f"bank totals: {manifest['expected_bank_counts']}."
     )
     return 0
 

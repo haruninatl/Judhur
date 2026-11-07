@@ -92,7 +92,8 @@ class BatchValidatorTests(unittest.TestCase):
 
 
 class BatchCountManifestTests(unittest.TestCase):
-    def write_fixture(self, directory, rows_by_name, expected_counts, expected_total):
+    def write_fixture(self, directory, rows_by_name, expected_counts, expected_total,
+                      expected_bank_counts=None):
         batch_dir = Path(directory) / "batches"
         batch_dir.mkdir()
         for name, rows in rows_by_name.items():
@@ -101,10 +102,17 @@ class BatchCountManifestTests(unittest.TestCase):
                 writer.writeheader()
                 writer.writerows(rows)
         manifest_path = Path(directory) / "manifest.json"
+        actual_bank_counts = {"PRIMARY": 0, "EXPANDED": 0}
+        for rows in rows_by_name.values():
+            for row in rows:
+                bank = row.get("bank", "")
+                if bank in actual_bank_counts:
+                    actual_bank_counts[bank] += 1
         manifest_path.write_text(
             __import__("json").dumps({
                 "version": 1,
                 "expected_total_rows": expected_total,
+                "expected_bank_counts": expected_bank_counts or actual_bank_counts,
                 "batches": expected_counts,
             }),
             encoding="utf-8",
@@ -128,6 +136,24 @@ class BatchCountManifestTests(unittest.TestCase):
             errors = validate_counts.validate(manifest, batches)
             self.assertTrue(any("expected 2 word rows, found 1" in e for e in errors))
             self.assertTrue(any("Total word rows: expected 2, found 1" in e for e in errors))
+
+    def test_manifest_detects_primary_bank_loss_even_when_total_is_unchanged(self):
+        rows = [
+            {**BASE_ROW, "bank": "PRIMARY", "token_order": "1"},
+            {**BASE_ROW, "bank": "EXPANDED", "token_order": "2"},
+        ]
+        with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:
+            manifest, batches = self.write_fixture(
+                directory, {"sample.csv": rows}, {"sample.csv": 2}, 2,
+                {"PRIMARY": 2, "EXPANDED": 0}
+            )
+            errors = validate_counts.validate(manifest, batches)
+            self.assertTrue(any(
+                "PRIMARY bank rows: expected 2, found 1" in error for error in errors
+            ))
+            self.assertTrue(any(
+                "EXPANDED bank rows: expected 0, found 1" in error for error in errors
+            ))
 
     def test_manifest_detects_missing_and_untracked_batch_files(self):
         with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:

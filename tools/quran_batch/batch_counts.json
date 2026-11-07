@@ -21,5 +21,9 @@
     "at-takathur-102.csv": 28,
     "az-zalzalah-099.csv": 36,
     "quraysh-106.csv": 17
+  },
+  "expected_bank_counts": {
+    "PRIMARY": 23,
+    "EXPANDED": 412
   }
 }
