@@ -63,7 +63,7 @@ class QuranFatihaVerseStudyTest {
     @Test
     fun basmalaIsDisplayedSeparatelyInRecallPromptForSurahFirstAyah() {
         val prompt = buildQuranStudyPrompts(setOf("2:1 · سورة البقرة")).single()
-        assertTrue(prompt.answer.startsWith("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\\n"))
+        assertTrue(prompt.answer.startsWith("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\n"))
         assertTrue(prompt.answer.endsWith("الٓمٓ"))
     }
 }

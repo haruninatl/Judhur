@@ -76,7 +76,7 @@ def generate():
         "            StudyPrompt(",
         '                kind = "QUR\\'AN VERSE",',
         "                question = verse.reference,",
-        '                answer = verse.openingBasmala?.let { it + "\\\\n" + verse.arabic } ?: verse.arabic,',
+        '                answer = verse.openingBasmala?.let { it + "\\n" + verse.arabic } ?: verse.arabic,',
         "                detail = if (verse.openingBasmala == null) {",
         '                    "Recite this verse from memory, then compare the Arabic text."',
         "                } else {",
