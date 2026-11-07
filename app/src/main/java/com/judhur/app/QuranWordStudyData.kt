@@ -17,7 +17,22 @@ internal data class QuranWordStudyEntry(
     val gloss: String,
     val root: String?,
     val grammar: String
-)
+) {
+    /**
+     * Provenance is separated by what was actually checked:
+     * the first three surahs use Quranic Arabic Corpus word analysis, while
+     * Al-Kawthar and Al-Asr notes are manually curated. English glosses are
+     * concise app-authored study aids, not copied translations.
+     */
+    val sourceNote: String
+        get() = when (reference.substringBefore(":")) {
+            "112", "113", "114" ->
+                "Root/grammar cross-check: Quranic Arabic Corpus. English gloss: app-authored study aid."
+            "108", "103" ->
+                "Lexical/grammar note: manually curated. Verse text checked against Quran.com. English gloss: app-authored study aid."
+            else -> "Source not yet recorded; entry requires review."
+        }
+}
 
 internal val starterQuranWordStudy = listOf(
     QuranWordStudyEntry(
@@ -610,7 +625,7 @@ internal fun buildQuranWordStudyPrompts(selectedReferences: Set<String>): List<S
                         kind = "QUR'AN WORD MEANING",
                         question = "${entry.reference} · ${entry.arabic}",
                         answer = entry.gloss,
-                        detail = "Word-by-word study gloss; compare it with the whole verse."
+                        detail = "Word-by-word study gloss; compare it with the whole verse. ${entry.sourceNote}"
                     )
                 )
                 if (entry.root != null) {
@@ -619,7 +634,7 @@ internal fun buildQuranWordStudyPrompts(selectedReferences: Set<String>): List<S
                             kind = "QUR'AN WORD ROOT",
                             question = "${entry.reference} · ${entry.arabic}",
                             answer = entry.root,
-                            detail = "Root assignment checked against the Quranic Arabic Corpus."
+                            detail = "Curated root assignment. ${entry.sourceNote}"
                         )
                     )
                 }
@@ -628,7 +643,7 @@ internal fun buildQuranWordStudyPrompts(selectedReferences: Set<String>): List<S
                         kind = "QUR'AN WORD GRAMMAR",
                         question = "${entry.reference} · ${entry.arabic}",
                         answer = entry.grammar,
-                        detail = "Concise morphology/grammar note; not a full i'rab analysis."
+                        detail = "Concise morphology/grammar note; not a full i'rab analysis. ${entry.sourceNote}"
                     )
                 )
             }
