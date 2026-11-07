@@ -212,6 +212,16 @@ internal object MorphologyEngine {
         }
     }
 
+    /** Resolves supported hamzated roots from either a root or one of its reviewed forms. */
+    fun curatedHamzatedRootForSearch(query: String): String? {
+        val normalized = normalizeArabic(query)
+        if (normalized.isBlank()) return null
+        return listOf("أخذ", "أكل").firstOrNull { root ->
+            normalizeArabic(root) == normalized ||
+                curatedHamzatedExamples(root).any { normalizeArabic(it.form) == normalized }
+        }
+    }
+
     /** Explains the limited imperative-hamza pattern represented by the curated set. */
     fun hamzatedImperativeExplanation(root: String): String? {
         val examples = curatedHamzatedExamples(root)
