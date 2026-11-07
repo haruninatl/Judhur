@@ -80,6 +80,8 @@ class BatchValidatorTests(unittest.TestCase):
             output = generate_kotlin.render(loaded)
             self.assertIn("bank = QuranWordStudyBank.PRIMARY", output)
             self.assertIn("bank = QuranWordStudyBank.EXPANDED", output)
+            self.assertIn("tokenOrder = 1", output)
+            self.assertIn("tokenOrder = 2", output)
 
     def test_generator_rejects_invalid_bank_before_rendering(self):
         row = {**BASE_ROW, "bank": "CORE"}

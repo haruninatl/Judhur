@@ -35,6 +35,7 @@ class QuranWordStudyProvenanceTest {
             val cards = prompts.filter { it.question == "${entry.reference} · ${entry.arabic}" }
             assertTrue(cards.isNotEmpty())
             assertTrue(cards.all { it.rootLetters == entry.root })
+            assertTrue(cards.all { it.detail.contains("Occurrence ${entry.tokenOrder}") })
         }
         assertTrue(prompts.any { it.kind == "QUR'AN WORD MEANING" && it.rootLetters == "نور" })
         assertTrue(prompts.any { it.kind == "QUR'AN WORD GRAMMAR" && it.rootLetters == "نور" })

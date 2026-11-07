@@ -16,7 +16,8 @@ internal data class QuranWordStudyEntry(
     val grammar: String,
     val sourceName: String? = null,
     val sourceUrl: String? = null,
-    val bank: QuranWordStudyBank = QuranWordStudyBank.EXPANDED
+    val bank: QuranWordStudyBank = QuranWordStudyBank.EXPANDED,
+    val tokenOrder: Int = 0
 ) {
     /**
      * Provenance is separated by what was actually checked:
@@ -66,7 +67,7 @@ internal fun buildQuranWordStudyPrompts(
                         kind = "QUR'AN WORD MEANING",
                         question = "${entry.reference} · ${entry.arabic}",
                         answer = entry.gloss,
-                        detail = "Word-by-word study gloss; compare it with the whole verse. ${entry.sourceNote}",
+                        detail = "Occurrence ${entry.tokenOrder}. Word-by-word study gloss; compare it with the whole verse. ${entry.sourceNote}",
                         rootLetters = entry.root
                     )
                 )
@@ -76,7 +77,7 @@ internal fun buildQuranWordStudyPrompts(
                             kind = "QUR'AN WORD ROOT",
                             question = "${entry.reference} · ${entry.arabic}",
                             answer = entry.root,
-                            detail = "Curated root assignment. ${entry.sourceNote}",
+                            detail = "Occurrence ${entry.tokenOrder}. Curated root assignment. ${entry.sourceNote}",
                             rootLetters = entry.root
                         )
                     )
@@ -86,7 +87,7 @@ internal fun buildQuranWordStudyPrompts(
                         kind = "QUR'AN WORD GRAMMAR",
                         question = "${entry.reference} · ${entry.arabic}",
                         answer = entry.grammar,
-                        detail = "Concise morphology/grammar note; not a full i'rab analysis. ${entry.sourceNote}",
+                        detail = "Occurrence ${entry.tokenOrder}. Concise morphology/grammar note; not a full i'rab analysis. ${entry.sourceNote}",
                         rootLetters = entry.root
                     )
                 )
@@ -97,4 +98,4 @@ internal fun buildQuranWordStudyPrompts(
 internal fun quranOccurrencesForRoot(root: String): List<QuranWordStudyEntry> =
     starterQuranWordStudy
         .filter { it.root == root }
-        .distinctBy { it.reference to it.arabic }
+        .distinctBy { it.reference to it.tokenOrder }

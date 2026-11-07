@@ -66,7 +66,8 @@ def render(rows: list[dict[str, str]]) -> str:
             f'        grammar = {kotlin_string(row["grammar"])},',
             f'        sourceName = {kotlin_string(row["source_name"])},',
             f'        sourceUrl = {kotlin_string(row["source_url"])},',
-            f'        bank = QuranWordStudyBank.{row["bank"]}',
+            f'        bank = QuranWordStudyBank.{row["bank"]},',
+            f'        tokenOrder = {int(row["token_order"])}',
             "    )" + ("," if index < len(rows) - 1 else "")
         ])
     lines.extend([")", ""])
