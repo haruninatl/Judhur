@@ -243,7 +243,7 @@ class MorphologyEngineTest {
         val prompts = buildQuranStudyPrompts(references.toSet())
 
         assertEquals(6, prompts.size)
-        assertEquals("قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ", prompts.first().answer)
+        assertEquals("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\\nقُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ", prompts.first().answer)
         assertEquals("مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ", prompts.last().answer)
     }
 
@@ -397,7 +397,7 @@ class MorphologyEngineTest {
         val references = (1..3).map { "108:$it · سورة الكوثر" }
         val prompts = buildQuranStudyPrompts(references.toSet())
         assertEquals(3, prompts.size)
-        assertEquals("إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ", prompts.first().answer)
+        assertEquals("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\\nإِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ", prompts.first().answer)
         assertEquals("إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ", prompts.last().answer)
     }
 
@@ -418,9 +418,9 @@ class MorphologyEngineTest {
         val prompts = buildQuranStudyPrompts(references)
 
         assertEquals(5, prompts.size)
-        assertEquals("تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ", prompts[0].answer)
+        assertEquals("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\\nتَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ", prompts[0].answer)
         assertEquals("مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ", prompts[1].answer)
-        assertEquals("سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ", prompts[2].answer)
+        assertEquals("سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ", prompts[2].answer)
         assertEquals("وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ", prompts[3].answer)
         assertEquals("فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ", prompts[4].answer)
         assertTrue(buildQuranStudyPrompts(setOf("111:6 · سورة المسد")).isEmpty())
@@ -432,9 +432,9 @@ class MorphologyEngineTest {
         val prompts = buildQuranStudyPrompts(references)
 
         assertEquals(3, prompts.size)
-        assertEquals("وَٱلْعَصْرِ", prompts[0].answer)
-        assertEquals("إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ", prompts[1].answer)
-        assertEquals("إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ", prompts[2].answer)
+        assertEquals("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\\nوَٱلْعَصْرِ", prompts[0].answer)
+        assertEquals("إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ", prompts[1].answer)
+        assertEquals("إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ", prompts[2].answer)
     }
 
     @Test
