@@ -188,11 +188,61 @@ internal object MorphologyEngine {
         }
     }
 
-    /** A concise explanation of why doubled roots show a shadda in many forms. */
+    /** Contrasts reviewed contracted and uncontracted forms for one doubled root. */
+internal data class DoubledInflectionExample(
+    val context: String,
+    val contracted: String?,
+    val uncontracted: String,
+    val rule: String
+)
+
+/** A concise explanation of why doubled roots show a shadda in many forms. */
     fun doubledRootExplanation(root: String): String? {
         val analysis = analyzeRoot(root)
         if (!analysis.isTriliteral || !analysis.isDoubled) return null
         return "The second and third radicals are the same letter. In many surface forms they are joined through assimilation (الإِدْغَام) and written with a shadda (ّ). The shadda represents the two matching radicals; it does not reduce the root to two letters."
+    }
+
+    /**
+     * A deliberately narrow teaching set: مدد demonstrates obligatory and
+     * optional فكّ الإدغام in common inflectional environments.
+     * No general doubled-root conjugation is inferred from these examples.
+     */
+    fun doubledInflectionExamples(root: String): List<DoubledInflectionExample> {
+        val analysis = analyzeRoot(root)
+        if (!analysis.isTriliteral || analysis.root != "مدد") return emptyList()
+        return listOf(
+            DoubledInflectionExample(
+                "Past + a subject suffix",
+                null,
+                "مَدَدْتُ",
+                "فكّ الإدغام واجب مع ضمير الرفع المتحرّك؛ هنا تاء الفاعل."
+            ),
+            DoubledInflectionExample(
+                "Present + feminine plural نون",
+                null,
+                "يَمْدُدْنَ",
+                "فكّ الإدغام واجب عند اتصال نون النسوة."
+            ),
+            DoubledInflectionExample(
+                "Imperative + feminine plural نون",
+                null,
+                "اُمْدُدْنَ",
+                "فكّ الإدغام واجب مع نون النسوة في الأمر."
+            ),
+            DoubledInflectionExample(
+                "Singular masculine imperative",
+                "مُدَّ",
+                "اُمْدُدْ",
+                "يجوز الوجهان: الإدغام في مُدَّ، والفكّ في اُمْدُدْ."
+            ),
+            DoubledInflectionExample(
+                "Jussive present (لم)",
+                "لَمْ يَمُدَّ",
+                "لَمْ يَمْدُدْ",
+                "يجوز الإدغام والفكّ في المفرد المذكر إذا جُزِم بالسكون."
+            )
+        )
     }
 
     val starterPatterns = listOf(
