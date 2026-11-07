@@ -255,6 +255,330 @@ internal val generatedQuranWordStudy = listOf(
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7"
     ),
     QuranWordStudyEntry(
+        reference = "99:1 · سورة الزلزلة",
+        arabic = "إِذَا",
+        gloss = "When",
+        root = null,
+        grammar = "ظرف زمان",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:1 · سورة الزلزلة",
+        arabic = "زُلْزِلَتِ",
+        gloss = "Is shaken",
+        root = "زلزل",
+        grammar = "فعل ماضٍ مبني للمجهول؛ للمفرد المؤنث",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:1 · سورة الزلزلة",
+        arabic = "ٱلْأَرْضُ",
+        gloss = "The earth",
+        root = "أرض",
+        grammar = "نائب فاعل مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:1 · سورة الزلزلة",
+        arabic = "زِلْزَالَهَا",
+        gloss = "Its earthquake",
+        root = "زلزل",
+        grammar = "مفعول مطلق منصوب؛ والهاء مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:2 · سورة الزلزلة",
+        arabic = "وَأَخْرَجَتِ",
+        gloss = "And brought out",
+        root = "خرج",
+        grammar = "الواو عاطفة + فعل ماضٍ من أخرج؛ والتاء للتأنيث",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:2 · سورة الزلزلة",
+        arabic = "ٱلْأَرْضُ",
+        gloss = "The earth",
+        root = "أرض",
+        grammar = "فاعل مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:2 · سورة الزلزلة",
+        arabic = "أَثْقَالَهَا",
+        gloss = "Its burdens",
+        root = "ثقل",
+        grammar = "مفعول به منصوب؛ والهاء مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:3 · سورة الزلزلة",
+        arabic = "وَقَالَ",
+        gloss = "And said",
+        root = "قول",
+        grammar = "الواو عاطفة + فعل ماضٍ",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:3 · سورة الزلزلة",
+        arabic = "ٱلْإِنسَٰنُ",
+        gloss = "The human being",
+        root = "أنس",
+        grammar = "فاعل مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:3 · سورة الزلزلة",
+        arabic = "مَا",
+        gloss = "What",
+        root = null,
+        grammar = "اسم استفهام",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:3 · سورة الزلزلة",
+        arabic = "لَهَا",
+        gloss = "Is with it",
+        root = null,
+        grammar = "اللام حرف جر + ها ضمير متصل في محل جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:4 · سورة الزلزلة",
+        arabic = "يَوْمَئِذٍۢ",
+        gloss = "That Day",
+        root = "يوم",
+        grammar = "ظرف زمان؛ وإذ مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:4 · سورة الزلزلة",
+        arabic = "تُحَدِّثُ",
+        gloss = "It will report",
+        root = "حدث",
+        grammar = "فعل مضارع مرفوع من حدّث؛ والفاعل ضمير مستتر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:4 · سورة الزلزلة",
+        arabic = "أَخْبَارَهَا",
+        gloss = "Its news",
+        root = "خبر",
+        grammar = "مفعول به منصوب؛ والهاء مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:5 · سورة الزلزلة",
+        arabic = "بِأَنَّ",
+        gloss = "Because",
+        root = null,
+        grammar = "الباء حرف جر + أن حرف نصب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:5 · سورة الزلزلة",
+        arabic = "رَبَّكَ",
+        gloss = "Your Lord",
+        root = "ربب",
+        grammar = "اسم أن منصوب؛ والكاف مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:5 · سورة الزلزلة",
+        arabic = "أَوْحَىٰ",
+        gloss = "Revealed / inspired",
+        root = "وحي",
+        grammar = "فعل ماضٍ من أوحى",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:5 · سورة الزلزلة",
+        arabic = "لَهَا",
+        gloss = "To it",
+        root = null,
+        grammar = "اللام حرف جر + ها ضمير متصل في محل جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:6 · سورة الزلزلة",
+        arabic = "يَوْمَئِذٍۢ",
+        gloss = "That Day",
+        root = "يوم",
+        grammar = "ظرف زمان؛ وإذ مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:6 · سورة الزلزلة",
+        arabic = "يَصْدُرُ",
+        gloss = "Will proceed",
+        root = "صدر",
+        grammar = "فعل مضارع مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:6 · سورة الزلزلة",
+        arabic = "ٱلنَّاسُ",
+        gloss = "The people",
+        root = "أنس",
+        grammar = "فاعل مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:6 · سورة الزلزلة",
+        arabic = "أَشْتَاتًۭا",
+        gloss = "In separate groups",
+        root = "شتت",
+        grammar = "حال منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:6 · سورة الزلزلة",
+        arabic = "لِّيُرَوْا۟",
+        gloss = "So that they may be shown",
+        root = "رأي",
+        grammar = "لام التعليل + فعل مضارع مبني للمجهول منصوب؛ والواو نائب فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:6 · سورة الزلزلة",
+        arabic = "أَعْمَٰلَهُمْ",
+        gloss = "Their deeds",
+        root = "عمل",
+        grammar = "مفعول به منصوب؛ وهم مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:7 · سورة الزلزلة",
+        arabic = "فَمَن",
+        gloss = "So whoever",
+        root = null,
+        grammar = "الفاء استئنافية + من اسم شرط جازم",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:7 · سورة الزلزلة",
+        arabic = "يَعْمَلْ",
+        gloss = "Does",
+        root = "عمل",
+        grammar = "فعل مضارع مجزوم؛ فعل الشرط",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:7 · سورة الزلزلة",
+        arabic = "مِثْقَالَ",
+        gloss = "The weight of",
+        root = "ثقل",
+        grammar = "مفعول به منصوب؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:7 · سورة الزلزلة",
+        arabic = "ذَرَّةٍ",
+        gloss = "An atom",
+        root = "ذرر",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:7 · سورة الزلزلة",
+        arabic = "خَيْرًۭا",
+        gloss = "Good",
+        root = "خير",
+        grammar = "تمييز منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:7 · سورة الزلزلة",
+        arabic = "يَرَهُۥ",
+        gloss = "Will see it",
+        root = "رأي",
+        grammar = "فعل مضارع مجزوم؛ والهاء مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:8 · سورة الزلزلة",
+        arabic = "وَمَن",
+        gloss = "And whoever",
+        root = null,
+        grammar = "الواو عاطفة + من اسم شرط جازم",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:8 · سورة الزلزلة",
+        arabic = "يَعْمَلْ",
+        gloss = "Does",
+        root = "عمل",
+        grammar = "فعل مضارع مجزوم؛ فعل الشرط",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:8 · سورة الزلزلة",
+        arabic = "مِثْقَالَ",
+        gloss = "The weight of",
+        root = "ثقل",
+        grammar = "مفعول به منصوب؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:8 · سورة الزلزلة",
+        arabic = "ذَرَّةٍۢ",
+        gloss = "An atom",
+        root = "ذرر",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:8 · سورة الزلزلة",
+        arabic = "شَرًّۭا",
+        gloss = "Evil",
+        root = "شرر",
+        grammar = "تمييز منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "99:8 · سورة الزلزلة",
+        arabic = "يَرَهُۥ",
+        gloss = "Will see it",
+        root = "رأي",
+        grammar = "فعل مضارع مجزوم؛ والهاء مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8"
+    ),
+    QuranWordStudyEntry(
         reference = "100:1 · سورة العاديات",
         arabic = "وَٱلْعَادِيَٰتِ",
         gloss = "By the galloping horses",
