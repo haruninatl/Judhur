@@ -504,6 +504,7 @@ private data class SavedPracticeSession(
     val revealed: Boolean,
     val knownCount: Int,
     val missedCount: Int,
+    val skippedCount: Int,
     val missedPrompts: List<StudyPrompt>,
     val studySource: String,
     val quranStudyMode: String
@@ -533,6 +534,7 @@ private fun loadPracticeSession(prefs: android.content.SharedPreferences): Saved
             revealed = saved.optBoolean("revealed", false),
             knownCount = saved.optInt("knownCount", 0).coerceAtLeast(0),
             missedCount = saved.optInt("missedCount", 0).coerceAtLeast(0),
+            skippedCount = saved.optInt("skippedCount", 0).coerceAtLeast(0),
             missedPrompts = readPrompts("missedPrompts"),
             studySource = saved.optString("studySource", "Word bank").takeIf { it == "Quran" } ?: "Word bank",
             quranStudyMode = saved.optString("quranStudyMode", "Verse recall").takeIf { it == "Word study" } ?: "Verse recall"
@@ -549,6 +551,7 @@ private fun savePracticeSession(
     revealed: Boolean,
     knownCount: Int,
     missedCount: Int,
+    skippedCount: Int,
     missedPrompts: List<StudyPrompt>,
     studySource: String,
     quranStudyMode: String
@@ -568,6 +571,7 @@ private fun savePracticeSession(
         .put("revealed", revealed)
         .put("knownCount", knownCount)
         .put("missedCount", missedCount)
+        .put("skippedCount", skippedCount)
         .put("missedPrompts", promptArray(missedPrompts))
         .put("studySource", studySource)
         .put("quranStudyMode", quranStudyMode)
@@ -601,11 +605,12 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     var revealed by remember { mutableStateOf(savedSession?.revealed ?: false) }
     var knownCount by remember { mutableIntStateOf(savedSession?.knownCount ?: 0) }
     var missedCount by remember { mutableIntStateOf(savedSession?.missedCount ?: 0) }
+    var skippedCount by remember { mutableIntStateOf(savedSession?.skippedCount ?: 0) }
     var missedPrompts by remember { mutableStateOf(savedSession?.missedPrompts ?: emptyList()) }
     val item = session[index.coerceIn(0, session.lastIndex)]
     SideEffect {
         savePracticeSession(
-            progressPrefs, session, index, revealed, knownCount, missedCount,
+            progressPrefs, session, index, revealed, knownCount, missedCount, skippedCount,
             missedPrompts, studySource, quranStudyMode
         )
         progressPrefs.edit()
@@ -873,6 +878,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                 Spacer(Modifier.height(12.dp))
                 Text("Remembered: $knownCount", color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 Text("Needs review: $missedCount", color = Muted, fontSize = 14.sp)
+                Text("Skipped: $skippedCount", color = Muted, fontSize = 14.sp)
                 val assessedCount = knownCount + missedCount
                 val recallRate = if (assessedCount > 0) 100 * knownCount / assessedCount else 0
                 Spacer(Modifier.height(8.dp))
@@ -887,6 +893,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                         revealed = false
                         knownCount = 0
                         missedCount = 0
+                        skippedCount = 0
                     }) { Text("Retry missed prompts now · ${missedPrompts.size}") }
                     Spacer(Modifier.height(8.dp))
                 }
@@ -896,6 +903,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                     revealed = false
                     knownCount = 0
                     missedCount = 0
+                    skippedCount = 0
                     missedPrompts = emptyList()
                 }) { Text("Review this session again") }
             } else {
@@ -972,6 +980,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                     Spacer(Modifier.height(18.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedButton(onClick = {
+                            skippedCount++
                             index++
                             revealed = false
                         }) { Text("Skip for now") }
