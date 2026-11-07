@@ -23,13 +23,35 @@ internal fun formStudyByNumber(number: Int): DerivedFormStudy? =
 
 
 /**
- * Applies slash-separated وزن templates to a sound triliteral root.
- * Unsupported or descriptive entries (such as "—") are omitted rather than guessed.
+ * Applies slash-separated وزن templates to sound triliteral roots.
+ * The final radical may repeat in the Form IX verbal-noun pattern.
+ * Other malformed or unsupported templates are omitted rather than guessed.
  */
-internal fun applyDerivedFormPattern(root: String, patternText: String): List<String> =
-    patternText.split("/")
+internal fun applyDerivedFormPattern(root: String, patternText: String): List<String> {
+    val analysis = MorphologyEngine.analyzeRoot(root)
+    if (!analysis.isTriliteral || analysis.primaryClass != RootClass.SOUND_TRILITERAL) {
+        return emptyList()
+    }
+    return patternText.split("/")
         .map { it.trim() }
         .filter { it.isNotBlank() && it != "—" }
         .mapNotNull { template ->
-            MorphologyEngine.apply(root, MorphologyPattern(template, "Derived-form study pattern"))?.form
+            val counts = listOf('ف', 'ع', 'ل').associateWith { slot ->
+                template.count { it == slot }
+            }
+            when {
+                counts['ف'] == 1 && counts['ع'] == 1 && counts['ل'] == 1 ->
+                    MorphologyEngine.apply(analysis.root, MorphologyPattern(template, "Derived-form study pattern"))?.form
+                counts['ف'] == 1 && counts['ع'] == 1 && counts['ل'] == 2 ->
+                    template.map { character ->
+                        when (character) {
+                            'ف' -> analysis.root[0]
+                            'ع' -> analysis.root[1]
+                            'ل' -> analysis.root[2]
+                            else -> character
+                        }
+                    }.joinToString("")
+                else -> null
+            }
         }
+}
