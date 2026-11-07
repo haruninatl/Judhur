@@ -16,19 +16,12 @@ jobs:
       - name: Check out pinned corpus
         uses: actions/checkout@v4
 
-      - name: Download official Tanzil Uthmani text
+      - name: Download official Tanzil Uthmani text with all marks
         run: |
           curl --fail --location --silent --show-error \
             --retry 3 --retry-delay 2 \
             --output /tmp/tanzil-official.txt \
-            --request POST \
-            --data-urlencode "quranType=uthmani" \
-            --data-urlencode "outType=txt-2" \
-            --data-urlencode "marks=true" \
-            --data-urlencode "sajdah=true" \
-            --data-urlencode "tatweel=true" \
-            --data-urlencode "agree=true" \
-            https://tanzil.net/pub/download/index.php
+            "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2&agree=true&marks=true&sajdah=true&rub=true&stanween=true"
 
       - name: Compare exact bytes and report diagnostics
         run: |
