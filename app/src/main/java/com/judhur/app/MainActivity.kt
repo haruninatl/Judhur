@@ -616,11 +616,16 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
         Spacer(Modifier.height(6.dp))
         quranVersesGroupedBySurah().forEach { surahVerses ->
             val surahReferences = surahVerses.map { it.reference }.toSet()
-            val surahFullySelected = selectedVerseReferences.containsAll(surahReferences)
+            val selectedSurahVerseCount = surahReferences.count { it in selectedVerseReferences }
+            val surahSelectionState = when (selectedSurahVerseCount) {
+                0 -> androidx.compose.ui.state.ToggleableState.Off
+                surahReferences.size -> androidx.compose.ui.state.ToggleableState.On
+                else -> androidx.compose.ui.state.ToggleableState.Indeterminate
+            }
             val surahName = surahVerses.first().reference.substringAfter("·").trim()
             Row(
                 Modifier.fillMaxWidth().clickable {
-                    selectedVerseReferences = if (surahFullySelected) {
+                    selectedVerseReferences = if (surahSelectionState == androidx.compose.ui.state.ToggleableState.On) {
                         selectedVerseReferences - surahReferences
                     } else {
                         selectedVerseReferences + surahReferences
@@ -628,18 +633,18 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                 }.padding(top = 10.dp, bottom = 3.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Checkbox(
-                    checked = surahFullySelected,
-                    onCheckedChange = { checked ->
-                        selectedVerseReferences = if (checked) {
-                            selectedVerseReferences + surahReferences
-                        } else {
+                TriStateCheckbox(
+                    state = surahSelectionState,
+                    onClick = {
+                        selectedVerseReferences = if (surahSelectionState == androidx.compose.ui.state.ToggleableState.On) {
                             selectedVerseReferences - surahReferences
+                        } else {
+                            selectedVerseReferences + surahReferences
                         }
                     }
                 )
                 Text(
-                    "$surahName  ·  ${surahVerses.size} verses",
+                    "$surahName  ·  $selectedSurahVerseCount/${surahVerses.size} selected",
                     color = DeepPurple,
                     fontWeight = FontWeight.Bold
                 )
