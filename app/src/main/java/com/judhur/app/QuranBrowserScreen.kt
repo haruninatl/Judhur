@@ -25,7 +25,7 @@ internal fun QuranBrowserScreen() {
     val surahGroups = remember { quranVersesGroupedBySurah() }
     val normalizedQuery = normalizeArabic(query.trim())
     val matchingGroups = remember(normalizedQuery, surahGroups) {
-        if (normalizedQuery.isBlank()) surahGroups
+        if (normalizedQuery.isBlank()) surahGroups.map { it to it }
         else surahGroups.mapNotNull { verses ->
             val first = verses.first()
             val surahName = normalizeArabic(first.reference.substringAfter("·").trim())
@@ -87,7 +87,7 @@ internal fun QuranBrowserScreen() {
                     }
                     if (expanded) {
                         displayedVerses.forEach { verse ->
-                            HorizontalDivider(color = QuranBrowserPale)
+                            Divider(color = QuranBrowserPale)
                             Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp)) {
                                 Text(verse.arabic, color = QuranBrowserDeep, fontSize = 24.sp, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth())
                                 Text(verse.reference, color = QuranBrowserMuted, fontSize = 11.sp)
