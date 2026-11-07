@@ -2,8 +2,9 @@ package com.judhur.app
 
 /**
  * Small, reviewed Qur'an passage starter set.
- * Arabic text for Al-Ikhlas (112:1-4), Al-Falaq (113:1-5), An-Nas (114:1-6),
- * Al-Kawthar (108:1-3), and Al-'Asr (103:1-3), checked against Quran.com.
+ * Arabic text for Al-Fatiha (1:1-7), Al-Ikhlas (112:1-4), Al-Falaq (113:1-5),
+ * An-Nas (114:1-6), Al-Kawthar (108:1-3), and Al-'Asr (103:1-3).
+ * Al-Fatiha follows the seven-verse numbering used by this app, with the basmala as 1:1.
  *
  * This screen is for verse recall only; no translation or lexical analysis is
  * inferred here. Add further passages only after checking the text and references.
@@ -14,6 +15,13 @@ internal data class QuranVerse(
 )
 
 internal val starterQuranVerses = listOf(
+    QuranVerse("1:1 · سورة الفاتحة", "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"),
+    QuranVerse("1:2 · سورة الفاتحة", "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"),
+    QuranVerse("1:3 · سورة الفاتحة", "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"),
+    QuranVerse("1:4 · سورة الفاتحة", "مَٰلِكِ يَوْمِ ٱلدِّينِ"),
+    QuranVerse("1:5 · سورة الفاتحة", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"),
+    QuranVerse("1:6 · سورة الفاتحة", "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ"),
+    QuranVerse("1:7 · سورة الفاتحة", "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"),
     QuranVerse("112:1 · سورة الإخلاص", "قُلْ هُوَ ٱللَّهُ أَحَدٌ"),
     QuranVerse("112:2 · سورة الإخلاص", "ٱللَّهُ ٱلصَّمَدُ"),
     QuranVerse("112:3 · سورة الإخلاص", "لَمْ يَلِدْ وَلَمْ يُولَدْ"),

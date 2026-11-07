@@ -799,7 +799,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text("Arabic text is kept separate from ordinary vocabulary examples. This reviewed starter set contains Al-Ikhlas, Al-Falaq, An-Nas, Al-Kawthar, and Al-Asr.", color = Muted, fontSize = 12.sp)
+        Text("Arabic text is kept separate from ordinary vocabulary examples. Verse recall now includes Al-Fatiha (1), Al-Ikhlas (112), Al-Falaq (113), An-Nas (114), Al-Kawthar (108), and Al-Asr (103).", color = Muted, fontSize = 12.sp)
     }
     Text("SESSION SIZE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
     Spacer(Modifier.height(6.dp))
@@ -991,5 +991,5 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
         }
     }
     Spacer(Modifier.height(10.dp))
-    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Qur'an study currently includes verse recall and curated word study across five reviewed surahs: Al-Ikhlas (112), Al-Falaq (113), An-Nas (114), Al-Kawthar (108), and Al-Asr (103).", color = Muted, fontSize = 12.sp)
+    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Qur'an study includes verse recall across six surahs, including Al-Fatiha (1), and curated word study across five surahs.", color = Muted, fontSize = 12.sp)
 }
