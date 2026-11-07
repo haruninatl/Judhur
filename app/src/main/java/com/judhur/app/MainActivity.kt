@@ -902,8 +902,18 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     val selectedPrompts = if (dueOnly) modePrompts.filter { isPromptDue(it, progressPrefs, System.currentTimeMillis()) } else modePrompts
     Text(if (studySource == "Quran") "${selectedVerseReferences.size} verses selected · ${selectedPrompts.size} prompts in this queue" else "${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} prompts in this queue", color = Muted, fontSize = 12.sp)
     if (studySource == "Quran" && quranStudyMode == "Word study") {
+        val coveredVerseCount = starterQuranWordStudy
+            .asSequence()
+            .filter { it.reference in selectedVerseReferences }
+            .map { it.reference }
+            .distinct()
+            .count()
         Spacer(Modifier.height(4.dp))
-        Text("Reviewed word entries cover selected verses from Al-Fatiha (1), Al-Ikhlas (112), Al-Falaq (113), An-Nas (114), Al-Kawthar (108), and Al-Asr (103).", color = Muted, fontSize = 12.sp)
+        Text(
+            "$"+"coveredVerseCount of $"+"{selectedVerseReferences.size} selected verses have curated word-study entries. The queue above reflects the chosen bank and focus; uncovered verses remain available for verse recall.",
+            color = Muted,
+            fontSize = 12.sp
+        )
     }
     Spacer(Modifier.height(10.dp))
     Button(
