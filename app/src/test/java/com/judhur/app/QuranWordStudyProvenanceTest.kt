@@ -85,6 +85,7 @@ class QuranWordStudyProvenanceTest {
         assertTrue(prompts.any { it.kind == "QUR'AN WORD ROOT" && it.answer == "تبب" })
         assertTrue(prompts.all { it.detail.contains("Quranic Arabic Corpus") })
     }
+
     @Test
     fun migratedBatchEntriesRetainProvenanceAndQuadriliteralRoots() {
         assertTrue(starterQuranWordStudy.isNotEmpty())
@@ -127,14 +128,17 @@ class QuranWordStudyProvenanceTest {
     }
 
     @Test
-    fun everyPrimaryBankSelectorMatchesAtLeastOneGeneratedEntry() {
-        val unmatched = primaryQuranWordKeys.filter { (reference, root) ->
-            starterQuranWordStudy.none {
-                it.reference.substringBefore(" ·") == reference && it.root == root
-            }
-        }
+    fun newEntriesDefaultToExpandedAndPrimaryIsStoredOnGeneratedEntries() {
+        val newEntry = QuranWordStudyEntry(
+            reference = "999:1 · Test",
+            arabic = "كِتَابٌ",
+            gloss = "A book",
+            root = "كتب",
+            grammar = "اسم"
+        )
 
-        assertTrue("Unmatched Primary selectors: $unmatched", unmatched.isEmpty())
+        assertEquals(QuranWordStudyBank.EXPANDED, newEntry.bank)
+        assertTrue(starterQuranWordStudy.any { it.bank == QuranWordStudyBank.PRIMARY })
+        assertTrue(starterQuranWordStudy.any { it.bank == QuranWordStudyBank.EXPANDED })
     }
-
 }

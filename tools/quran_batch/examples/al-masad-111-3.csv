@@ -1,5 +1,5 @@
-reference,surah_name,verse_text,token_order,arabic,gloss,root,grammar,source_name,source_url,review_status
-111:3,سورة المسد,سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ,1,سَيَصْلَىٰ,He will burn / be burnt,صلي,السين للاستقبال؛ فعل مضارع مرفوع؛ والفاعل ضمير مستتر تقديره هو,Quranic Arabic Corpus,https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3,reviewed
-111:3,سورة المسد,سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ,2,نَارًا,A Fire,نور,مفعول به منصوب؛ اسم مؤنث نكرة,Quranic Arabic Corpus,https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3,reviewed
-111:3,سورة المسد,سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ,3,ذَاتَ,Possessing / having,,نعت منصوب لـ نارًا؛ وهو مضاف,Quranic Arabic Corpus,https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3,reviewed
-111:3,سورة المسد,سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ,4,لَهَبٍ,Flame,لهب,مضاف إليه مجرور,Quranic Arabic Corpus,https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3,reviewed
+reference,surah_name,verse_text,token_order,arabic,gloss,root,grammar,source_name,source_url,review_status,bank
+111:3,سورة المسد,سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ,1,سَيَصْلَىٰ,He will burn / be burnt,صلي,السين للاستقبال؛ فعل مضارع مرفوع؛ والفاعل ضمير مستتر تقديره هو,Quranic Arabic Corpus,https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3,reviewed,EXPANDED
+111:3,سورة المسد,سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ,2,نَارًا,A Fire,نور,مفعول به منصوب؛ اسم مؤنث نكرة,Quranic Arabic Corpus,https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3,reviewed,EXPANDED
+111:3,سورة المسد,سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ,3,ذَاتَ,Possessing / having,,نعت منصوب لـ نارًا؛ وهو مضاف,Quranic Arabic Corpus,https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3,reviewed,EXPANDED
+111:3,سورة المسد,سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ,4,لَهَبٍ,Flame,لهب,مضاف إليه مجرور,Quranic Arabic Corpus,https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3,reviewed,EXPANDED

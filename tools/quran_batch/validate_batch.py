@@ -24,6 +24,7 @@ REQUIRED_COLUMNS = (
     "source_url",
     "review_status",
 )
+ALLOWED_BANKS = {"PRIMARY", "EXPANDED"}
 REFERENCE_RE = re.compile(r"^([1-9][0-9]{0,2}):([1-9][0-9]{0,2})$")
 ALLOWED_STATUS = {"reviewed"}
 
@@ -50,12 +51,16 @@ def validate(path: Path) -> list[str]:
     for line_number, row in enumerate(rows, start=2):
         label = f"line {line_number}"
         values = {key: (row.get(key) or "").strip() for key in REQUIRED_COLUMNS}
+        bank = (row.get("bank") or "").strip().upper()
 
         for field in ("reference", "surah_name", "verse_text", "token_order",
                       "arabic", "gloss", "grammar", "source_name", "source_url",
                       "review_status"):
             if not values[field]:
                 errors.append(f"{label}: '{field}' must not be blank.")
+
+        if bank and bank not in ALLOWED_BANKS:
+            errors.append(f"{label}: bank must be 'PRIMARY' or 'EXPANDED' when provided.")
 
         match = REFERENCE_RE.fullmatch(values["reference"])
         if values["reference"] and not match:
@@ -77,7 +82,6 @@ def validate(path: Path) -> list[str]:
             previous = verse_texts.setdefault(values["reference"], values["verse_text"])
             if previous != values["verse_text"]:
                 errors.append(f"{label}: verse_text differs within {values['reference']}.")
-
 
         if values["root"] and (len(values["root"]) not in (3, 4) or not re.fullmatch(r"[\u0621-\u063A\u0641-\u064A\u0671-\u06D3]{3,4}", values["root"])):
             errors.append(f"{label}: root must be a three- or four-letter Arabic root, or blank when no root is assigned.")

@@ -15,15 +15,9 @@ internal data class QuranWordStudyEntry(
     val root: String?,
     val grammar: String,
     val sourceName: String? = null,
-    val sourceUrl: String? = null
+    val sourceUrl: String? = null,
+    val bank: QuranWordStudyBank = QuranWordStudyBank.EXPANDED
 ) {
-    /** Primary entries are a deliberately small curriculum; new entries default to expanded. */
-    val bank: QuranWordStudyBank
-        get() = if ((reference.substringBefore(" ·") to root) in primaryQuranWordKeys) {
-            QuranWordStudyBank.PRIMARY
-        } else {
-            QuranWordStudyBank.EXPANDED
-        }
     /**
      * Provenance is separated by what was actually checked:
      * the first three surahs use Quranic Arabic Corpus word analysis, while
@@ -44,35 +38,6 @@ internal data class QuranWordStudyEntry(
 }
 
 internal enum class QuranWordStudyBank { PRIMARY, EXPANDED, ALL }
-
-/**
- * Stable selectors for the initial core curriculum. Matching by verse and root
- * avoids classifying every occurrence of a common root as primary.
- * New CSV entries naturally enter the expanded bank unless deliberately promoted.
- */
-internal val primaryQuranWordKeys = setOf(
-    "1:2" to "حمد",
-    "1:5" to "عبد",
-    "1:5" to "عون",
-    "1:6" to "هدي",
-    "1:7" to "غضب",
-    "1:7" to "ضلل",
-    "112:2" to "صمد",
-    "113:1" to "عوذ",
-    "114:4" to "وسوس",
-    "114:4" to "خنس",
-    "103:2" to "خسر",
-    "103:3" to "وصي",
-    "96:1" to "قرأ",
-    "96:3" to "كرم",
-    "96:4" to "علم",
-    "96:5" to "علم",
-    "96:6" to "طغو",
-    "96:7" to "غني",
-    "96:8" to "رجع",
-    "96:9" to "نهي",
-    "96:10" to "صلي"
-)
 
 internal val starterQuranWordStudy = generatedQuranWordStudy
 
@@ -124,7 +89,6 @@ internal fun buildQuranWordStudyPrompts(
                 )
             }
         }
-
 
 /** Qur'anic word occurrences already reviewed in the curated word-study bank. */
 internal fun quranOccurrencesForRoot(root: String): List<QuranWordStudyEntry> =

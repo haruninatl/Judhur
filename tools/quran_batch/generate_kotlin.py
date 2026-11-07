@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 VALIDATOR = ROOT / "tools/quran_batch/validate_batch.py"
 OUTPUT = ROOT / "app/src/main/java/com/judhur/app/GeneratedQuranWordStudyData.kt"
 BATCH_DIR = ROOT / "tools/quran_batch/batches"
+ALLOWED_BANKS = {"PRIMARY", "EXPANDED"}
 
 
 def kotlin_string(value: str) -> str:
@@ -28,6 +29,11 @@ def read_rows(paths: list[Path]) -> list[dict[str, str]]:
             raise ValueError(f"{path.relative_to(ROOT)} failed validation:\n{result.stdout}{result.stderr}")
         with path.open("r", encoding="utf-8-sig", newline="") as handle:
             rows.extend(dict(row) for row in csv.DictReader(handle))
+    for row in rows:
+        bank = (row.get("bank") or "").strip().upper() or "EXPANDED"
+        if bank not in ALLOWED_BANKS:
+            raise ValueError(f"Invalid bank '{bank}' for {row['reference']} token {row['token_order']}")
+        row["bank"] = bank
     rows.sort(key=lambda row: (
         tuple(int(part) for part in row["reference"].split(":")),
         int(row["token_order"])
@@ -59,7 +65,8 @@ def render(rows: list[dict[str, str]]) -> str:
             f"        root = {root_value},",
             f'        grammar = {kotlin_string(row["grammar"])},',
             f'        sourceName = {kotlin_string(row["source_name"])},',
-            f'        sourceUrl = {kotlin_string(row["source_url"])}',
+            f'        sourceUrl = {kotlin_string(row["source_url"])},',
+            f'        bank = QuranWordStudyBank.{row["bank"]}',
             "    )" + ("," if index < len(rows) - 1 else "")
         ])
     lines.extend([")", ""])
