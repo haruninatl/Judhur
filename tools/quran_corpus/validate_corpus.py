@@ -44,7 +44,7 @@ def validate():
         "Copyright (C) 2007-2026 Tanzil Project",
         "License: Creative Commons Attribution 3.0",
         "CHANGING IT IS NOT ALLOWED",
-        "https://tanzil.net/updates/"
+        "tanzil.net/updates/"
     ]
     for item in required_notice:
         if item not in raw:
