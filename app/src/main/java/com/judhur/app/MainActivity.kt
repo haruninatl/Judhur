@@ -652,7 +652,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                         } else {
                             selectedVerseReferences + verse.reference
                         }
-                    }.padding(start = 18.dp, vertical = 2.dp),
+                    }.padding(start = 18.dp, top = 2.dp, bottom = 2.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(
