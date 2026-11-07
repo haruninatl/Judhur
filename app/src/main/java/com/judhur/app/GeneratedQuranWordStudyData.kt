@@ -255,6 +255,330 @@ internal val generatedQuranWordStudy = listOf(
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7"
     ),
     QuranWordStudyEntry(
+        reference = "101:1 · سورة القارعة",
+        arabic = "ٱلْقَارِعَةُ",
+        gloss = "The Striking Calamity",
+        root = "قرع",
+        grammar = "اسم مؤنث مرفوع؛ اسم فاعل من قرع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:2 · سورة القارعة",
+        arabic = "مَا",
+        gloss = "What",
+        root = null,
+        grammar = "اسم استفهام",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:2 · سورة القارعة",
+        arabic = "ٱلْقَارِعَةُ",
+        gloss = "The Striking Calamity",
+        root = "قرع",
+        grammar = "مبتدأ مؤخر مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:3 · سورة القارعة",
+        arabic = "وَمَآ",
+        gloss = "And what",
+        root = null,
+        grammar = "الواو عاطفة + ما اسم استفهام",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:3 · سورة القارعة",
+        arabic = "أَدْرَىٰكَ",
+        gloss = "Made you know",
+        root = "دري",
+        grammar = "فعل ماضٍ من أدرى؛ والكاف مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:3 · سورة القارعة",
+        arabic = "مَا",
+        gloss = "What",
+        root = null,
+        grammar = "اسم استفهام",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:3 · سورة القارعة",
+        arabic = "ٱلْقَارِعَةُ",
+        gloss = "The Striking Calamity",
+        root = "قرع",
+        grammar = "مبتدأ مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:4 · سورة القارعة",
+        arabic = "يَوْمَ",
+        gloss = "The Day",
+        root = "يوم",
+        grammar = "ظرف زمان منصوب؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:4 · سورة القارعة",
+        arabic = "يَكُونُ",
+        gloss = "Will be",
+        root = "كون",
+        grammar = "فعل مضارع ناقص مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:4 · سورة القارعة",
+        arabic = "ٱلنَّاسُ",
+        gloss = "The people",
+        root = "أنس",
+        grammar = "اسم يكون مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:4 · سورة القارعة",
+        arabic = "كَٱلْفَرَاشِ",
+        gloss = "Like scattered moths",
+        root = "فرش",
+        grammar = "الكاف حرف جر + اسم مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:4 · سورة القارعة",
+        arabic = "ٱلْمَبْثُوثِ",
+        gloss = "Scattered",
+        root = "بثث",
+        grammar = "صفة مجرورة؛ اسم مفعول من بثّ",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:5 · سورة القارعة",
+        arabic = "وَتَكُونُ",
+        gloss = "And will be",
+        root = "كون",
+        grammar = "الواو عاطفة + فعل مضارع ناقص مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:5 · سورة القارعة",
+        arabic = "ٱلْجِبَالُ",
+        gloss = "The mountains",
+        root = "جبل",
+        grammar = "اسم تكون مرفوع؛ جمع تكسير",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:5 · سورة القارعة",
+        arabic = "كَٱلْعِهْنِ",
+        gloss = "Like wool",
+        root = "عهن",
+        grammar = "الكاف حرف جر + اسم مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:5 · سورة القارعة",
+        arabic = "ٱلْمَنفُوشِ",
+        gloss = "Fluffed / carded",
+        root = "نفش",
+        grammar = "صفة مجرورة؛ اسم مفعول",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:6 · سورة القارعة",
+        arabic = "فَأَمَّا",
+        gloss = "So as for",
+        root = null,
+        grammar = "الفاء استئنافية + أما حرف تفصيل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:6 · سورة القارعة",
+        arabic = "مَن",
+        gloss = "Whoever",
+        root = null,
+        grammar = "اسم شرط",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:6 · سورة القارعة",
+        arabic = "ثَقُلَتْ",
+        gloss = "Were heavy",
+        root = "ثقل",
+        grammar = "فعل ماضٍ؛ والتاء للتأنيث",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:6 · سورة القارعة",
+        arabic = "مَوَٰزِينُهُۥ",
+        gloss = "His scales",
+        root = "وزن",
+        grammar = "فاعل مرفوع؛ جمع ميزان، والهاء مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:7 · سورة القارعة",
+        arabic = "فَهُوَ",
+        gloss = "Then he",
+        root = null,
+        grammar = "الفاء واقعة في جواب الشرط + ضمير منفصل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:7 · سورة القارعة",
+        arabic = "فِي",
+        gloss = "In",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:7 · سورة القارعة",
+        arabic = "عِيشَةٍۢ",
+        gloss = "A life",
+        root = "عيش",
+        grammar = "اسم مجرور بفي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:7 · سورة القارعة",
+        arabic = "رَّاضِيَةٍۢ",
+        gloss = "Pleasant / pleasing",
+        root = "رضي",
+        grammar = "صفة مجرورة؛ اسم فاعل مؤنث",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:8 · سورة القارعة",
+        arabic = "وَأَمَّا",
+        gloss = "And as for",
+        root = null,
+        grammar = "الواو عاطفة + أما حرف تفصيل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:8 · سورة القارعة",
+        arabic = "مَنْ",
+        gloss = "Whoever",
+        root = null,
+        grammar = "اسم شرط",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:8 · سورة القارعة",
+        arabic = "خَفَّتْ",
+        gloss = "Were light",
+        root = "خفف",
+        grammar = "فعل ماضٍ؛ والتاء للتأنيث",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:8 · سورة القارعة",
+        arabic = "مَوَٰزِينُهُۥ",
+        gloss = "His scales",
+        root = "وزن",
+        grammar = "فاعل مرفوع؛ جمع ميزان، والهاء مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:9 · سورة القارعة",
+        arabic = "فَأُمُّهُۥ",
+        gloss = "Then his abode",
+        root = "أمم",
+        grammar = "الفاء واقعة في جواب الشرط + مبتدأ مرفوع، والهاء مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:9 · سورة القارعة",
+        arabic = "هَاوِيَةٌۭ",
+        gloss = "The Abyss",
+        root = "هوي",
+        grammar = "خبر مرفوع؛ اسم فاعل مؤنث",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:10 · سورة القارعة",
+        arabic = "وَمَآ",
+        gloss = "And what",
+        root = null,
+        grammar = "الواو عاطفة + ما اسم استفهام",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=10"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:10 · سورة القارعة",
+        arabic = "أَدْرَىٰكَ",
+        gloss = "Made you know",
+        root = "دري",
+        grammar = "فعل ماضٍ من أدرى؛ والكاف مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=10"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:10 · سورة القارعة",
+        arabic = "مَا",
+        gloss = "What",
+        root = null,
+        grammar = "اسم استفهام",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=10"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:10 · سورة القارعة",
+        arabic = "هِيَهْ",
+        gloss = "It is",
+        root = null,
+        grammar = "ضمير منفصل مؤنث؛ والهاء للسكت",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=10"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:11 · سورة القارعة",
+        arabic = "نَارٌ",
+        gloss = "A Fire",
+        root = "نور",
+        grammar = "مبتدأ مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=11"
+    ),
+    QuranWordStudyEntry(
+        reference = "101:11 · سورة القارعة",
+        arabic = "حَامِيَةٌۢ",
+        gloss = "Intensely hot",
+        root = "حمي",
+        grammar = "صفة مرفوعة؛ اسم فاعل مؤنث",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=11"
+    ),
+    QuranWordStudyEntry(
         reference = "102:1 · سورة التكاثر",
         arabic = "أَلْهَىٰكُمُ",
         gloss = "Distracted you",
