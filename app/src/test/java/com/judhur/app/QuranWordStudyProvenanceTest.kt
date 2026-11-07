@@ -209,4 +209,27 @@ class QuranWordStudyProvenanceTest {
         assertTrue(starterQuranWordStudy.any { it.bank == QuranWordStudyBank.PRIMARY })
         assertTrue(starterQuranWordStudy.any { it.bank == QuranWordStudyBank.EXPANDED })
     }
+    @Test
+    fun generatedWordStudyBankMatchesTheProtectedPrimaryAndExpandedCounts() {
+        val primary = starterQuranWordStudy.count { it.bank == QuranWordStudyBank.PRIMARY }
+        val expanded = starterQuranWordStudy.count { it.bank == QuranWordStudyBank.EXPANDED }
+
+        assertEquals(23, primary)
+        assertEquals(412, expanded)
+        assertEquals(435, starterQuranWordStudy.size)
+    }
+
+    @Test
+    fun generatedTokenPositionsAreUniqueAndConsecutiveWithinEachVerse() {
+        starterQuranWordStudy.groupBy { it.reference }.forEach { (reference, entries) ->
+            val positions = entries.map { it.tokenOrder }
+            assertEquals("Duplicate token positions in $reference", positions.size, positions.toSet().size)
+            assertEquals(
+                "Token positions must be consecutive in $reference",
+                (1..positions.size).toList(),
+                positions.sorted()
+            )
+        }
+    }
+
 }
