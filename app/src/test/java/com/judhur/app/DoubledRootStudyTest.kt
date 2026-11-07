@@ -32,4 +32,28 @@ class DoubledRootStudyTest {
         assertEquals(RootClass.DOUBLED, MorphologyEngine.classifyRoot("شدد"))
         assertTrue(roots.filter { it.letters == "مدد" || it.letters == "شدد" }.all { it.words.size == 4 })
     }
+
+    @Test
+    fun doubledRootStudyReturnsOnlyReviewedConjugationExamples() {
+        val madd = MorphologyEngine.curatedDoubledExamples("مدد")
+        val shadd = MorphologyEngine.curatedDoubledExamples("شدد")
+
+        assertEquals(listOf("مَدَّ", "يَمُدُّ", "مُدَّ", "مَدٌّ"), madd.map { it.form })
+        assertEquals(listOf("شَدَّ", "يَشُدُّ", "شُدَّ", "شَدٌّ"), shadd.map { it.form })
+        assertTrue(madd.all { it.note.isNotBlank() && it.label.isNotBlank() })
+        assertTrue(shadd.all { it.note.isNotBlank() && it.label.isNotBlank() })
+        assertTrue(MorphologyEngine.curatedDoubledExamples("كتب").isEmpty())
+        assertTrue(MorphologyEngine.curatedDoubledExamples("abcمدد").isEmpty())
+    }
+
+    @Test
+    fun doubledRootExplanationTeachesAssimilationWithoutChangingRootIdentity() {
+        val explanation = MorphologyEngine.doubledRootExplanation("مَدَد")
+
+        assertTrue(explanation!!.contains("الإِدْغَام"))
+        assertTrue(explanation.contains("shadda"))
+        assertTrue(explanation.contains("two matching radicals"))
+        assertEquals(null, MorphologyEngine.doubledRootExplanation("كتب"))
+        assertEquals(null, MorphologyEngine.doubledRootExplanation("abcمدد"))
+    }
 }
