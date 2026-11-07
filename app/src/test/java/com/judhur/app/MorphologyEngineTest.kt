@@ -468,4 +468,19 @@ class MorphologyEngineTest {
         assertTrue(applyDerivedFormPattern("مدد", formStudyByNumber(10)!!.past).isEmpty())
     }
 
+
+    @Test
+    fun alFatihaWordStudyCoversAllSevenVersesWithReviewedWordCards() {
+        val references = (1..7).map { "1:$it · سورة الفاتحة" }.toSet()
+        val entries = starterQuranWordStudy.filter { it.reference in references }
+        val prompts = buildQuranWordStudyPrompts(references)
+        assertEquals(29, entries.size)
+        assertEquals(29, entries.map { it.reference to it.arabic }.distinct().size)
+        assertTrue(prompts.any { it.question.endsWith("نَسْتَعِينُ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "عون" })
+        assertTrue(prompts.any { it.question.endsWith("اهْدِنَا") && it.kind == "QUR'AN WORD GRAMMAR" })
+        assertTrue(prompts.any { it.question.endsWith("الْمَغْضُوبِ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "غضب" })
+        assertEquals(entries.size * 2 + entries.count { it.root != null }, prompts.size)
+        assertTrue(buildQuranWordStudyPrompts(setOf("1:8 · سورة الفاتحة")).isEmpty())
+    }
+
 }
