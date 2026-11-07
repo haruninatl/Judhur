@@ -873,6 +873,11 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                 Spacer(Modifier.height(12.dp))
                 Text("Remembered: $knownCount", color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 Text("Needs review: $missedCount", color = Muted, fontSize = 14.sp)
+                val assessedCount = knownCount + missedCount
+                val recallRate = if (assessedCount > 0) 100 * knownCount / assessedCount else 0
+                Spacer(Modifier.height(8.dp))
+                Text("Recall rate: $recallRate%", color = DeepPurple, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text("$assessedCount of ${session.size} prompts assessed", color = Muted, fontSize = 12.sp)
                 Spacer(Modifier.height(18.dp))
                 if (missedPrompts.isNotEmpty()) {
                     OutlinedButton(onClick = {
