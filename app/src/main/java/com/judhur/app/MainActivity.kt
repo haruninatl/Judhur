@@ -931,7 +931,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                     }
                     Text(item.detail, color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center)
                     val linkedRoot = if (studySource == "Quran" && quranStudyMode == "Word study" && item.kind == "QUR'AN WORD ROOT") {
-                        roots.firstOrNull { it.letters == item.answer }
+                        findRootForSearch(item.answer)
                     } else null
                     if (linkedRoot != null) {
                         Spacer(Modifier.height(10.dp))
