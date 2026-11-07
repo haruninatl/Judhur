@@ -424,6 +424,76 @@ internal val starterQuranWordStudy = listOf(
         gloss = "And mankind",
         root = "أنس",
         grammar = "واو عطف + اسم معرف مجرور معطوف"
+    ),
+    QuranWordStudyEntry(
+        reference = "108:1 · سورة الكوثر",
+        arabic = "إِنَّآ",
+        gloss = "Indeed, We",
+        root = null,
+        grammar = "إِنَّ: حرف توكيد ونصب؛ نا: ضمير متصل في محل نصب اسم إنَّ"
+    ),
+    QuranWordStudyEntry(
+        reference = "108:1 · سورة الكوثر",
+        arabic = "أَعْطَيْنَـٰكَ",
+        gloss = "We granted you",
+        root = "عطي",
+        grammar = "فعل ماضٍ؛ نا ضمير متصل في محل رفع فاعل؛ والكاف ضمير متصل في محل نصب مفعول به"
+    ),
+    QuranWordStudyEntry(
+        reference = "108:1 · سورة الكوثر",
+        arabic = "ٱلْكَوْثَرَ",
+        gloss = "Al-Kawthar; abundant goodness",
+        root = "كثر",
+        grammar = "اسم إنَّ مؤخر منصوب"
+    ),
+    QuranWordStudyEntry(
+        reference = "108:2 · سورة الكوثر",
+        arabic = "فَصَلِّ",
+        gloss = "So pray",
+        root = "صلو",
+        grammar = "الفاء للتفريع؛ فعل أمر مبني على حذف حرف العلة؛ والفاعل ضمير مستتر وجوبًا تقديره أنت"
+    ),
+    QuranWordStudyEntry(
+        reference = "108:2 · سورة الكوثر",
+        arabic = "لِرَبِّكَ",
+        gloss = "To your Lord",
+        root = "ربب",
+        grammar = "لام الجر + ربِّ اسم مجرور وهو مضاف؛ والكاف ضمير متصل في محل جر مضاف إليه"
+    ),
+    QuranWordStudyEntry(
+        reference = "108:2 · سورة الكوثر",
+        arabic = "وَٱنْحَرْ",
+        gloss = "And sacrifice",
+        root = "نحر",
+        grammar = "الواو للعطف؛ فعل أمر مبني على السكون؛ والفاعل ضمير مستتر وجوبًا تقديره أنت"
+    ),
+    QuranWordStudyEntry(
+        reference = "108:3 · سورة الكوثر",
+        arabic = "إِنَّ",
+        gloss = "Indeed",
+        root = null,
+        grammar = "حرف توكيد ونصب"
+    ),
+    QuranWordStudyEntry(
+        reference = "108:3 · سورة الكوثر",
+        arabic = "شَانِئَكَ",
+        gloss = "Your hater / enemy",
+        root = "شنأ",
+        grammar = "اسم إنَّ منصوب وهو مضاف؛ والكاف ضمير متصل في محل جر مضاف إليه"
+    ),
+    QuranWordStudyEntry(
+        reference = "108:3 · سورة الكوثر",
+        arabic = "هُوَ",
+        gloss = "He",
+        root = null,
+        grammar = "ضمير فصل على أحد أوجه الإعراب"
+    ),
+    QuranWordStudyEntry(
+        reference = "108:3 · سورة الكوثر",
+        arabic = "ٱلْأَبْتَرُ",
+        gloss = "The one cut off",
+        root = "بتر",
+        grammar = "خبر إنَّ مرفوع"
     )
 )
 

@@ -28,7 +28,10 @@ internal val starterQuranVerses = listOf(
     QuranVerse("114:3 · سورة الناس", "إِلَٰهِ ٱلنَّاسِ"),
     QuranVerse("114:4 · سورة الناس", "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ"),
     QuranVerse("114:5 · سورة الناس", "ٱلَّذِي يُوَسْوِسُ فِي صُدُورِ ٱلنَّاسِ"),
-    QuranVerse("114:6 · سورة الناس", "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ")
+    QuranVerse("114:6 · سورة الناس", "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"),
+    QuranVerse("108:1 · سورة الكوثر", "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ"),
+    QuranVerse("108:2 · سورة الكوثر", "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ"),
+    QuranVerse("108:3 · سورة الكوثر", "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ")
 )
 
 internal fun buildQuranStudyPrompts(selectedReferences: Set<String>): List<StudyPrompt> =

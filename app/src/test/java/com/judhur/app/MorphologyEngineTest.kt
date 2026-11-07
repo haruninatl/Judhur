@@ -359,6 +359,31 @@ class MorphologyEngineTest {
 
 
     @Test
+    fun quranStudyPromptsIncludeAlKawtharVerseRecall() {
+        val references = (1..3).map { "108:$it · سورة الكوثر" }
+        val prompts = buildQuranStudyPrompts(references.toSet())
+        assertEquals(3, prompts.size)
+        assertEquals("إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ", prompts.first().answer)
+        assertEquals("إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ", prompts.last().answer)
+    }
+
+    @Test
+    fun quranWordStudyIncludesAlKawtharMeaningsRootsAndGrammar() {
+        val references = (1..3).map { "108:$it · سورة الكوثر" }
+        val prompts = buildQuranWordStudyPrompts(references.toSet())
+        assertEquals(27, prompts.size)
+        assertTrue(prompts.any { it.question.endsWith("أَعْطَيْنَـٰكَ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "عطي" })
+        assertTrue(prompts.any { it.question.endsWith("فَصَلِّ") && it.kind == "QUR'AN WORD GRAMMAR" })
+        assertTrue(prompts.any { it.question.endsWith("شَانِئَكَ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "شنأ" })
+        assertTrue(prompts.any { it.question.endsWith("ٱلْأَبْتَرُ") && it.kind == "QUR'AN WORD MEANING" && it.answer == "The one cut off" })
+    }
+
+    @Test
+    fun quranWordStudyDoesNotGenerateUnreviewedAlKawtharCards() {
+        assertTrue(buildQuranWordStudyPrompts(setOf("108:4 · سورة الكوثر")).isEmpty())
+    }
+
+    @Test
     fun derivedFormsApplyTemplatesToSoundTriliteralRoots() {
         val expectedPast = listOf(
             "كَتَّبَ", "كَاتَبَ", "أَكْتَبَ", "تَكَتَّبَ",
