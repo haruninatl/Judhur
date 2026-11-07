@@ -924,15 +924,22 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     val selectedPrompts = if (dueOnly) modePrompts.filter { isPromptDue(it, progressPrefs, System.currentTimeMillis()) } else modePrompts
     Text(if (studySource == "Quran") "${selectedVerseReferences.size} verses selected · ${selectedPrompts.size} prompts in this queue" else "${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} prompts in this queue", color = Muted, fontSize = 12.sp)
     if (studySource == "Quran" && quranStudyMode == "Word study") {
+        val selectedBank = when (quranWordBank) {
+            "Expanded" -> QuranWordStudyBank.EXPANDED
+            "All" -> QuranWordStudyBank.ALL
+            else -> QuranWordStudyBank.PRIMARY
+        }
         val coveredVerseCount = starterQuranWordStudy
             .asSequence()
             .filter { it.reference in selectedVerseReferences }
+            .filter { selectedBank == QuranWordStudyBank.ALL || it.bank == selectedBank }
+            .filter { quranWordFocus != "Roots" || it.root != null }
             .map { it.reference }
             .distinct()
             .count()
         Spacer(Modifier.height(4.dp))
         Text(
-            "$"+"coveredVerseCount of $"+"{selectedVerseReferences.size} selected verses have curated word-study entries. The queue above reflects the chosen bank and focus; uncovered verses remain available for verse recall.",
+            "$"+"coveredVerseCount of $"+"{selectedVerseReferences.size} selected verses have entries for this bank and focus. Uncovered verses remain available for verse recall.",
             color = Muted,
             fontSize = 12.sp
         )
