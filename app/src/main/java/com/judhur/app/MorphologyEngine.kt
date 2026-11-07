@@ -113,6 +113,18 @@ internal object MorphologyEngine {
             CuratedRootExample("يَدْعُو", "Present", "He calls / supplicates"),
             CuratedRootExample("اُدْعُ", "Imperative", "Call / supplicate!"),
             CuratedRootExample("دُعَاءٌ", "Verbal noun", "Supplication")
+        ),
+        "وقي" to listOf(
+            CuratedRootExample("وَقَى", "Past", "He protected"),
+            CuratedRootExample("يَقِي", "Present", "He protects"),
+            CuratedRootExample("قِ", "Imperative", "Protect!"),
+            CuratedRootExample("وِقَايَةٌ", "Verbal noun", "Protection")
+        ),
+        "طوي" to listOf(
+            CuratedRootExample("طَوَى", "Past", "He folded"),
+            CuratedRootExample("يَطْوِي", "Present", "He folds"),
+            CuratedRootExample("اِطْوِ", "Imperative", "Fold!"),
+            CuratedRootExample("طَيٌّ", "Verbal noun", "Folding")
         )
     )
 
@@ -132,7 +144,14 @@ internal object MorphologyEngine {
     /** Returns only reviewed examples for supported weak-root families. */
     fun curatedWeakExamples(root: String): List<CuratedRootExample> {
         val analysis = analyzeRoot(root)
-        if (analysis.weakRootType !in setOf(WeakRootType.INITIAL, WeakRootType.HOLLOW, WeakRootType.DEFECTIVE)) {
+        if (analysis.weakRootType !in setOf(
+                WeakRootType.INITIAL,
+                WeakRootType.HOLLOW,
+                WeakRootType.DEFECTIVE,
+                WeakRootType.LAFIF_MAFRUQ,
+                WeakRootType.LAFIF_MAQRUN
+            )
+        ) {
             return emptyList()
         }
         return curatedRootExamples[analysis.root].orEmpty()
