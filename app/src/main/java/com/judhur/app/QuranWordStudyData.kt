@@ -30,6 +30,8 @@ internal data class QuranWordStudyEntry(
                 "Root/grammar cross-check: Quranic Arabic Corpus. English gloss: app-authored study aid."
             "108", "103" ->
                 "Lexical/grammar note: manually curated. Verse text checked against Quran.com. English gloss: app-authored study aid."
+            "1" ->
+                "Root/grammar cross-check: Quranic Arabic Corpus. English gloss: app-authored study aid."
             else -> "Source not yet recorded; entry requires review."
         }
 }
@@ -608,6 +610,209 @@ internal val starterQuranWordStudy = listOf(
         gloss = "To patience",
         root = "صبر",
         grammar = "الباء حرف جر؛ الصبر اسم مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:1 · سورة الفاتحة",
+        arabic = "بِسْمِ",
+        gloss = "In the name",
+        root = "سمو",
+        grammar = "باء الجر + اسم مجرور؛ والجار والمجرور متعلقان بمحذوف"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:1 · سورة الفاتحة",
+        arabic = "اللَّهِ",
+        gloss = "Allah",
+        root = null,
+        grammar = "لفظ الجلالة؛ مضاف إليه مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:1 · سورة الفاتحة",
+        arabic = "الرَّحْمَٰنِ",
+        gloss = "The Entirely Merciful",
+        root = "رحم",
+        grammar = "صفة مجرورة؛ صيغة مبالغة على وزن فَعْلَان"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:1 · سورة الفاتحة",
+        arabic = "الرَّحِيمِ",
+        gloss = "The Especially Merciful",
+        root = "رحم",
+        grammar = "صفة مجرورة؛ على وزن فَعِيل"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:2 · سورة الفاتحة",
+        arabic = "الْحَمْدُ",
+        gloss = "All praise",
+        root = "حمد",
+        grammar = "مبتدأ مرفوع"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:2 · سورة الفاتحة",
+        arabic = "لِلَّهِ",
+        gloss = "Belongs to Allah",
+        root = null,
+        grammar = "لام الجر + لفظ الجلالة مجرور؛ والجار والمجرور خبر"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:2 · سورة الفاتحة",
+        arabic = "رَبِّ",
+        gloss = "Lord",
+        root = "ربب",
+        grammar = "اسم مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:2 · سورة الفاتحة",
+        arabic = "الْعَالَمِينَ",
+        gloss = "The worlds",
+        root = "علم",
+        grammar = "مضاف إليه مجرور؛ جمع مذكر سالم"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:3 · سورة الفاتحة",
+        arabic = "الرَّحْمَٰنِ",
+        gloss = "The Entirely Merciful",
+        root = "رحم",
+        grammar = "صفة مجرورة"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:3 · سورة الفاتحة",
+        arabic = "الرَّحِيمِ",
+        gloss = "The Especially Merciful",
+        root = "رحم",
+        grammar = "صفة مجرورة"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:4 · سورة الفاتحة",
+        arabic = "مَالِكِ",
+        gloss = "Master / Owner",
+        root = "ملك",
+        grammar = "مضاف إليه مجرور؛ اسم فاعل"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:4 · سورة الفاتحة",
+        arabic = "يَوْمِ",
+        gloss = "The Day",
+        root = null,
+        grammar = "مضاف إليه مجرور؛ مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:4 · سورة الفاتحة",
+        arabic = "الدِّينِ",
+        gloss = "Judgment / Recompense",
+        root = "دين",
+        grammar = "مضاف إليه مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:5 · سورة الفاتحة",
+        arabic = "إِيَّاكَ",
+        gloss = "You alone",
+        root = null,
+        grammar = "ضمير منفصل مبني في محل نصب مفعول به مقدم"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:5 · سورة الفاتحة",
+        arabic = "نَعْبُدُ",
+        gloss = "We worship",
+        root = "عبد",
+        grammar = "فعل مضارع مرفوع؛ والفاعل ضمير مستتر تقديره نحن"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:5 · سورة الفاتحة",
+        arabic = "وَإِيَّاكَ",
+        gloss = "And You alone",
+        root = null,
+        grammar = "الواو عاطفة + ضمير منفصل في محل نصب مفعول به مقدم"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:5 · سورة الفاتحة",
+        arabic = "نَسْتَعِينُ",
+        gloss = "We ask for help",
+        root = "عون",
+        grammar = "فعل مضارع مرفوع؛ من استعان يستعين؛ والفاعل نحن"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:6 · سورة الفاتحة",
+        arabic = "اهْدِنَا",
+        gloss = "Guide us",
+        root = "هدي",
+        grammar = "فعل أمر؛ والفاعل ضمير مستتر تقديره أنت؛ ونا مفعول به"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:6 · سورة الفاتحة",
+        arabic = "الصِّرَاطَ",
+        gloss = "The path",
+        root = "صرط",
+        grammar = "مفعول به ثانٍ منصوب"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:6 · سورة الفاتحة",
+        arabic = "الْمُسْتَقِيمَ",
+        gloss = "Straight",
+        root = "قوم",
+        grammar = "صفة منصوبة؛ اسم فاعل من استقام"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:7 · سورة الفاتحة",
+        arabic = "صِرَاطَ",
+        gloss = "The path",
+        root = "صرط",
+        grammar = "بدل أو عطف بيان منصوب؛ وهو مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:7 · سورة الفاتحة",
+        arabic = "الَّذِينَ",
+        gloss = "Those who",
+        root = null,
+        grammar = "اسم موصول مبني في محل جر مضاف إليه"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:7 · سورة الفاتحة",
+        arabic = "أَنْعَمْتَ",
+        gloss = "You bestowed favor",
+        root = "نعم",
+        grammar = "فعل ماضٍ؛ والتاء ضمير متصل في محل رفع فاعل"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:7 · سورة الفاتحة",
+        arabic = "عَلَيْهِمْ",
+        gloss = "Upon them",
+        root = null,
+        grammar = "على حرف جر + هم ضمير متصل في محل جر"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:7 · سورة الفاتحة",
+        arabic = "غَيْرِ",
+        gloss = "Not / other than",
+        root = null,
+        grammar = "بدل أو صفة مجرورة؛ وهو مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:7 · سورة الفاتحة",
+        arabic = "الْمَغْضُوبِ",
+        gloss = "Those who incurred wrath",
+        root = "غضب",
+        grammar = "اسم مفعول مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:7 · سورة الفاتحة",
+        arabic = "عَلَيْهِمْ",
+        gloss = "Upon them",
+        root = null,
+        grammar = "على حرف جر + هم ضمير متصل في محل جر"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:7 · سورة الفاتحة",
+        arabic = "وَلَا",
+        gloss = "And not",
+        root = null,
+        grammar = "الواو عاطفة + لا النافية"
+    ),
+    QuranWordStudyEntry(
+        reference = "1:7 · سورة الفاتحة",
+        arabic = "الضَّالِّينَ",
+        gloss = "Those who are astray",
+        root = "ضلل",
+        grammar = "اسم فاعل جمع مذكر سالم؛ مجرور بالياء"
     )
 )
 
