@@ -58,6 +58,30 @@ class QuranWordStudyProvenanceTest {
         }
     }
 
+
+    @Test
+    fun practiceKeysSeparateSameTokenWhenCuratedRootAssignmentsDiffer() {
+        val question = "999:1 · كَتَبَ"
+        val first = StudyPrompt(
+            kind = "QUR'AN WORD ROOT",
+            question = question,
+            answer = "كتب",
+            detail = "First curated occurrence.",
+            rootLetters = "كتب"
+        )
+        val second = StudyPrompt(
+            kind = "QUR'AN WORD ROOT",
+            question = question,
+            answer = "كتي",
+            detail = "Second curated occurrence.",
+            rootLetters = "كتي"
+        )
+
+        assertTrue(first.question == second.question)
+        assertTrue(studyPromptKey(first) != studyPromptKey(second))
+    }
+
+
     @Test
     fun unassignedWordStudyTokenDoesNotReceiveAnInferredRoot() {
         val entry = starterQuranWordStudy.first { it.root == null }
