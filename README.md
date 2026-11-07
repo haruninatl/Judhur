@@ -16,7 +16,7 @@ Judhur is a native Android study app for exploring Arabic roots, word patterns (
 - Vocabulary, root, and pattern recall practice with selectable root groups
 - Persistent study totals and per-prompt spaced review scheduling
 - Qur'an verse recall for سورة الفاتحة (1:1–7), سورة الإخلاص (112:1–4), سورة الفلق (113:1–5), سورة الناس (114:1–6), سورة الكوثر (108:1–3), سورة المسد (111:1–5), and سورة العصر (103:1–3)
-- Qur'an word-study cards for meanings, selected roots, and concise grammar notes across seven reviewed surahs, including selected words from Al-Masad (111:1–3)
+- Separate primary and expanded Qur'anic word-study banks: the primary bank is a small, curated learning path; new entries default to the expanded bank. Both remain connected to root exploration and source metadata.
 - Review queue for all selected cards or cards due for review
 
 ## Qur'anic data and scope
@@ -49,7 +49,7 @@ Open this repository in Android Studio (current stable version recommended) and 
 
 ## Next steps
 
-1. Expand the reviewed verse bank in efficient, checked batches.
+1. Expand the verse-recall bank independently of selective word-study coverage.
 2. Add source/provenance metadata to the remaining lexical dictionary entries.
 3. Expand the root dictionary using appropriately licensed sources.
 4. Improve morphology coverage for weak, hamzated, and doubled roots.

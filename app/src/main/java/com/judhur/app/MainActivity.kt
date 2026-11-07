@@ -596,6 +596,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     var studySource by remember { mutableStateOf(savedSession?.studySource ?: progressPrefs.getString("setting_study_source", "Word bank") ?: "Word bank") }
     var quranStudyMode by remember { mutableStateOf(savedSession?.quranStudyMode ?: progressPrefs.getString("setting_quran_mode", "Verse recall") ?: "Verse recall") }
     var quranWordFocus by remember { mutableStateOf(progressPrefs.getString("setting_quran_focus", "Mixed") ?: "Mixed") }
+    var quranWordBank by remember { mutableStateOf(progressPrefs.getString("setting_quran_word_bank", "Primary") ?: "Primary") }
     var selectedVerseReferences by remember {
         mutableStateOf(progressPrefs.getStringSet("setting_verse_refs", null)?.toSet() ?: starterQuranVerses.map { it.reference }.toSet())
     }
@@ -622,6 +623,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             .putString("setting_study_source", studySource)
             .putString("setting_quran_mode", quranStudyMode)
             .putString("setting_quran_focus", quranWordFocus)
+            .putString("setting_quran_word_bank", quranWordBank)
             .putStringSet("setting_verse_refs", selectedVerseReferences.toSet())
             .putBoolean("setting_due_only", dueOnly)
             .putStringSet("setting_root_letters", selectedRootLetters.toSet())
@@ -714,6 +716,23 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             }
         }
         if (quranStudyMode == "Word study") {
+            Text("WORD BANK", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Spacer(Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                listOf("Primary", "Expanded", "All").forEach { bank ->
+                    if (quranWordBank == bank) {
+                        Button(onClick = { quranWordBank = bank }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 2.dp, vertical = 8.dp)) { Text(bank, fontSize = 11.sp) }
+                    } else {
+                        OutlinedButton(onClick = { quranWordBank = bank }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 2.dp, vertical = 8.dp)) { Text(bank, fontSize = 11.sp) }
+                    }
+                }
+            }
+            Text(when (quranWordBank) {
+                "Primary" -> "Core vocabulary and useful morphology selected for focused study."
+                "Expanded" -> "Additional source-checked entries for exploration; not every word needs a study card."
+                else -> "All curated entries, including both the primary and expanded banks."
+            }, color = Muted, fontSize = 12.sp)
+            Spacer(Modifier.height(8.dp))
             Text("WORD-STUDY FOCUS", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
@@ -819,7 +838,12 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     val bankPrompts = buildStudyPrompts(roots.filter { it.letters in selectedRootLetters })
     val modePrompts = if (studySource == "Quran") {
         if (quranStudyMode == "Word study") {
-            val wordPrompts = buildQuranWordStudyPrompts(selectedVerseReferences)
+            val selectedBank = when (quranWordBank) {
+                "Expanded" -> QuranWordStudyBank.EXPANDED
+                "All" -> QuranWordStudyBank.ALL
+                else -> QuranWordStudyBank.PRIMARY
+            }
+            val wordPrompts = buildQuranWordStudyPrompts(selectedVerseReferences, selectedBank)
             when (quranWordFocus) {
                 "Meaning" -> wordPrompts.filter { it.kind == "QUR'AN WORD MEANING" }
                 "Roots" -> wordPrompts.filter { it.kind == "QUR'AN WORD ROOT" }
