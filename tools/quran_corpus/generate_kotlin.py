@@ -74,7 +74,7 @@ def generate():
         "        .filter { it.reference in selectedReferences }",
         "        .map { verse ->",
         "            StudyPrompt(",
-        '                kind = "QUR\\'AN VERSE",',
+        "                kind = \"QUR'AN VERSE\",",
         "                question = verse.reference,",
         '                answer = verse.openingBasmala?.let { it + "\\n" + verse.arabic } ?: verse.arabic,',
         "                detail = if (verse.openingBasmala == null) {",
