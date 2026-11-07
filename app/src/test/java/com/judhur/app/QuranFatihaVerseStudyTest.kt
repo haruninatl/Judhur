@@ -81,7 +81,7 @@ class QuranFatihaVerseStudyTest {
         val prompt = buildQuranStudyPrompts(setOf("2:1 · سورة البقرة")).single()
         assertTrue(prompt.question.contains("سورة البقرة"))
         assertTrue(!prompt.question.contains("2:1"))
-        assertTrue(prompt.answer.startsWith("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\\n"))
+        assertTrue(prompt.answer.startsWith("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\n"))
         assertEquals("2:1 · سورة البقرة", prompt.detail)
     }
 }
