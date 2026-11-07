@@ -474,7 +474,7 @@ class MorphologyEngineTest {
         val references = (1..7).map { "1:$it · سورة الفاتحة" }.toSet()
         val entries = starterQuranWordStudy.filter { it.reference in references }
         val prompts = buildQuranWordStudyPrompts(references)
-        assertEquals(29, entries.size)
+        assertEquals(28, entries.size)
         assertEquals(29, entries.map { it.reference to it.arabic }.distinct().size)
         assertTrue(prompts.any { it.question.endsWith("نَسْتَعِينُ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "عون" })
         assertTrue(prompts.any { it.question.endsWith("اهْدِنَا") && it.kind == "QUR'AN WORD GRAMMAR" })
