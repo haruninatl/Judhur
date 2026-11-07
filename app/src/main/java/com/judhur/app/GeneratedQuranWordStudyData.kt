@@ -255,6 +255,276 @@ internal val generatedQuranWordStudy = listOf(
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7"
     ),
     QuranWordStudyEntry(
+        reference = "97:1 · سورة القدر",
+        arabic = "إِنَّآ",
+        gloss = "Indeed, We",
+        root = null,
+        grammar = "حرف نصب؛ ونا ضمير متصل في محل نصب اسم إنّ",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:1 · سورة القدر",
+        arabic = "أَنزَلْنَـٰهُ",
+        gloss = "We sent it down",
+        root = "نزل",
+        grammar = "فعل ماضٍ من أنزل؛ نا فاعل والهاء مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:1 · سورة القدر",
+        arabic = "فِى",
+        gloss = "In",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:1 · سورة القدر",
+        arabic = "لَيْلَةِ",
+        gloss = "Night",
+        root = "ليل",
+        grammar = "اسم مجرور بفي؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:1 · سورة القدر",
+        arabic = "ٱلْقَدْرِ",
+        gloss = "Decree",
+        root = "قدر",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:2 · سورة القدر",
+        arabic = "وَمَآ",
+        gloss = "And what",
+        root = null,
+        grammar = "الواو عاطفة؛ ما اسم استفهام",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:2 · سورة القدر",
+        arabic = "أَدْرَىٰكَ",
+        gloss = "Made you know",
+        root = "دري",
+        grammar = "فعل ماضٍ؛ والكاف مفعول به أول",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:2 · سورة القدر",
+        arabic = "مَا",
+        gloss = "What",
+        root = null,
+        grammar = "اسم استفهام",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:2 · سورة القدر",
+        arabic = "لَيْلَةُ",
+        gloss = "Night",
+        root = "ليل",
+        grammar = "اسم مرفوع؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:2 · سورة القدر",
+        arabic = "ٱلْقَدْرِ",
+        gloss = "Decree",
+        root = "قدر",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:3 · سورة القدر",
+        arabic = "لَيْلَةُ",
+        gloss = "The Night",
+        root = "ليل",
+        grammar = "مبتدأ مرفوع؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:3 · سورة القدر",
+        arabic = "ٱلْقَدْرِ",
+        gloss = "of Decree",
+        root = "قدر",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:3 · سورة القدر",
+        arabic = "خَيْرٌۭ",
+        gloss = "Better",
+        root = "خير",
+        grammar = "خبر مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:3 · سورة القدر",
+        arabic = "مِّنْ",
+        gloss = "Than",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:3 · سورة القدر",
+        arabic = "أَلْفِ",
+        gloss = "A thousand",
+        root = "ألف",
+        grammar = "اسم مجرور بمن؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:3 · سورة القدر",
+        arabic = "شَهْرٍۢ",
+        gloss = "Months",
+        root = "شهر",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:4 · سورة القدر",
+        arabic = "تَنَزَّلُ",
+        gloss = "Descend",
+        root = "نزل",
+        grammar = "فعل مضارع مرفوع؛ من تنزّل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:4 · سورة القدر",
+        arabic = "ٱلْمَلَـٰٓئِكَةُ",
+        gloss = "The angels",
+        root = "ملك",
+        grammar = "فاعل مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:4 · سورة القدر",
+        arabic = "وَٱلرُّوحُ",
+        gloss = "And the Spirit",
+        root = "روح",
+        grammar = "الواو عاطفة؛ الروح معطوف مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:4 · سورة القدر",
+        arabic = "فِيهَا",
+        gloss = "Therein",
+        root = null,
+        grammar = "جار ومجرور؛ والضمير يعود إلى ليلة القدر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:4 · سورة القدر",
+        arabic = "بِإِذْنِ",
+        gloss = "By permission",
+        root = "أذن",
+        grammar = "الباء حرف جر؛ إذن اسم مجرور وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:4 · سورة القدر",
+        arabic = "رَبِّهِم",
+        gloss = "Their Lord",
+        root = "ربب",
+        grammar = "مضاف إليه مجرور؛ وهم ضمير في محل جر بالإضافة",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:4 · سورة القدر",
+        arabic = "مِّن",
+        gloss = "For / from",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:4 · سورة القدر",
+        arabic = "كُلِّ",
+        gloss = "Every",
+        root = null,
+        grammar = "اسم مجرور بمن؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:4 · سورة القدر",
+        arabic = "أَمْرٍۢ",
+        gloss = "Matter",
+        root = "أمر",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:5 · سورة القدر",
+        arabic = "سَلَـٰمٌ",
+        gloss = "Peace",
+        root = "سلم",
+        grammar = "مبتدأ مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:5 · سورة القدر",
+        arabic = "هِىَ",
+        gloss = "It",
+        root = null,
+        grammar = "ضمير منفصل؛ ويعود إلى ليلة القدر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:5 · سورة القدر",
+        arabic = "حَتَّىٰ",
+        gloss = "Until",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:5 · سورة القدر",
+        arabic = "مَطْلَعِ",
+        gloss = "The emergence",
+        root = "طلع",
+        grammar = "اسم مجرور بحتى؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "97:5 · سورة القدر",
+        arabic = "ٱلْفَجْرِ",
+        gloss = "Dawn",
+        root = "فجر",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=5"
+    ),
+    QuranWordStudyEntry(
         reference = "98:1 · سورة البينة",
         arabic = "لَمْ",
         gloss = "Not",
