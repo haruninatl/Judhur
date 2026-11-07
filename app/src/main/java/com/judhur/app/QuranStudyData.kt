@@ -6830,7 +6830,7 @@ internal val quranSurahVerseCounts: Map<Int, Int> = linkedMapOf(
     111 to 5,
     112 to 4,
     113 to 5,
-    114 to 6
+    114 to 6,
 )
 
 /** Keeps the complete corpus grouped in canonical surah order. */
