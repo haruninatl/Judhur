@@ -397,6 +397,20 @@ class MorphologyEngineTest {
     }
 
     @Test
+    fun alMasadVerseRecallContainsAllFiveReviewedVerses() {
+        val references = (1..5).map { "111:$it · سورة المسد" }.toSet()
+        val prompts = buildQuranStudyPrompts(references)
+
+        assertEquals(5, prompts.size)
+        assertEquals("تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ", prompts[0].answer)
+        assertEquals("مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ", prompts[1].answer)
+        assertEquals("سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ", prompts[2].answer)
+        assertEquals("وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ", prompts[3].answer)
+        assertEquals("فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ", prompts[4].answer)
+        assertTrue(buildQuranStudyPrompts(setOf("111:6 · سورة المسد")).isEmpty())
+    }
+
+    @Test
     fun alAsrVerseRecallContainsAllThreeReviewedVerses() {
         val references = (1..3).map { "103:$it · سورة العصر" }.toSet()
         val prompts = buildQuranStudyPrompts(references)
