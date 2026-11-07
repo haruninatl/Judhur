@@ -1,0 +1,572 @@
+[
+  {
+    "number": 1,
+    "verseCount": 7,
+    "name": "The Opening"
+  },
+  {
+    "number": 2,
+    "verseCount": 286,
+    "name": "The Cow"
+  },
+  {
+    "number": 3,
+    "verseCount": 200,
+    "name": "The Family of Imraan"
+  },
+  {
+    "number": 4,
+    "verseCount": 176,
+    "name": "The Women"
+  },
+  {
+    "number": 5,
+    "verseCount": 120,
+    "name": "The Table"
+  },
+  {
+    "number": 6,
+    "verseCount": 165,
+    "name": "The Cattle"
+  },
+  {
+    "number": 7,
+    "verseCount": 206,
+    "name": "The Heights"
+  },
+  {
+    "number": 8,
+    "verseCount": 75,
+    "name": "The Spoils of War"
+  },
+  {
+    "number": 9,
+    "verseCount": 129,
+    "name": "The Repentance"
+  },
+  {
+    "number": 10,
+    "verseCount": 109,
+    "name": "Jonas"
+  },
+  {
+    "number": 11,
+    "verseCount": 123,
+    "name": "Hud"
+  },
+  {
+    "number": 12,
+    "verseCount": 111,
+    "name": "Joseph"
+  },
+  {
+    "number": 13,
+    "verseCount": 43,
+    "name": "The Thunder"
+  },
+  {
+    "number": 14,
+    "verseCount": 52,
+    "name": "Abraham"
+  },
+  {
+    "number": 15,
+    "verseCount": 99,
+    "name": "The Rock"
+  },
+  {
+    "number": 16,
+    "verseCount": 128,
+    "name": "The Bee"
+  },
+  {
+    "number": 17,
+    "verseCount": 111,
+    "name": "The Night Journey"
+  },
+  {
+    "number": 18,
+    "verseCount": 110,
+    "name": "The Cave"
+  },
+  {
+    "number": 19,
+    "verseCount": 98,
+    "name": "Mary"
+  },
+  {
+    "number": 20,
+    "verseCount": 135,
+    "name": "Taa-Haa"
+  },
+  {
+    "number": 21,
+    "verseCount": 112,
+    "name": "The Prophets"
+  },
+  {
+    "number": 22,
+    "verseCount": 78,
+    "name": "The Pilgrimage"
+  },
+  {
+    "number": 23,
+    "verseCount": 118,
+    "name": "The Believers"
+  },
+  {
+    "number": 24,
+    "verseCount": 64,
+    "name": "The Light"
+  },
+  {
+    "number": 25,
+    "verseCount": 77,
+    "name": "The Criterion"
+  },
+  {
+    "number": 26,
+    "verseCount": 227,
+    "name": "The Poets"
+  },
+  {
+    "number": 27,
+    "verseCount": 93,
+    "name": "The Ant"
+  },
+  {
+    "number": 28,
+    "verseCount": 88,
+    "name": "The Stories"
+  },
+  {
+    "number": 29,
+    "verseCount": 69,
+    "name": "The Spider"
+  },
+  {
+    "number": 30,
+    "verseCount": 60,
+    "name": "The Romans"
+  },
+  {
+    "number": 31,
+    "verseCount": 34,
+    "name": "Luqman"
+  },
+  {
+    "number": 32,
+    "verseCount": 30,
+    "name": "The Prostration"
+  },
+  {
+    "number": 33,
+    "verseCount": 73,
+    "name": "The Clans"
+  },
+  {
+    "number": 34,
+    "verseCount": 54,
+    "name": "Sheba"
+  },
+  {
+    "number": 35,
+    "verseCount": 45,
+    "name": "The Originator"
+  },
+  {
+    "number": 36,
+    "verseCount": 83,
+    "name": "Yaseen"
+  },
+  {
+    "number": 37,
+    "verseCount": 182,
+    "name": "Those drawn up in Ranks"
+  },
+  {
+    "number": 38,
+    "verseCount": 88,
+    "name": "The letter Saad"
+  },
+  {
+    "number": 39,
+    "verseCount": 75,
+    "name": "The Groups"
+  },
+  {
+    "number": 40,
+    "verseCount": 85,
+    "name": "The Forgiver"
+  },
+  {
+    "number": 41,
+    "verseCount": 54,
+    "name": "Explained in detail"
+  },
+  {
+    "number": 42,
+    "verseCount": 53,
+    "name": "Consultation"
+  },
+  {
+    "number": 43,
+    "verseCount": 89,
+    "name": "Ornaments of gold"
+  },
+  {
+    "number": 44,
+    "verseCount": 59,
+    "name": "The Smoke"
+  },
+  {
+    "number": 45,
+    "verseCount": 37,
+    "name": "Crouching"
+  },
+  {
+    "number": 46,
+    "verseCount": 35,
+    "name": "The Dunes"
+  },
+  {
+    "number": 47,
+    "verseCount": 38,
+    "name": "Muhammad"
+  },
+  {
+    "number": 48,
+    "verseCount": 29,
+    "name": "The Victory"
+  },
+  {
+    "number": 49,
+    "verseCount": 18,
+    "name": "The Inner Apartments"
+  },
+  {
+    "number": 50,
+    "verseCount": 45,
+    "name": "The letter Qaaf"
+  },
+  {
+    "number": 51,
+    "verseCount": 60,
+    "name": "The Winnowing Winds"
+  },
+  {
+    "number": 52,
+    "verseCount": 49,
+    "name": "The Mount"
+  },
+  {
+    "number": 53,
+    "verseCount": 62,
+    "name": "The Star"
+  },
+  {
+    "number": 54,
+    "verseCount": 55,
+    "name": "The Moon"
+  },
+  {
+    "number": 55,
+    "verseCount": 78,
+    "name": "The Beneficent"
+  },
+  {
+    "number": 56,
+    "verseCount": 96,
+    "name": "The Inevitable"
+  },
+  {
+    "number": 57,
+    "verseCount": 29,
+    "name": "The Iron"
+  },
+  {
+    "number": 58,
+    "verseCount": 22,
+    "name": "The Pleading Woman"
+  },
+  {
+    "number": 59,
+    "verseCount": 24,
+    "name": "The Exile"
+  },
+  {
+    "number": 60,
+    "verseCount": 13,
+    "name": "She that is to be examined"
+  },
+  {
+    "number": 61,
+    "verseCount": 14,
+    "name": "The Ranks"
+  },
+  {
+    "number": 62,
+    "verseCount": 11,
+    "name": "Friday"
+  },
+  {
+    "number": 63,
+    "verseCount": 11,
+    "name": "The Hypocrites"
+  },
+  {
+    "number": 64,
+    "verseCount": 18,
+    "name": "Mutual Disillusion"
+  },
+  {
+    "number": 65,
+    "verseCount": 12,
+    "name": "Divorce"
+  },
+  {
+    "number": 66,
+    "verseCount": 12,
+    "name": "The Prohibition"
+  },
+  {
+    "number": 67,
+    "verseCount": 30,
+    "name": "The Sovereignty"
+  },
+  {
+    "number": 68,
+    "verseCount": 52,
+    "name": "The Pen"
+  },
+  {
+    "number": 69,
+    "verseCount": 52,
+    "name": "The Reality"
+  },
+  {
+    "number": 70,
+    "verseCount": 44,
+    "name": "The Ascending Stairways"
+  },
+  {
+    "number": 71,
+    "verseCount": 28,
+    "name": "Noah"
+  },
+  {
+    "number": 72,
+    "verseCount": 28,
+    "name": "The Jinn"
+  },
+  {
+    "number": 73,
+    "verseCount": 20,
+    "name": "The Enshrouded One"
+  },
+  {
+    "number": 74,
+    "verseCount": 56,
+    "name": "The Cloaked One"
+  },
+  {
+    "number": 75,
+    "verseCount": 40,
+    "name": "The Resurrection"
+  },
+  {
+    "number": 76,
+    "verseCount": 31,
+    "name": "Man"
+  },
+  {
+    "number": 77,
+    "verseCount": 50,
+    "name": "The Emissaries"
+  },
+  {
+    "number": 78,
+    "verseCount": 40,
+    "name": "The Announcement"
+  },
+  {
+    "number": 79,
+    "verseCount": 46,
+    "name": "Those who drag forth"
+  },
+  {
+    "number": 80,
+    "verseCount": 42,
+    "name": "He frowned"
+  },
+  {
+    "number": 81,
+    "verseCount": 29,
+    "name": "The Overthrowing"
+  },
+  {
+    "number": 82,
+    "verseCount": 19,
+    "name": "The Cleaving"
+  },
+  {
+    "number": 83,
+    "verseCount": 36,
+    "name": "Defrauding"
+  },
+  {
+    "number": 84,
+    "verseCount": 25,
+    "name": "The Splitting Open"
+  },
+  {
+    "number": 85,
+    "verseCount": 22,
+    "name": "The Constellations"
+  },
+  {
+    "number": 86,
+    "verseCount": 17,
+    "name": "The Morning Star"
+  },
+  {
+    "number": 87,
+    "verseCount": 19,
+    "name": "The Most High"
+  },
+  {
+    "number": 88,
+    "verseCount": 26,
+    "name": "The Overwhelming"
+  },
+  {
+    "number": 89,
+    "verseCount": 30,
+    "name": "The Dawn"
+  },
+  {
+    "number": 90,
+    "verseCount": 20,
+    "name": "The City"
+  },
+  {
+    "number": 91,
+    "verseCount": 15,
+    "name": "The Sun"
+  },
+  {
+    "number": 92,
+    "verseCount": 21,
+    "name": "The Night"
+  },
+  {
+    "number": 93,
+    "verseCount": 11,
+    "name": "The Morning Hours"
+  },
+  {
+    "number": 94,
+    "verseCount": 8,
+    "name": "The Consolation"
+  },
+  {
+    "number": 95,
+    "verseCount": 8,
+    "name": "The Fig"
+  },
+  {
+    "number": 96,
+    "verseCount": 19,
+    "name": "The Clot"
+  },
+  {
+    "number": 97,
+    "verseCount": 5,
+    "name": "The Power, Fate"
+  },
+  {
+    "number": 98,
+    "verseCount": 8,
+    "name": "The Evidence"
+  },
+  {
+    "number": 99,
+    "verseCount": 8,
+    "name": "The Earthquake"
+  },
+  {
+    "number": 100,
+    "verseCount": 11,
+    "name": "The Chargers"
+  },
+  {
+    "number": 101,
+    "verseCount": 11,
+    "name": "The Calamity"
+  },
+  {
+    "number": 102,
+    "verseCount": 8,
+    "name": "Competition"
+  },
+  {
+    "number": 103,
+    "verseCount": 3,
+    "name": "The Declining Day, Epoch"
+  },
+  {
+    "number": 104,
+    "verseCount": 9,
+    "name": "The Traducer"
+  },
+  {
+    "number": 105,
+    "verseCount": 5,
+    "name": "The Elephant"
+  },
+  {
+    "number": 106,
+    "verseCount": 4,
+    "name": "Quraysh"
+  },
+  {
+    "number": 107,
+    "verseCount": 7,
+    "name": "Almsgiving"
+  },
+  {
+    "number": 108,
+    "verseCount": 3,
+    "name": "Abundance"
+  },
+  {
+    "number": 109,
+    "verseCount": 6,
+    "name": "The Disbelievers"
+  },
+  {
+    "number": 110,
+    "verseCount": 3,
+    "name": "Divine Support"
+  },
+  {
+    "number": 111,
+    "verseCount": 5,
+    "name": "The Palm Fibre"
+  },
+  {
+    "number": 112,
+    "verseCount": 4,
+    "name": "Sincerity"
+  },
+  {
+    "number": 113,
+    "verseCount": 5,
+    "name": "The Dawn"
+  },
+  {
+    "number": 114,
+    "verseCount": 6,
+    "name": "Mankind"
+  }
+]

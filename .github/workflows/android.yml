@@ -29,6 +29,14 @@ jobs:
           git diff --exit-code -- app/src/main/java/com/judhur/app/GeneratedQuranWordStudyData.kt
       - name: Validate Qur'an verse recall list
         run: python3 tools/quran_batch/validate_verse_list.py
+      - name: Validate complete Tanzil Qur'an corpus
+        run: python3 tools/quran_corpus/validate_corpus.py
+      - name: Test Qur'an corpus tools
+        run: python3 -m unittest discover -s tools/quran_corpus/tests -v
+      - name: Generate Kotlin from Tanzil corpus
+        run: |
+          python3 tools/quran_corpus/generate_kotlin.py
+          git diff --exit-code -- app/src/main/java/com/judhur/app/QuranStudyData.kt
       - name: Set up Java
         uses: actions/setup-java@v4
         with:

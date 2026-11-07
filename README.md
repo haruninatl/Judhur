@@ -15,11 +15,13 @@ Judhur is a native Android study app for exploring Arabic roots, word patterns (
 - Curated hamzated-root study for أخذ and أكل, including their imperative forms خُذْ and كُلْ where the initial hamza radical is omitted
 - Vocabulary, root, and pattern recall practice with selectable root groups
 - Persistent study totals and per-prompt spaced review scheduling
-- Qur'an verse recall for selected passages across 17 surahs (Al-Fātiḥah, Al-‘Alaq, and 15 others), with surah-level and individual-verse selection
+- Offline Qur'an verse recall across all 114 surahs and 6,236 ayahs, with surah-level and individual-verse selection
 - Separate primary and expanded Qur'anic word-study banks: the primary bank is a small, curated learning path; new entries default to the expanded bank. Both remain connected to root exploration and source metadata.
 - Review queue for all selected cards or cards due for review
 
 ## Qur'anic data and scope
+
+The complete offline verse-recall corpus uses Tanzil Quran Text, Uthmani, Version 1.1 (released 12 February 2021). The pinned source and original copyright/terms block are preserved in `tools/quran_corpus/tanzil-uthmani-v1.1.txt`; see `tools/quran_corpus/README.md` for attribution, licensing, source provenance, basmala handling, and regeneration instructions. The text is redistributed under its stated Creative Commons Attribution 3.0 license and Tanzil's explicit terms: do not change the text, identify Tanzil Project, and link to https://tanzil.net/.
 
 The Qur'anic Arabic is checked against Quran.com. Word-level root and grammar notes for Al-Fatiha, Al-Ikhlas, Al-Falaq, An-Nas, and Al-Masad are checked against the Quranic Arabic Corpus; An-Nas notes are manually curated study aids cross-checked against the Corpus. Al-Kawthar and Al-Asr lexical notes are manually curated, with verse text checked against Quran.com. The Corpus states that it is available under the GNU General Public License; its licensing and attribution terms apply to Corpus material used from it. This project does not claim that every app component or every manually authored entry is licensed under the same terms.
 
@@ -49,7 +51,7 @@ Open this repository in Android Studio (current stable version recommended) and 
 
 ## Next steps
 
-1. Expand the verse-recall bank independently of selective word-study coverage.
+1. Keep the complete Tanzil verse corpus and its source provenance under structural validation.
 2. Add source/provenance metadata to the remaining lexical dictionary entries.
 3. Expand the root dictionary using appropriately licensed sources.
 4. Improve morphology coverage for weak, hamzated, and doubled roots.
