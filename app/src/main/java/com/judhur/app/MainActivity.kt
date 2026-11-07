@@ -896,6 +896,13 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             } else {
                 Text("PROMPT ${index + 1} OF ${session.size}", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
+                LinearProgressIndicator(
+                    progress = (index.toFloat() / session.size.toFloat()).coerceIn(0f, 1f),
+                    modifier = Modifier.fillMaxWidth().height(6.dp),
+                    color = Purple,
+                    trackColor = PalePurple
+                )
+                Spacer(Modifier.height(12.dp))
                 Text(item.kind, color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                 Spacer(Modifier.height(16.dp))
                 Text(item.question, color = DeepPurple, fontSize = 38.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
