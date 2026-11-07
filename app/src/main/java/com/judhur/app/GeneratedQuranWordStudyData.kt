@@ -255,6 +255,366 @@ internal val generatedQuranWordStudy = listOf(
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7"
     ),
     QuranWordStudyEntry(
+        reference = "100:1 · سورة العاديات",
+        arabic = "وَٱلْعَادِيَٰتِ",
+        gloss = "By the galloping horses",
+        root = "عدو",
+        grammar = "واو القسم + اسم فاعل مؤنث جمع مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:1 · سورة العاديات",
+        arabic = "ضَبْحًا",
+        gloss = "Panting",
+        root = "ضبح",
+        grammar = "اسم منصوب؛ مصدر يصف صوت النفس",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:2 · سورة العاديات",
+        arabic = "فَٱلْمُورِيَٰتِ",
+        gloss = "Those striking sparks",
+        root = "وري",
+        grammar = "الفاء عاطفة + اسم فاعل من أورى؛ مؤنث جمع مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:2 · سورة العاديات",
+        arabic = "قَدْحًا",
+        gloss = "Striking / sparks",
+        root = "قدح",
+        grammar = "اسم منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:3 · سورة العاديات",
+        arabic = "فَٱلْمُغِيرَٰتِ",
+        gloss = "Those making raids",
+        root = "غير",
+        grammar = "الفاء عاطفة + اسم فاعل من أغار؛ مؤنث جمع مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:3 · سورة العاديات",
+        arabic = "صُبْحًا",
+        gloss = "At dawn",
+        root = "صبح",
+        grammar = "ظرف زمان منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:4 · سورة العاديات",
+        arabic = "فَأَثَرْنَ",
+        gloss = "Then they stirred up",
+        root = "ثور",
+        grammar = "الفاء عاطفة + فعل ماضٍ من أثار؛ والنون فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:4 · سورة العاديات",
+        arabic = "بِهِۦ",
+        gloss = "With it / thereby",
+        root = null,
+        grammar = "الباء حرف جر + ضمير متصل في محل جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:4 · سورة العاديات",
+        arabic = "نَقْعًا",
+        gloss = "Dust",
+        root = "نقع",
+        grammar = "مفعول به منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:5 · سورة العاديات",
+        arabic = "فَوَسَطْنَ",
+        gloss = "Then they penetrated the midst",
+        root = "وسط",
+        grammar = "الفاء عاطفة + فعل ماضٍ؛ والنون فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:5 · سورة العاديات",
+        arabic = "بِهِۦ",
+        gloss = "With it / thereby",
+        root = null,
+        grammar = "الباء حرف جر + ضمير متصل في محل جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:5 · سورة العاديات",
+        arabic = "جَمْعًا",
+        gloss = "A gathering / enemy host",
+        root = "جمع",
+        grammar = "مفعول به منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:6 · سورة العاديات",
+        arabic = "إِنَّ",
+        gloss = "Indeed",
+        root = null,
+        grammar = "حرف توكيد ونصب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:6 · سورة العاديات",
+        arabic = "ٱلْإِنسَٰنَ",
+        gloss = "The human being",
+        root = "أنس",
+        grammar = "اسم إن منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:6 · سورة العاديات",
+        arabic = "لِرَبِّهِۦ",
+        gloss = "To his Lord",
+        root = "ربب",
+        grammar = "اللام حرف جر + رب اسم مجرور وهو مضاف؛ والهاء مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:6 · سورة العاديات",
+        arabic = "لَكَنُودٌ",
+        gloss = "Surely ungrateful",
+        root = "كند",
+        grammar = "لام التوكيد + خبر إن مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:7 · سورة العاديات",
+        arabic = "وَإِنَّهُۥ",
+        gloss = "And indeed he",
+        root = null,
+        grammar = "الواو عاطفة + إن حرف توكيد ونصب + الهاء اسم إن",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:7 · سورة العاديات",
+        arabic = "عَلَىٰ",
+        gloss = "About / concerning",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:7 · سورة العاديات",
+        arabic = "ذَٰلِكَ",
+        gloss = "That",
+        root = null,
+        grammar = "اسم إشارة في محل جر بعلى",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:7 · سورة العاديات",
+        arabic = "لَشَهِيدٌ",
+        gloss = "Surely a witness",
+        root = "شهد",
+        grammar = "لام التوكيد + خبر إن مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:8 · سورة العاديات",
+        arabic = "وَإِنَّهُۥ",
+        gloss = "And indeed he",
+        root = null,
+        grammar = "الواو عاطفة + إن حرف توكيد ونصب + الهاء اسم إن",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:8 · سورة العاديات",
+        arabic = "لِحُبِّ",
+        gloss = "In love of",
+        root = "حبب",
+        grammar = "اللام حرف جر + حب اسم مجرور وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:8 · سورة العاديات",
+        arabic = "ٱلْخَيْرِ",
+        gloss = "Wealth / good",
+        root = "خير",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:8 · سورة العاديات",
+        arabic = "لَشَدِيدٌ",
+        gloss = "Surely intense",
+        root = "شدد",
+        grammar = "لام التوكيد + خبر إن مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:9 · سورة العاديات",
+        arabic = "أَفَلَا",
+        gloss = "Then does not",
+        root = null,
+        grammar = "همزة استفهام + الفاء + لا النافية",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:9 · سورة العاديات",
+        arabic = "يَعْلَمُ",
+        gloss = "He know",
+        root = "علم",
+        grammar = "فعل مضارع مرفوع؛ والفاعل ضمير مستتر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:9 · سورة العاديات",
+        arabic = "إِذَا",
+        gloss = "When",
+        root = null,
+        grammar = "ظرف زمان متضمن معنى الشرط",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:9 · سورة العاديات",
+        arabic = "بُعْثِرَ",
+        gloss = "Are scattered",
+        root = "بعثر",
+        grammar = "فعل ماضٍ مبني للمجهول",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:9 · سورة العاديات",
+        arabic = "مَا",
+        gloss = "What / that which",
+        root = null,
+        grammar = "اسم موصول",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:9 · سورة العاديات",
+        arabic = "فِي",
+        gloss = "In",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:9 · سورة العاديات",
+        arabic = "ٱلْقُبُورِ",
+        gloss = "The graves",
+        root = "قبر",
+        grammar = "اسم مجرور بفي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:10 · سورة العاديات",
+        arabic = "وَحُصِّلَ",
+        gloss = "And what is brought forth",
+        root = "حصل",
+        grammar = "الواو عاطفة + فعل ماضٍ مبني للمجهول من حصّل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=10"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:10 · سورة العاديات",
+        arabic = "مَا",
+        gloss = "What / that which",
+        root = null,
+        grammar = "اسم موصول",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=10"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:10 · سورة العاديات",
+        arabic = "فِي",
+        gloss = "In",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=10"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:10 · سورة العاديات",
+        arabic = "ٱلصُّدُورِ",
+        gloss = "The breasts / hearts",
+        root = "صدر",
+        grammar = "اسم مجرور بفي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=10"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:11 · سورة العاديات",
+        arabic = "إِنَّ",
+        gloss = "Indeed",
+        root = null,
+        grammar = "حرف توكيد ونصب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=11"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:11 · سورة العاديات",
+        arabic = "رَبَّهُم",
+        gloss = "Their Lord",
+        root = "ربب",
+        grammar = "اسم إن منصوب؛ وهم ضمير مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=11"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:11 · سورة العاديات",
+        arabic = "بِهِمْ",
+        gloss = "About them",
+        root = null,
+        grammar = "الباء حرف جر + هم ضمير متصل في محل جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=11"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:11 · سورة العاديات",
+        arabic = "يَوْمَئِذٍ",
+        gloss = "On that Day",
+        root = "يوم",
+        grammar = "ظرف زمان منصوب؛ وإذ مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=11"
+    ),
+    QuranWordStudyEntry(
+        reference = "100:11 · سورة العاديات",
+        arabic = "لَخَبِيرٌ",
+        gloss = "Surely All-Aware",
+        root = "خبر",
+        grammar = "لام التوكيد + خبر إن مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=11"
+    ),
+    QuranWordStudyEntry(
         reference = "101:1 · سورة القارعة",
         arabic = "ٱلْقَارِعَةُ",
         gloss = "The Striking Calamity",
