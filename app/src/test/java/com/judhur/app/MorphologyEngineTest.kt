@@ -359,7 +359,10 @@ class MorphologyEngineTest {
         assertTrue(envy.any { it.arabic == "حَاسِدٍ" && it.reference == "113:5 · سورة الفلق" })
         assertTrue(envy.any { it.arabic == "حَسَدَ" && it.reference == "113:5 · سورة الفلق" })
 
-        assertTrue(quranOccurrencesForRoot("كتب").isEmpty())
+        val writings = quranOccurrencesForRoot("كتب")
+        assertTrue(writings.any {
+            it.arabic == "كُتُبٌۭ" && it.reference == "98:3 · سورة البينة"
+        })
     }
 
     @Test
