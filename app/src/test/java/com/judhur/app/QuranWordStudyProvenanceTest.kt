@@ -96,4 +96,34 @@ class QuranWordStudyProvenanceTest {
             .sourceNote.contains("Quranic Arabic Corpus"))
     }
 
+    @Test
+    fun wordStudyBanksSeparatePrimaryFromExpandedAndAllContainsBoth() {
+        val selected = setOf("1:2 · سورة الفاتحة", "111:3 · سورة المسد")
+        val primary = quranWordStudyEntries(selected, QuranWordStudyBank.PRIMARY)
+        val expanded = quranWordStudyEntries(selected, QuranWordStudyBank.EXPANDED)
+        val all = quranWordStudyEntries(selected, QuranWordStudyBank.ALL)
+
+        assertTrue(primary.isNotEmpty())
+        assertTrue(expanded.isNotEmpty())
+        assertTrue(primary.all { it.bank == QuranWordStudyBank.PRIMARY })
+        assertTrue(expanded.all { it.bank == QuranWordStudyBank.EXPANDED })
+        assertEquals(all.toSet(), (primary + expanded).toSet())
+        assertTrue(expanded.any { it.reference.startsWith("111:3") })
+        assertTrue(primary.any { it.reference.startsWith("1:2") && it.root == "حمد" })
+    }
+
+    @Test
+    fun wordStudyPromptBuilderHonorsSelectedBank() {
+        val selected = setOf("1:2 · سورة الفاتحة", "111:3 · سورة المسد")
+        val primary = buildQuranWordStudyPrompts(selected, QuranWordStudyBank.PRIMARY)
+        val expanded = buildQuranWordStudyPrompts(selected, QuranWordStudyBank.EXPANDED)
+        val all = buildQuranWordStudyPrompts(selected)
+
+        assertTrue(primary.isNotEmpty())
+        assertTrue(expanded.isNotEmpty())
+        assertEquals(all.toSet(), (primary + expanded).toSet())
+        assertTrue(primary.all { it.question.startsWith("1:2") })
+        assertTrue(expanded.any { it.question.startsWith("111:3") })
+    }
+
 }

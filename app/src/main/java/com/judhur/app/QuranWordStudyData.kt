@@ -89,8 +89,11 @@ internal fun quranWordStudyEntries(
  * Creates recall cards only for selected verses. Each card retains the verse
  * reference in its question so progress keys remain stable and unambiguous.
  */
-internal fun buildQuranWordStudyPrompts(selectedReferences: Set<String>): List<StudyPrompt> =
-    quranWordStudyEntries(selectedReferences)
+internal fun buildQuranWordStudyPrompts(
+    selectedReferences: Set<String>,
+    bank: QuranWordStudyBank = QuranWordStudyBank.ALL
+): List<StudyPrompt> =
+    quranWordStudyEntries(selectedReferences, bank)
         .flatMap { entry ->
             buildList {
                 add(
