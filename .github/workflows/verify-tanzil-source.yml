@@ -1,0 +1,63 @@
+name: One-time official Tanzil source comparison
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/verify-tanzil-source.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pinned corpus
+        uses: actions/checkout@v4
+
+      - name: Download official Tanzil Uthmani text
+        run: |
+          curl --fail --location --silent --show-error \
+            --retry 3 --retry-delay 2 \
+            --output /tmp/tanzil-official.txt \
+            --request POST \
+            --data-urlencode "quranType=uthmani" \
+            --data-urlencode "outType=txt-2" \
+            --data-urlencode "marks=true" \
+            --data-urlencode "sajdah=true" \
+            --data-urlencode "tatweel=true" \
+            --data-urlencode "agree=true" \
+            https://tanzil.net/pub/download/index.php
+
+      - name: Compare exact bytes and report diagnostics
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import difflib
+
+          pinned = Path("tools/quran_corpus/tanzil-uthmani-v1.1.txt").read_bytes()
+          official = Path("/tmp/tanzil-official.txt").read_bytes()
+
+          print(f"Pinned bytes:   {len(pinned)}")
+          print(f"Official bytes: {len(official)}")
+          print(f"Pinned SHA256:   {hashlib.sha256(pinned).hexdigest()}")
+          print(f"Official SHA256: {hashlib.sha256(official).hexdigest()}")
+
+          if pinned == official:
+              print("RESULT: exact byte-for-byte match with official Tanzil download.")
+              raise SystemExit(0)
+
+          print("RESULT: files differ. Showing first differing lines (up to 30):")
+          p_lines = pinned.decode("utf-8").splitlines()
+          o_lines = official.decode("utf-8").splitlines()
+          for line in list(difflib.unified_diff(
+              p_lines, o_lines,
+              fromfile="pinned-mirror-copy",
+              tofile="official-tanzil-download",
+              lineterm=""
+          ))[:80]:
+              print(line)
+          raise SystemExit("Exact source comparison failed; do not replace or normalize the Qur'an text automatically.")
+          PY
