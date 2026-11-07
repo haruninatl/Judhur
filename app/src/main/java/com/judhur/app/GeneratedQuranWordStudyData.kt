@@ -381,6 +381,591 @@ internal val generatedQuranWordStudy = listOf(
         sourceUrl = "https://quran.com/103/3"
     ),
     QuranWordStudyEntry(
+        reference = "105:1 · سورة الفيل",
+        arabic = "أَلَمْ",
+        gloss = "Have not / Did not",
+        root = null,
+        grammar = "همزة استفهام + حرف نفي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:1 · سورة الفيل",
+        arabic = "تَرَ",
+        gloss = "You see",
+        root = "رأي",
+        grammar = "فعل مضارع مجزوم؛ للمخاطب المفرد المذكر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:1 · سورة الفيل",
+        arabic = "كَيْفَ",
+        gloss = "How",
+        root = null,
+        grammar = "اسم استفهام",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:1 · سورة الفيل",
+        arabic = "فَعَلَ",
+        gloss = "Dealt / did",
+        root = "فعل",
+        grammar = "فعل ماضٍ؛ للغائب المفرد المذكر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:1 · سورة الفيل",
+        arabic = "رَبُّكَ",
+        gloss = "Your Lord",
+        root = "ربب",
+        grammar = "اسم مرفوع؛ والكاف ضمير متصل في محل جر بالإضافة",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:1 · سورة الفيل",
+        arabic = "بِأَصْحَابِ",
+        gloss = "With the companions",
+        root = "صحب",
+        grammar = "باء الجر + اسم مجرور؛ مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:1 · سورة الفيل",
+        arabic = "ٱلْفِيلِ",
+        gloss = "The elephant",
+        root = null,
+        grammar = "اسم مجرور؛ مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:2 · سورة الفيل",
+        arabic = "أَلَمْ",
+        gloss = "Did He not",
+        root = null,
+        grammar = "همزة استفهام + حرف نفي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:2 · سورة الفيل",
+        arabic = "يَجْعَلْ",
+        gloss = "He make / render",
+        root = "جعل",
+        grammar = "فعل مضارع مجزوم",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:2 · سورة الفيل",
+        arabic = "كَيْدَهُمْ",
+        gloss = "Their plan",
+        root = "كيد",
+        grammar = "اسم منصوب؛ مضاف، و«هم» ضمير في محل جر بالإضافة",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:2 · سورة الفيل",
+        arabic = "فِي",
+        gloss = "In",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:2 · سورة الفيل",
+        arabic = "تَضْلِيلٍ",
+        gloss = "Failure / frustration",
+        root = "ضلل",
+        grammar = "اسم مجرور؛ مصدر على وزن تفعيل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:3 · سورة الفيل",
+        arabic = "وَأَرْسَلَ",
+        gloss = "And He sent",
+        root = "رسل",
+        grammar = "واو عطف + فعل ماضٍ؛ للغائب المفرد المذكر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:3 · سورة الفيل",
+        arabic = "عَلَيْهِمْ",
+        gloss = "Against them",
+        root = null,
+        grammar = "حرف جر + ضمير متصل في محل جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:3 · سورة الفيل",
+        arabic = "طَيْرًا",
+        gloss = "Birds",
+        root = "طير",
+        grammar = "اسم منصوب؛ اسم جنس جمعي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:3 · سورة الفيل",
+        arabic = "أَبَابِيلَ",
+        gloss = "In flocks",
+        root = null,
+        grammar = "صفة منصوبة؛ جمع تكسير",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:4 · سورة الفيل",
+        arabic = "تَرْمِيهِم",
+        gloss = "Pelting them",
+        root = "رمي",
+        grammar = "فعل مضارع؛ والضمير «هم» في محل نصب مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:4 · سورة الفيل",
+        arabic = "بِحِجَارَةٍ",
+        gloss = "With stones",
+        root = "حجر",
+        grammar = "باء الجر + اسم مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:4 · سورة الفيل",
+        arabic = "مِّن",
+        gloss = "From / of",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:4 · سورة الفيل",
+        arabic = "سِجِّيلٍ",
+        gloss = "Baked clay",
+        root = null,
+        grammar = "اسم مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:5 · سورة الفيل",
+        arabic = "فَجَعَلَهُمْ",
+        gloss = "Then He made them",
+        root = "جعل",
+        grammar = "فاء عاطفة + فعل ماضٍ؛ و«هم» مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:5 · سورة الفيل",
+        arabic = "كَعَصْفٍ",
+        gloss = "Like straw",
+        root = "عصف",
+        grammar = "كاف التشبيه + اسم مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "105:5 · سورة الفيل",
+        arabic = "مَّأْكُولٍ",
+        gloss = "Eaten / consumed",
+        root = "أكل",
+        grammar = "اسم مفعول مجرور؛ صفة",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:1 · سورة قريش",
+        arabic = "لِإِيلَـٰفِ",
+        gloss = "For the accustomed security / familiarity",
+        root = "ألف",
+        grammar = "لام الجر + مصدر مجرور؛ من الفعل آلف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:1 · سورة قريش",
+        arabic = "قُرَيْشٍ",
+        gloss = "Quraysh",
+        root = null,
+        grammar = "اسم علم مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:2 · سورة قريش",
+        arabic = "إِۦلَـٰفِهِمْ",
+        gloss = "Their accustomed security",
+        root = "ألف",
+        grammar = "مصدر مجرور؛ و«هم» مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:2 · سورة قريش",
+        arabic = "رِحْلَةَ",
+        gloss = "Journey",
+        root = "رحل",
+        grammar = "اسم منصوب؛ مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:2 · سورة قريش",
+        arabic = "ٱلشِّتَآءِ",
+        gloss = "Winter",
+        root = "شتو",
+        grammar = "اسم مجرور؛ مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:2 · سورة قريش",
+        arabic = "وَٱلصَّيْفِ",
+        gloss = "And summer",
+        root = "صيف",
+        grammar = "واو عطف + اسم مجرور معطوف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:3 · سورة قريش",
+        arabic = "فَلْيَعْبُدُوا۟",
+        gloss = "So let them worship",
+        root = "عبد",
+        grammar = "فاء عاطفة + لام الأمر + مضارع مجزوم؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:3 · سورة قريش",
+        arabic = "رَبَّ",
+        gloss = "The Lord",
+        root = "ربب",
+        grammar = "اسم منصوب؛ مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:3 · سورة قريش",
+        arabic = "هَٰذَا",
+        gloss = "This",
+        root = null,
+        grammar = "اسم إشارة",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:3 · سورة قريش",
+        arabic = "ٱلْبَيْتِ",
+        gloss = "The House",
+        root = "بيت",
+        grammar = "اسم مجرور؛ مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:4 · سورة قريش",
+        arabic = "ٱلَّذِىٓ",
+        gloss = "The One Who",
+        root = null,
+        grammar = "اسم موصول",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:4 · سورة قريش",
+        arabic = "أَطْعَمَهُم",
+        gloss = "Fed them",
+        root = "طعم",
+        grammar = "فعل ماضٍ؛ و«هم» ضمير في محل نصب مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:4 · سورة قريش",
+        arabic = "مِّن",
+        gloss = "From / against",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:4 · سورة قريش",
+        arabic = "جُوعٍ",
+        gloss = "Hunger",
+        root = "جوع",
+        grammar = "اسم مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:4 · سورة قريش",
+        arabic = "وَءَامَنَهُم",
+        gloss = "And gave them security",
+        root = "أمن",
+        grammar = "واو عطف + فعل ماضٍ؛ و«هم» مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:4 · سورة قريش",
+        arabic = "مِّنْ",
+        gloss = "From / against",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "106:4 · سورة قريش",
+        arabic = "خَوْفٍ",
+        gloss = "Fear",
+        root = "خوف",
+        grammar = "اسم مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:1 · سورة الماعون",
+        arabic = "أَرَءَيْتَ",
+        gloss = "Have you seen",
+        root = "رأي",
+        grammar = "همزة استفهام + فعل ماضٍ؛ والتاء فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:1 · سورة الماعون",
+        arabic = "ٱلَّذِى",
+        gloss = "The one who",
+        root = null,
+        grammar = "اسم موصول للمفرد المذكر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:1 · سورة الماعون",
+        arabic = "يُكَذِّبُ",
+        gloss = "Denies / rejects",
+        root = "كذب",
+        grammar = "فعل مضارع مرفوع؛ من الباب الثاني",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:1 · سورة الماعون",
+        arabic = "بِٱلدِّينِ",
+        gloss = "The Judgment / Recompense",
+        root = "دين",
+        grammar = "باء الجر + اسم مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:2 · سورة الماعون",
+        arabic = "فَذَٰلِكَ",
+        gloss = "Then that",
+        root = null,
+        grammar = "فاء عاطفة + اسم إشارة",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:2 · سورة الماعون",
+        arabic = "ٱلَّذِى",
+        gloss = "The one who",
+        root = null,
+        grammar = "اسم موصول للمفرد المذكر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:2 · سورة الماعون",
+        arabic = "يَدُعُّ",
+        gloss = "Repulses / pushes away",
+        root = "دعع",
+        grammar = "فعل مضارع مرفوع؛ من الفعل المضعّف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:2 · سورة الماعون",
+        arabic = "ٱلْيَتِيمَ",
+        gloss = "The orphan",
+        root = "يتم",
+        grammar = "اسم منصوب؛ مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:3 · سورة الماعون",
+        arabic = "وَلَا",
+        gloss = "And does not",
+        root = null,
+        grammar = "واو عطف + حرف نفي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:3 · سورة الماعون",
+        arabic = "يَحُضُّ",
+        gloss = "Encourages / urges",
+        root = "حضض",
+        grammar = "فعل مضارع مرفوع؛ من الفعل المضعّف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:3 · سورة الماعون",
+        arabic = "عَلَىٰ",
+        gloss = "Upon / toward",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:3 · سورة الماعون",
+        arabic = "طَعَامِ",
+        gloss = "Feeding / food",
+        root = "طعم",
+        grammar = "اسم مجرور؛ مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:3 · سورة الماعون",
+        arabic = "ٱلْمِسْكِينِ",
+        gloss = "The poor person",
+        root = "سكن",
+        grammar = "اسم مجرور؛ مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:4 · سورة الماعون",
+        arabic = "فَوَيْلٌ",
+        gloss = "So woe",
+        root = null,
+        grammar = "فاء استئنافية + اسم مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:4 · سورة الماعون",
+        arabic = "لِّلْمُصَلِّينَ",
+        gloss = "To those who pray",
+        root = "صلي",
+        grammar = "لام الجر + اسم فاعل جمع مذكر سالم مجرور بالياء",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:5 · سورة الماعون",
+        arabic = "ٱلَّذِينَ",
+        gloss = "Those who",
+        root = null,
+        grammar = "اسم موصول لجمع المذكر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:5 · سورة الماعون",
+        arabic = "هُمْ",
+        gloss = "They",
+        root = null,
+        grammar = "ضمير منفصل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:5 · سورة الماعون",
+        arabic = "عَن",
+        gloss = "About / concerning",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:5 · سورة الماعون",
+        arabic = "صَلَاتِهِمْ",
+        gloss = "Their prayers",
+        root = "صلي",
+        grammar = "اسم مجرور؛ و«هم» مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:5 · سورة الماعون",
+        arabic = "سَاهُونَ",
+        gloss = "Neglectful / heedless",
+        root = "سهو",
+        grammar = "اسم فاعل مرفوع؛ جمع مذكر سالم",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:6 · سورة الماعون",
+        arabic = "ٱلَّذِينَ",
+        gloss = "Those who",
+        root = null,
+        grammar = "اسم موصول لجمع المذكر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:6 · سورة الماعون",
+        arabic = "هُمْ",
+        gloss = "They",
+        root = null,
+        grammar = "ضمير منفصل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:6 · سورة الماعون",
+        arabic = "يُرَآءُونَ",
+        gloss = "They show off",
+        root = "رأي",
+        grammar = "فعل مضارع مرفوع؛ من الباب الثالث؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:7 · سورة الماعون",
+        arabic = "وَيَمْنَعُونَ",
+        gloss = "And they withhold",
+        root = "منع",
+        grammar = "واو عطف + فعل مضارع مرفوع؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "107:7 · سورة الماعون",
+        arabic = "ٱلْمَاعُونَ",
+        gloss = "Small kindnesses / assistance",
+        root = "عون",
+        grammar = "اسم منصوب؛ مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=7"
+    ),
+    QuranWordStudyEntry(
         reference = "108:1 · سورة الكوثر",
         arabic = "إِنَّآ",
         gloss = "Indeed, We",
