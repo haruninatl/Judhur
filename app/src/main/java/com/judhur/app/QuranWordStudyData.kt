@@ -1,7 +1,7 @@
 package com.judhur.app
 
 /**
- * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, 114:1–6, 108:1–3, 103:1–3, and selected words from 111:1.
+ * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, 114:1–6, 108:1–3, 103:1–3, and selected words from 111:1–2.
  *
  * Word-level grammar and root assignments checked against the Quranic Arabic
  * Corpus (https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1) and its
@@ -843,6 +843,50 @@ internal val starterQuranWordStudy = listOf(
         gloss = "And he perished",
         root = "تبب",
         grammar = "الواو عاطفة + فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو"
+    )
+
+    ,
+    QuranWordStudyEntry(
+        reference = "111:2 · سورة المسد",
+        arabic = "مَآ",
+        gloss = "Not",
+        root = null,
+        grammar = "ما نافية لا محل لها من الإعراب"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:2 · سورة المسد",
+        arabic = "أَغْنَىٰ",
+        gloss = "It availed / benefited",
+        root = "غني",
+        grammar = "فعل ماضٍ؛ مزيد بالهمزة على وزن أفعل؛ والفاعل ما بعده"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:2 · سورة المسد",
+        arabic = "عَنْهُ",
+        gloss = "From him",
+        root = null,
+        grammar = "عن حرف جر؛ والهاء ضمير متصل في محل جر"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:2 · سورة المسد",
+        arabic = "مَالُهُۥ",
+        gloss = "His wealth",
+        root = "مول",
+        grammar = "فاعل مرفوع؛ وهو مضاف والهاء مضاف إليه"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:2 · سورة المسد",
+        arabic = "وَمَا",
+        gloss = "And what",
+        root = null,
+        grammar = "الواو عاطفة؛ وما اسم موصول بمعنى الذي"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:2 · سورة المسد",
+        arabic = "كَسَبَ",
+        gloss = "He earned",
+        root = "كسب",
+        grammar = "فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو؛ والجملة صلة الموصول"
     )
 
 )
