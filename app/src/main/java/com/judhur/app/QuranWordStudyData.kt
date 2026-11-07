@@ -774,13 +774,6 @@ internal val starterQuranWordStudy = listOf(
     ),
     QuranWordStudyEntry(
         reference = "1:7 · سورة الفاتحة",
-        arabic = "عَلَيْهِمْ",
-        gloss = "Upon them",
-        root = null,
-        grammar = "على حرف جر + هم ضمير متصل في محل جر"
-    ),
-    QuranWordStudyEntry(
-        reference = "1:7 · سورة الفاتحة",
         arabic = "غَيْرِ",
         gloss = "Not / other than",
         root = null,
