@@ -791,7 +791,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                     Spacer(Modifier.height(14.dp))
                     Text(item.answer, color = Ink, fontSize = 23.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(6.dp))
-                    if (studySource == "Quran" && quranStudyMode == "Word study" && item.kind.startsWith("QURAN WORD")) {
+                    if (studySource == "Quran" && quranStudyMode == "Word study" && item.kind.startsWith("QUR") && item.kind.contains("WORD")) {
                         Text("SOURCE & SCOPE", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                         Spacer(Modifier.height(4.dp))
                     }
