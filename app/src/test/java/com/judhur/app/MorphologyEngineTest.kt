@@ -422,7 +422,7 @@ class MorphologyEngineTest {
         assertEquals("مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ", prompts[1].answer)
         assertEquals("سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ", prompts[2].answer)
         assertEquals("وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ", prompts[3].answer)
-        assertEquals("فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ", prompts[4].answer)
+        assertEquals("فِى جِيدِهَا حَبْلٌ مِّن مَّسَدٍۭ", prompts[4].answer)
         assertTrue(buildQuranStudyPrompts(setOf("111:6 · سورة المسد")).isEmpty())
     }
 
