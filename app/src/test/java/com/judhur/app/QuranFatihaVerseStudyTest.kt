@@ -27,4 +27,43 @@ class QuranFatihaVerseStudyTest {
         )
         assertTrue(firstGroup.all { it.reference.substringBefore(":") == "1" })
     }
+    @Test
+    fun verseRecallBankHasCompleteUniqueVerseSequencesForEveryIncludedSurah() {
+        val expectedVerseCounts = linkedMapOf(
+            "1" to 7,
+            "112" to 4,
+            "113" to 5,
+            "114" to 6,
+            "108" to 3,
+            "111" to 5,
+            "103" to 3,
+            "99" to 8,
+            "100" to 11,
+            "101" to 11,
+            "102" to 8,
+            "105" to 5,
+            "106" to 4,
+            "107" to 7,
+            "97" to 5,
+            "98" to 8,
+            "96" to 19
+        )
+        val references = starterQuranVerses.map { it.reference }
+        val actualVerseCounts = starterQuranVerses
+            .groupBy { it.reference.substringBefore(":") }
+            .mapValues { (_, verses) -> verses.size }
+
+        assertEquals(expectedVerseCounts, actualVerseCounts)
+        assertEquals("Verse references must be unique", references.size, references.toSet().size)
+        assertTrue(starterQuranVerses.all { it.arabic.isNotBlank() })
+
+        expectedVerseCounts.forEach { (surah, count) ->
+            val verseNumbers = starterQuranVerses
+                .filter { it.reference.substringBefore(":") == surah }
+                .map { it.reference.substringAfter(":").substringBefore(" ").toInt() }
+                .sorted()
+
+            assertEquals("Missing or duplicated verse in surah $surah", (1..count).toList(), verseNumbers)
+        }
+    }
 }
