@@ -164,6 +164,37 @@ internal object MorphologyEngine {
         return curatedWeakExamples(analysis.root)
     }
 
+    /**
+     * Reviewed Form I examples for a small, explicit set of doubled roots.
+     * These are lexical study entries, not outputs from a general conjugator.
+     */
+    fun curatedDoubledExamples(root: String): List<CuratedRootExample> {
+        val analysis = analyzeRoot(root)
+        if (!analysis.isTriliteral || !analysis.isDoubled) return emptyList()
+        return when (analysis.root) {
+            "مدد" -> listOf(
+                CuratedRootExample("مَدَّ", "Past", "He extended"),
+                CuratedRootExample("يَمُدُّ", "Present", "He extends"),
+                CuratedRootExample("مُدَّ", "Imperative", "Extend!"),
+                CuratedRootExample("مَدٌّ", "Verbal noun", "Extension; prolongation")
+            )
+            "شدد" -> listOf(
+                CuratedRootExample("شَدَّ", "Past", "He tightened / strengthened"),
+                CuratedRootExample("يَشُدُّ", "Present", "He tightens / strengthens"),
+                CuratedRootExample("شُدَّ", "Imperative", "Tighten / strengthen!"),
+                CuratedRootExample("شَدٌّ", "Verbal noun", "Tightening; strength")
+            )
+            else -> emptyList()
+        }
+    }
+
+    /** A concise explanation of why doubled roots show a shadda in many forms. */
+    fun doubledRootExplanation(root: String): String? {
+        val analysis = analyzeRoot(root)
+        if (!analysis.isTriliteral || !analysis.isDoubled) return null
+        return "The second and third radicals are the same letter. In many surface forms they are joined through assimilation (الإِدْغَام) and written with a shadda (ّ). The shadda represents the two matching radicals; it does not reduce the root to two letters."
+    }
+
     val starterPatterns = listOf(
         MorphologyPattern("فَعَلَ", "Basic Form I past pattern (one of several vowel patterns)"),
         MorphologyPattern("فَعِلَ", "Form I past pattern with kasrah on the middle radical"),
