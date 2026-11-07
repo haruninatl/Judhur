@@ -605,7 +605,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             }
         }
         Spacer(Modifier.height(10.dp))
-        Text("SELECT VERSES · AL-IKHLAS, AL-FALAQ & AN-NAS", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Text("SELECT VERSES · FIVE REVIEWED SURAHS", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
         Spacer(Modifier.height(4.dp))
         Text(if (quranStudyMode == "Verse recall") "Choose verses to recite from memory. The full verse is revealed on the review card." else "Choose verses to study word by word. Each card asks for a short gloss, a curated root where available, or a grammar note.", color = Muted, fontSize = 13.sp)
         Spacer(Modifier.height(8.dp))
@@ -631,7 +631,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text("Arabic text is kept separate from ordinary vocabulary examples. This reviewed starter set contains Surah Al-Ikhlas, Surah Al-Falaq, and Surah An-Nas.", color = Muted, fontSize = 12.sp)
+        Text("Arabic text is kept separate from ordinary vocabulary examples. This reviewed starter set contains Al-Ikhlas, Al-Falaq, An-Nas, Al-Kawthar, and Al-Asr.", color = Muted, fontSize = 12.sp)
     }
     Text("SESSION SIZE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
     Spacer(Modifier.height(6.dp))
@@ -677,7 +677,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     Text(if (studySource == "Quran") "${selectedVerseReferences.size} verses selected · ${selectedPrompts.size} prompts in this queue" else "${selectedRootLetters.size} root groups selected · ${selectedPrompts.size} prompts in this queue", color = Muted, fontSize = 12.sp)
     if (studySource == "Quran" && quranStudyMode == "Word study") {
         Spacer(Modifier.height(4.dp))
-        Text("Reviewed word entries cover the selected verses of Al-Ikhlas (112:1–4), Al-Falaq (113:1–5), and An-Nas (114:1–6).", color = Muted, fontSize = 12.sp)
+        Text("Reviewed word entries cover selected verses from Al-Ikhlas (112), Al-Falaq (113), An-Nas (114), Al-Kawthar (108), and Al-Asr (103).", color = Muted, fontSize = 12.sp)
     }
     Spacer(Modifier.height(10.dp))
     Button(
@@ -773,5 +773,5 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
         }
     }
     Spacer(Modifier.height(10.dp))
-    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Qur'an study currently includes verse recall and curated word study for Al-Ikhlas (112:1–4), Al-Falaq (113:1–5), and An-Nas (114:1–6).", color = Muted, fontSize = 12.sp)
+    Text("Each prompt has its own review schedule saved on this device. Remembered prompts return in 1, 2, 4, 8… day intervals (up to 60 days); missed prompts return to the due queue in 10 minutes. Qur'an study currently includes verse recall and curated word study across five reviewed surahs: Al-Ikhlas (112), Al-Falaq (113), An-Nas (114), Al-Kawthar (108), and Al-Asr (103).", color = Muted, fontSize = 12.sp)
 }
