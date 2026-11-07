@@ -266,6 +266,21 @@ class MorphologyEngineTest {
     }
 
     @Test
+    fun curatedWeakExamplesIncludeBothLafifFamilies() {
+        val separated = MorphologyEngine.curatedWeakExamples("وقي")
+        assertEquals(listOf("وَقَى", "يَقِي", "قِ", "وِقَايَةٌ"), separated.map { it.form })
+        assertTrue(separated.all { it.note.isNotBlank() })
+
+        val joined = MorphologyEngine.curatedWeakExamples("طوي")
+        assertEquals(listOf("طَوَى", "يَطْوِي", "اِطْوِ", "طَيٌّ"), joined.map { it.form })
+        assertTrue(joined.all { it.note.isNotBlank() })
+
+        assertTrue(MorphologyEngine.hollowExamples("وقي").isEmpty())
+        assertEquals("وقي", MorphologyEngine.curatedWeakRootForSearch("قِ"))
+        assertEquals("طوي", MorphologyEngine.curatedWeakRootForSearch("اِطْوِ"))
+    }
+
+    @Test
     fun studyPromptKeysSeparateCardsWithDifferentContext() {
         val first = StudyPrompt("QURAN WORD MEANING", "ٱلنَّاسِ", "Mankind", "114:1 · سورة الناس")
         val sameCard = first.copy()
