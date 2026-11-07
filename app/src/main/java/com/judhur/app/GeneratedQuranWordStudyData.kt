@@ -435,6 +435,159 @@ internal val generatedQuranWordStudy = listOf(
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5"
     ),
     QuranWordStudyEntry(
+        reference = "96:6 · سورة العلق",
+        arabic = "كَلَّآ",
+        gloss = "No!",
+        root = null,
+        grammar = "حرف ردع وزجر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:6 · سورة العلق",
+        arabic = "إِنَّ",
+        gloss = "Indeed",
+        root = null,
+        grammar = "حرف توكيد ونصب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:6 · سورة العلق",
+        arabic = "ٱلْإِنسَـٰنَ",
+        gloss = "Humankind",
+        root = "أنس",
+        grammar = "اسم إن منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:6 · سورة العلق",
+        arabic = "لَيَطْغَىٰٓ",
+        gloss = "Surely transgresses",
+        root = "طغو",
+        grammar = "اللام لام التوكيد؛ فعل مضارع مرفوع بضمة مقدرة على الألف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:7 · سورة العلق",
+        arabic = "أَن",
+        gloss = "That",
+        root = null,
+        grammar = "حرف مصدري",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:7 · سورة العلق",
+        arabic = "رَّءَاهُ",
+        gloss = "He sees himself",
+        root = null,
+        grammar = "فعل ماض؛ والهاء ضمير متصل في محل نصب مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:7 · سورة العلق",
+        arabic = "ٱسْتَغْنَىٰٓ",
+        gloss = "He considers himself self-sufficient",
+        root = "غني",
+        grammar = "فعل ماض من صيغة استفعل (العاشرة)",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:8 · سورة العلق",
+        arabic = "إِنَّ",
+        gloss = "Indeed",
+        root = null,
+        grammar = "حرف توكيد ونصب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:8 · سورة العلق",
+        arabic = "إِلَىٰ",
+        gloss = "To",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:8 · سورة العلق",
+        arabic = "رَبِّكَ",
+        gloss = "Your Lord",
+        root = "ربب",
+        grammar = "اسم مجرور بإلى وهو مضاف والكاف مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:8 · سورة العلق",
+        arabic = "ٱلرُّجْعَىٰٓ",
+        gloss = "The return",
+        root = "رجع",
+        grammar = "اسم إن مؤخر منصوب وعلامة نصبه الفتحة المقدرة",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:9 · سورة العلق",
+        arabic = "أَرَءَيْتَ",
+        gloss = "Have you seen",
+        root = null,
+        grammar = "الهمزة للاستفهام؛ فعل ماض والتاء ضمير في محل رفع فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:9 · سورة العلق",
+        arabic = "ٱلَّذِى",
+        gloss = "The one who",
+        root = null,
+        grammar = "اسم موصول في محل نصب مفعول به",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:9 · سورة العلق",
+        arabic = "يَنْهَىٰ",
+        gloss = "Forbids",
+        root = "نهي",
+        grammar = "فعل مضارع مرفوع بضمة مقدرة على الألف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=9"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:10 · سورة العلق",
+        arabic = "عَبْدًا",
+        gloss = "A servant",
+        root = "عبد",
+        grammar = "مفعول به منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=10"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:10 · سورة العلق",
+        arabic = "إِذَا",
+        gloss = "When",
+        root = null,
+        grammar = "ظرف زمان",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=10"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:10 · سورة العلق",
+        arabic = "صَلَّىٰٓ",
+        gloss = "He prays",
+        root = "صلي",
+        grammar = "فعل ماض؛ والفاعل ضمير مستتر تقديره هو",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=10"
+    ),
+    QuranWordStudyEntry(
         reference = "97:1 · سورة القدر",
         arabic = "إِنَّآ",
         gloss = "Indeed, We",
