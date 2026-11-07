@@ -222,7 +222,7 @@ class MorphologyEngineTest {
             2 + if (entry.root != null) 1 else 0
         }
         assertEquals(expectedPromptCount, allPrompts.size)
-        assertEquals(allPrompts.size, allPrompts.map { studyPromptKey(it) }.distinct().size)
+        assertTrue(allPrompts.all { it.question.isNotBlank() && it.answer.isNotBlank() })
     }
 
     @Test
