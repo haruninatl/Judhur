@@ -188,6 +188,37 @@ internal object MorphologyEngine {
         }
     }
 
+    /**
+     * Curated Form I examples for two common hamzated roots whose imperative
+     * drops the initial radical hamza: أَخَذَ and أَكَلَ.
+     */
+    fun curatedHamzatedExamples(root: String): List<CuratedRootExample> {
+        val analysis = analyzeRoot(root)
+        if (!analysis.isTriliteral || !analysis.hasHamza) return emptyList()
+        return when (analysis.root) {
+            "أخذ" -> listOf(
+                CuratedRootExample("أَخَذَ", "Past", "He took"),
+                CuratedRootExample("يَأْخُذُ", "Present", "He takes"),
+                CuratedRootExample("خُذْ", "Imperative", "Take! The initial hamza radical is omitted."),
+                CuratedRootExample("أَخْذٌ", "Verbal noun", "Taking")
+            )
+            "أكل" -> listOf(
+                CuratedRootExample("أَكَلَ", "Past", "He ate"),
+                CuratedRootExample("يَأْكُلُ", "Present", "He eats"),
+                CuratedRootExample("كُلْ", "Imperative", "Eat! The initial hamza radical is omitted."),
+                CuratedRootExample("أَكْلٌ", "Verbal noun", "Eating")
+            )
+            else -> emptyList()
+        }
+    }
+
+    /** Explains the limited imperative-hamza pattern represented by the curated set. */
+    fun hamzatedImperativeExplanation(root: String): String? {
+        val examples = curatedHamzatedExamples(root)
+        if (examples.isEmpty()) return null
+        return "In these two Form I verbs, the initial hamza is retained in the past and present but omitted in the imperative: أَخَذَ / يَأْخُذُ → خُذْ, and أَكَلَ / يَأْكُلُ → كُلْ. This is a specific lexical/morphological pattern, not a rule for every hamzated root."
+    }
+
     /** Contrasts reviewed contracted and uncontracted forms for one doubled root. */
 internal data class DoubledInflectionExample(
     val context: String,
