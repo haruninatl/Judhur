@@ -47,6 +47,24 @@ class DoubledRootStudyTest {
     }
 
     @Test
+    fun doubledInflectionExamplesDistinguishObligatoryAndOptionalSeparation() {
+        val examples = MorphologyEngine.doubledInflectionExamples("مدد")
+
+        assertEquals(5, examples.size)
+        assertEquals("مَدَدْتُ", examples[0].uncontracted)
+        assertEquals("يَمْدُدْنَ", examples[1].uncontracted)
+        assertEquals("اُمْدُدْنَ", examples[2].uncontracted)
+        assertEquals("مُدَّ", examples[3].contracted)
+        assertEquals("اُمْدُدْ", examples[3].uncontracted)
+        assertEquals("لَمْ يَمُدَّ", examples[4].contracted)
+        assertEquals("لَمْ يَمْدُدْ", examples[4].uncontracted)
+        assertTrue(examples.take(3).all { it.contracted == null })
+        assertTrue(examples.all { it.rule.isNotBlank() })
+        assertTrue(MorphologyEngine.doubledInflectionExamples("شدد").isEmpty())
+        assertTrue(MorphologyEngine.doubledInflectionExamples("كتب").isEmpty())
+    }
+
+    @Test
     fun doubledRootExplanationTeachesAssimilationWithoutChangingRootIdentity() {
         val explanation = MorphologyEngine.doubledRootExplanation("مَدَد")
 
