@@ -41,21 +41,21 @@ class BatchValidatorTests(unittest.TestCase):
     def test_rejects_missing_bank_column(self):
         fields = [field for field in FIELDS if field != "bank"]
         row = {key: value for key, value in BASE_ROW.items() if key != "bank"}
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:
             path = self.write_csv(directory, [row], fields)
             self.assertTrue(any("Missing required columns: bank" in error
                                 for error in validate_batch.validate(path)))
 
     def test_rejects_blank_bank(self):
         row = {**BASE_ROW, "bank": ""}
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:
             path = self.write_csv(directory, [row])
             self.assertTrue(any("'bank' must not be blank" in error
                                 for error in validate_batch.validate(path)))
 
     def test_rejects_invalid_bank(self):
         row = {**BASE_ROW, "bank": "CORE"}
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:
             path = self.write_csv(directory, [row])
             self.assertTrue(any("bank must be exactly 'PRIMARY' or 'EXPANDED'"
                                 in error for error in validate_batch.validate(path)))
@@ -65,7 +65,7 @@ class BatchValidatorTests(unittest.TestCase):
             {**BASE_ROW, "bank": "PRIMARY", "token_order": "1"},
             {**BASE_ROW, "bank": "EXPANDED", "token_order": "2"},
         ]
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:
             path = self.write_csv(directory, rows)
             self.assertEqual([], validate_batch.validate(path))
 
@@ -74,7 +74,7 @@ class BatchValidatorTests(unittest.TestCase):
             {**BASE_ROW, "bank": "PRIMARY", "token_order": "1"},
             {**BASE_ROW, "bank": "EXPANDED", "token_order": "2"},
         ]
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:
             path = self.write_csv(directory, rows)
             loaded = generate_kotlin.read_rows([path])
             output = generate_kotlin.render(loaded)
@@ -83,7 +83,7 @@ class BatchValidatorTests(unittest.TestCase):
 
     def test_generator_rejects_invalid_bank_before_rendering(self):
         row = {**BASE_ROW, "bank": "CORE"}
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / "tools/quran_batch/tests") as directory:
             path = self.write_csv(directory, [row])
             with self.assertRaisesRegex(ValueError, "failed validation"):
                 generate_kotlin.read_rows([path])
