@@ -26,6 +26,27 @@ class QuranWordStudyProvenanceTest {
     }
 
     @Test
+    fun alMasadThirdVerseWordStudyHasReviewedTokensRootsAndProvenance() {
+        val reference = "111:3 · سورة المسد"
+        val entries = starterQuranWordStudy.filter { it.reference == reference }
+
+        assertEquals(
+            setOf("سَيَصْلَىٰ", "نَارًا", "ذَاتَ", "لَهَبٍ"),
+            entries.map { it.arabic }.toSet()
+        )
+        assertEquals("صلي", entries.first { it.arabic == "سَيَصْلَىٰ" }.root)
+        assertEquals("نور", entries.first { it.arabic == "نَارًا" }.root)
+        assertEquals("لهب", entries.first { it.arabic == "لَهَبٍ" }.root)
+        assertTrue(entries.all { it.sourceNote.contains("Quranic Arabic Corpus") })
+        assertTrue(entries.all { it.sourceNote.contains("app-authored study aid") })
+
+        val prompts = buildQuranWordStudyPrompts(setOf(reference))
+        assertTrue(prompts.any { it.kind == "QUR'AN WORD ROOT" && it.answer == "صلي" })
+        assertTrue(prompts.any { it.kind == "QUR'AN WORD ROOT" && it.answer == "نور" })
+        assertTrue(prompts.all { it.detail.contains("Quranic Arabic Corpus") })
+    }
+
+    @Test
     fun alMasadSecondVerseWordStudyHasReviewedTokensRootsAndProvenance() {
         val reference = "111:2 · سورة المسد"
         val entries = starterQuranWordStudy.filter { it.reference == reference }
