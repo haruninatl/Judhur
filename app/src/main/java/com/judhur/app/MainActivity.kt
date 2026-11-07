@@ -761,6 +761,20 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             OutlinedButton(onClick = { selectedVerseReferences = emptySet() }, modifier = Modifier.weight(1f)) { Text("Clear selection") }
         }
         Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(
+                onClick = {
+                    expandedSurahIds = quranVersesGroupedBySurah()
+                        .map { it.first().reference.substringBefore(":") }
+                        .toSet()
+                },
+                modifier = Modifier.weight(1f)
+            ) { Text("Expand surahs") }
+            OutlinedButton(
+                onClick = { expandedSurahIds = emptySet() },
+                modifier = Modifier.weight(1f)
+            ) { Text("Collapse surahs") }
+        }
         quranVersesGroupedBySurah().forEach { surahVerses ->
             val surahReferences = surahVerses.map { it.reference }.toSet()
             val selectedSurahVerseCount = surahReferences.count { it in selectedVerseReferences }
