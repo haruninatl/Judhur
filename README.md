@@ -40,3 +40,10 @@ Open this repository in Android Studio (current stable version recommended) and 
 3. Expand the root dictionary using appropriately licensed sources.
 4. Improve morphology coverage for weak, hamzated, and doubled roots.
 5. Verify the app on a physical Android device and refine the study workflow.
+
+
+### Hamza study scope
+- Initial hamza: curated Form I examples for أخذ and أكل, including خُذْ and كُلْ.
+- Medial hamza: curated examples for سأل.
+- Final hamza: curated examples for قرأ.
+- The positional lesson distinguishes a hamza radical's location from its written seat; it is a small reviewed comparison, not a full hamza orthography engine.
