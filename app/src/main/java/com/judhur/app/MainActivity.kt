@@ -1013,7 +1013,14 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                 Spacer(Modifier.height(12.dp))
                 Text(item.kind, color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                 Spacer(Modifier.height(16.dp))
-                Text(item.question, color = DeepPurple, fontSize = 38.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(
+                    item.question,
+                    color = DeepPurple,
+                    fontSize = if (studySource == "Quran" && quranStudyMode == "Verse recall") 25.sp else 38.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = if (studySource == "Quran" && quranStudyMode == "Verse recall") TextAlign.End else TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
                 Spacer(Modifier.height(12.dp))
                 if (revealed) {
                     Divider(color = PalePurple)

@@ -66,4 +66,22 @@ class QuranFatihaVerseStudyTest {
         assertTrue(prompt.answer.startsWith("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\n"))
         assertTrue(prompt.answer.endsWith("الٓمٓ"))
     }
+
+    @Test
+    fun verseRecallUsesPreviousAyahAsCueInsteadOfVerseNumber() {
+        val prompt = buildQuranStudyPrompts(setOf("1:2 · سورة الفاتحة")).single()
+        assertTrue(prompt.question.contains("ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"))
+        assertTrue(prompt.question.startsWith("Continue the recitation"))
+        assertEquals("1:2 · سورة الفاتحة", prompt.detail)
+        assertEquals("ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", prompt.answer)
+    }
+
+    @Test
+    fun firstAyahPromptUsesSurahNameAndPreservesOpeningBasmala() {
+        val prompt = buildQuranStudyPrompts(setOf("2:1 · سورة البقرة")).single()
+        assertTrue(prompt.question.contains("سورة البقرة"))
+        assertTrue(!prompt.question.contains("2:1"))
+        assertTrue(prompt.answer.startsWith("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\\n"))
+        assertEquals("2:1 · سورة البقرة", prompt.detail)
+    }
 }

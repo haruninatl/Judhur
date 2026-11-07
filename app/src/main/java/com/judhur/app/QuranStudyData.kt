@@ -6837,18 +6837,26 @@ internal val quranSurahVerseCounts: Map<Int, Int> = linkedMapOf(
 internal fun quranVersesGroupedBySurah(): List<List<QuranVerse>> =
     starterQuranVerses.groupBy { it.reference.substringBefore(":") }.values.toList()
 
-internal fun buildQuranStudyPrompts(selectedReferences: Set<String>): List<StudyPrompt> =
-    starterQuranVerses
+internal fun buildQuranStudyPrompts(selectedReferences: Set<String>): List<StudyPrompt> {
+    val previousVerseByReference = quranVersesGroupedBySurah().flatMap { surah ->
+        surah.zipWithNext().map { (previous, current) -> current.reference to previous }
+    }.toMap()
+
+    return starterQuranVerses
         .filter { it.reference in selectedReferences }
         .map { verse ->
+            val previousVerse = previousVerseByReference[verse.reference]
+            val surahName = verse.reference.substringAfter("·").trim()
+            val question = if (previousVerse == null) {
+                "Recite the opening ayah of $surahName from memory."
+            } else {
+                "Continue the recitation after this ayah:\n\n${previousVerse.arabic}"
+            }
             StudyPrompt(
                 kind = "QUR'AN VERSE",
-                question = verse.reference,
+                question = question,
                 answer = verse.openingBasmala?.let { it + "\n" + verse.arabic } ?: verse.arabic,
-                detail = if (verse.openingBasmala == null) {
-                    "Recite this verse from memory, then compare the Arabic text."
-                } else {
-                    "Recite the opening basmala, then this numbered verse. The basmala is displayed separately from the ayah."
-                }
+                detail = verse.reference
             )
         }
+}
