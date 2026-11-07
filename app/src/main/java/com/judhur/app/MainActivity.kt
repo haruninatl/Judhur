@@ -440,6 +440,9 @@ private fun RootDetail(root: Root) {
                     Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
                         Text(occurrence.arabic, color = DeepPurple, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                         Text(occurrence.gloss, color = Ink, fontSize = 13.sp)
+                        starterQuranVerses.firstOrNull { it.reference == occurrence.reference }?.let { verse ->
+                            Text(verse.arabic, color = Ink, fontSize = 16.sp, textAlign = TextAlign.End, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+                        }
                         Text(occurrence.reference, color = Muted, fontSize = 11.sp)
                     }
                 }
