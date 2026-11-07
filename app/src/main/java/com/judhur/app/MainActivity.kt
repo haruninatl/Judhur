@@ -184,12 +184,9 @@ internal fun findRootForSearch(query: String): Root? {
     }
 
     // Hamzated examples are also a small reviewed study set, not a full lexicon.
-    return MorphologyEngine.curatedHamzatedExamples(query)
-        .takeIf { it.isNotEmpty() }
-        ?.let {
-            val root = MorphologyEngine.analyzeRoot(query).root
-            Root(root, "Curated hamzated-root study examples", emptyList())
-        }
+    return MorphologyEngine.curatedHamzatedRootForSearch(query)?.let { root ->
+        Root(root, "Curated hamzated-root study examples", emptyList())
+    }
 }
 
 @Composable
