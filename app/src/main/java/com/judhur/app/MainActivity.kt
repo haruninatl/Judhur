@@ -184,7 +184,7 @@ internal fun findRootForSearch(query: String): Root? {
     }
 
     // Hamzated examples are also a small reviewed study set, not a full lexicon.
-    return MorphologyEngine.curatedHamzatedRootForSearch(query)?.let { root ->
+    return MorphologyEngine.curatedHamzaRootForSearch(query)?.let { root ->
         Root(root, "Curated hamzated-root study examples", emptyList())
     }
 }
@@ -338,6 +338,30 @@ private fun RootDetail(root: Root) {
                     fontSize = 12.sp
                 )
                 hamzatedExamples.forEach { example ->
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(example.form, color = DeepPurple, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                            Text(example.note, color = Muted, fontSize = 12.sp)
+                        }
+                        Text(example.label, color = Ink, fontSize = 12.sp)
+                    }
+                }
+            }
+            val hamzaPositionExamples = MorphologyEngine.curatedHamzaPositionExamples(root.letters)
+            if (hamzaPositionExamples.isNotEmpty()) {
+                Spacer(Modifier.height(14.dp))
+                Divider(color = PalePurple)
+                Spacer(Modifier.height(10.dp))
+                Text("HAMZA POSITION & SPELLING · مَوْضِعُ الْهَمْزَةِ", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.1.sp)
+                Text(
+                    MorphologyEngine.hamzaPositionExplanation(root.letters).orEmpty(),
+                    color = Muted,
+                    fontSize = 12.sp
+                )
+                hamzaPositionExamples.forEach { example ->
                     Row(
                         Modifier.fillMaxWidth().padding(vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
