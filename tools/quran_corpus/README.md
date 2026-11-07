@@ -5,6 +5,7 @@ Judhur's offline verse-recall source is **Tanzil Quran Text, Uthmani, Version 1.
 - Official download: https://tanzil.net/download/
 - Text license and terms: https://tanzil.net/docs/Text_License
 - Updates: https://tanzil.net/updates/
+- Surah names and verse counts: Tanzil metadata at https://tanzil.net/res/text/metadata/quran-data.xml
 - Edition release: 12 February 2021
 - Scope: 114 surahs, 6,236 ayahs
 - Text file: `tanzil-uthmani-v1.1.txt`
@@ -13,7 +14,7 @@ Judhur's offline verse-recall source is **Tanzil Quran Text, Uthmani, Version 1.
 
 The original Tanzil copyright and terms-of-use block is preserved at the end of the source text file. The same notice is reproduced in the generated Kotlin file and the app's source documentation. The text is distributed under Creative Commons Attribution 3.0, with Tanzil's explicit terms: distribute verbatim copies only, do not change the text, identify Tanzil Project as the source, and link to https://tanzil.net/ so users can follow updates.
 
-The pinned source file was bootstrapped from a public mirror whose file identifies itself as Tanzil Uthmani Version 1.1; the manifest records that provenance. The official Tanzil download page remains the authoritative update source. Do not replace the pinned file with another mirror or an older copy without checking the official release and updating the provenance deliberately.
+The surah-name and verse-count metadata is sourced from Tanzil's `quran-data.xml` metadata resource. The pinned source file was bootstrapped from a public mirror whose file identifies itself as Tanzil Uthmani Version 1.1; the manifest records that provenance. The official Tanzil download page remains the authoritative update source. Do not replace the pinned file with another mirror or an older copy without checking the official release and updating the provenance deliberately.
 
 ## Source text and basmala presentation
 

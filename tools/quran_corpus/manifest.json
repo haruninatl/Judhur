@@ -6,10 +6,12 @@
   "sourceUrl": "https://tanzil.net/download/",
   "licenseUrl": "https://tanzil.net/docs/Text_License",
   "updatesUrl": "https://tanzil.net/updates/",
+  "metadataUrl": "https://tanzil.net/res/text/metadata/quran-data.xml",
   "bootstrapMirror": "https://github.com/mhadifilms/quire/blob/main/data/canonical/quran/tanzil-uthmani.txt",
   "bootstrapMirrorBlobSha": "15968180ffffa45f0556fa6c81fa8c99a2a70bc8",
+  "metadataBootstrapMirror": "https://github.com/sarfraznawaz2005/quran-cli/blob/master/data/quran-data.xml",
   "verseCount": 6236,
   "surahCount": 114,
-  "basmalaHandling": "sourceText preserves each exact source record; openingBasmala stores the exact source prefix separately for surah-first ayahs except 1:1 and 9:1. This includes the distinct orthographic form at surahs 95 and 97.",
+  "basmalaHandling": "sourceText preserves each exact source record; openingBasmala stores the exact source prefix separately for surah-first ayahs except 1:1 and 9:1, including source orthographic variation at surahs 95 and 97.",
   "copyrightNotice": "The complete original Tanzil copyright and terms-of-use block is preserved at the end of the source file."
 }
