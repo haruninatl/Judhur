@@ -939,7 +939,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             .count()
         Spacer(Modifier.height(4.dp))
         Text(
-            "$"+"coveredVerseCount of $"+"{selectedVerseReferences.size} selected verses have entries for this bank and focus. Uncovered verses remain available for verse recall.",
+            "${coveredVerseCount} of ${selectedVerseReferences.size} selected verses have entries for this bank and focus. Uncovered verses remain available for verse recall.",
             color = Muted,
             fontSize = 12.sp
         )
