@@ -594,6 +594,7 @@ internal val starterQuranWordStudy = listOf(
         root = "صبر",
         grammar = "الباء حرف جر؛ الصبر اسم مجرور"
     )
+)
 
 /**
  * Creates recall cards only for selected verses. Each card retains the verse
