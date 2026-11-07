@@ -2971,5 +2971,347 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + اسم معرف مجرور معطوف",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:1 · سورة البينة",
+        arabic = "لَمْ",
+        gloss = "Not",
+        root = null,
+        grammar = "حرف نفي",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:1 · سورة البينة",
+        arabic = "يَكُنِ",
+        gloss = "Was",
+        root = "كون",
+        grammar = "فعل مضارع مجزوم بلم؛ من كان يكون",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:1 · سورة البينة",
+        arabic = "ٱلَّذِينَ",
+        gloss = "Those who",
+        root = null,
+        grammar = "اسم موصول",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:1 · سورة البينة",
+        arabic = "كَفَرُوا۟",
+        gloss = "Disbelieved",
+        root = "كفر",
+        grammar = "فعل ماضٍ؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:1 · سورة البينة",
+        arabic = "مِنْ",
+        gloss = "From",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:2 · سورة البينة",
+        arabic = "رَسُولٌۭ",
+        gloss = "A messenger",
+        root = "رسل",
+        grammar = "مبتدأ مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:2 · سورة البينة",
+        arabic = "مِّنَ",
+        gloss = "From",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:2 · سورة البينة",
+        arabic = "ٱللَّهِ",
+        gloss = "Allah",
+        root = null,
+        grammar = "لفظ الجلالة مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:2 · سورة البينة",
+        arabic = "يَتْلُوا۟",
+        gloss = "Recites",
+        root = "تلو",
+        grammar = "فعل مضارع مرفوع؛ والفاعل ضمير مستتر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:2 · سورة البينة",
+        arabic = "صُحُفًۭا",
+        gloss = "Pages / scriptures",
+        root = "صحف",
+        grammar = "مفعول به منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:3 · سورة البينة",
+        arabic = "فِيهَا",
+        gloss = "In them",
+        root = null,
+        grammar = "جار ومجرور؛ وها ضمير في محل جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:3 · سورة البينة",
+        arabic = "كُتُبٌۭ",
+        gloss = "Writings / scriptures",
+        root = "كتب",
+        grammar = "مبتدأ مؤخر مرفوع",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:3 · سورة البينة",
+        arabic = "قَيِّمَةٌۭ",
+        gloss = "Upright / sound",
+        root = "قوم",
+        grammar = "صفة مرفوعة",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:4 · سورة البينة",
+        arabic = "وَمَا",
+        gloss = "And not",
+        root = null,
+        grammar = "الواو عاطفة + ما نافية",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:4 · سورة البينة",
+        arabic = "تَفَرَّقَ",
+        gloss = "Became divided",
+        root = "فرق",
+        grammar = "فعل ماضٍ من تفرّق",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:4 · سورة البينة",
+        arabic = "ٱلَّذِينَ",
+        gloss = "Those who",
+        root = null,
+        grammar = "اسم موصول",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:4 · سورة البينة",
+        arabic = "أُوتُوا۟",
+        gloss = "Were given",
+        root = null,
+        grammar = "فعل ماضٍ مبني للمجهول؛ والواو نائب فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:4 · سورة البينة",
+        arabic = "ٱلْكِتَـٰبَ",
+        gloss = "The Book",
+        root = "كتب",
+        grammar = "مفعول به منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:5 · سورة البينة",
+        arabic = "وَمَآ",
+        gloss = "And not",
+        root = null,
+        grammar = "الواو عاطفة + ما نافية",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:5 · سورة البينة",
+        arabic = "أُمِرُوا۟",
+        gloss = "They were commanded",
+        root = "أمر",
+        grammar = "فعل ماضٍ مبني للمجهول؛ والواو نائب فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:5 · سورة البينة",
+        arabic = "إِلَّا",
+        gloss = "Except",
+        root = null,
+        grammar = "أداة حصر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:5 · سورة البينة",
+        arabic = "لِيَعْبُدُوا۟",
+        gloss = "To worship",
+        root = "عبد",
+        grammar = "لام التعليل + فعل مضارع منصوب؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:5 · سورة البينة",
+        arabic = "ٱللَّهَ",
+        gloss = "Allah",
+        root = null,
+        grammar = "لفظ الجلالة منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:6 · سورة البينة",
+        arabic = "إِنَّ",
+        gloss = "Indeed",
+        root = null,
+        grammar = "حرف نصب وتوكيد",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:6 · سورة البينة",
+        arabic = "ٱلَّذِينَ",
+        gloss = "Those who",
+        root = null,
+        grammar = "اسم موصول في محل نصب اسم إن",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:6 · سورة البينة",
+        arabic = "كَفَرُوا۟",
+        gloss = "Disbelieved",
+        root = "كفر",
+        grammar = "فعل ماضٍ؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:6 · سورة البينة",
+        arabic = "مِنْ",
+        gloss = "From",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:6 · سورة البينة",
+        arabic = "أَهْلِ",
+        gloss = "People / people of",
+        root = "أهل",
+        grammar = "اسم مجرور؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:7 · سورة البينة",
+        arabic = "إِنَّ",
+        gloss = "Indeed",
+        root = null,
+        grammar = "حرف نصب وتوكيد",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:7 · سورة البينة",
+        arabic = "ٱلَّذِينَ",
+        gloss = "Those who",
+        root = null,
+        grammar = "اسم موصول في محل نصب اسم إن",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:7 · سورة البينة",
+        arabic = "ءَامَنُوا۟",
+        gloss = "Believed",
+        root = "أمن",
+        grammar = "فعل ماضٍ من آمن؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:7 · سورة البينة",
+        arabic = "وَعَمِلُوا۟",
+        gloss = "And did",
+        root = "عمل",
+        grammar = "الواو عاطفة + فعل ماضٍ؛ والواو فاعل",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:7 · سورة البينة",
+        arabic = "ٱلصَّٰلِحَٰتِ",
+        gloss = "Righteous deeds",
+        root = "صلح",
+        grammar = "مفعول به منصوب؛ جمع مؤنث سالم",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=7"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:8 · سورة البينة",
+        arabic = "جَزَآؤُهُمۡ",
+        gloss = "Their reward",
+        root = "جزى",
+        grammar = "مبتدأ مرفوع؛ وهم مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:8 · سورة البينة",
+        arabic = "عِندَ",
+        gloss = "With / near",
+        root = null,
+        grammar = "ظرف مكان منصوب؛ وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:8 · سورة البينة",
+        arabic = "رَبِّهِمۡ",
+        gloss = "Their Lord",
+        root = "ربب",
+        grammar = "مضاف إليه مجرور؛ وهم مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:8 · سورة البينة",
+        arabic = "جَنَّٰتُ",
+        gloss = "Gardens",
+        root = "جنن",
+        grammar = "خبر مرفوع؛ جمع مؤنث سالم",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=8"
+    ),
+    QuranWordStudyEntry(
+        reference = "98:8 · سورة البينة",
+        arabic = "عَدْنٍۢ",
+        gloss = "Eternity / abiding",
+        root = "عدن",
+        grammar = "مضاف إليه مجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=8"
     )
 )
