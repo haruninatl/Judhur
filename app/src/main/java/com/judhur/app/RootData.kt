@@ -37,8 +37,7 @@ internal val roots = listOf(
         Word("دَرْس", "فَعْل", "lesson"),
         Word("دَارِس", "فَاعِل", "one who studies"),
         Word("مَدْرُوس", "مَفْعُول", "studied")
-    ))
-,
+    )),
     Root("فتح", "opening and making accessible", listOf(
         Word("فَتَحَ", "فَعَلَ", "he opened"),
         Word("فَتْح", "فَعْل", "opening; victory"),
@@ -62,8 +61,7 @@ internal val roots = listOf(
         Word("خُرُوج", "فُعُول", "going out; emergence"),
         Word("خَارِج", "فَاعِل", "one who goes out; outside"),
         Word("مَخْرَج", "مَفْعَل", "exit; way out")
-    ))
-,
+    )),
     Root("قول", "saying and speaking", listOf(
         Word("قَالَ", "فَعَلَ", "he said"),
         Word("قَوْل", "فَعْل", "speech; saying"),
@@ -81,6 +79,18 @@ internal val roots = listOf(
         Word("حَسَد", "فَعَل", "envy"),
         Word("حَاسِد", "فَاعِل", "one who envies"),
         Word("مَحْسُود", "مَفْعُول", "one who is envied")
+    )),
+    Root("مدد", "extending, lengthening, and supplying", listOf(
+        Word("مَدَّ", "فَعَلَ", "he extended"),
+        Word("يَمُدُّ", "يَفُعُّ", "he extends"),
+        Word("مُدَّ", "فُعَّ", "extend!"),
+        Word("مَدّ", "فَعّ", "extension; prolongation")
+    )),
+    Root("شدد", "strengthening, tightening, and intensifying", listOf(
+        Word("شَدَّ", "فَعَلَ", "he tightened / strengthened"),
+        Word("يَشُدُّ", "يَفُعُّ", "he tightens / strengthens"),
+        Word("شُدَّ", "فُعَّ", "tighten / strengthen!"),
+        Word("شَدّ", "فَعّ", "tightening; strength")
     ))
 )
 
@@ -103,7 +113,6 @@ internal fun normalizeArabic(text: String): String = text
         }
     }
     .joinToString("")
-
 
 /**
  * Search accepts Arabic words with optional vowel/Qur'anic marks, tatweel,
