@@ -498,6 +498,82 @@ private fun isPromptDue(prompt: StudyPrompt, prefs: android.content.SharedPrefer
     return prefs.getLong("card_${studyPromptKey(prompt)}_due", 0L) <= now
 }
 
+private data class SavedPracticeSession(
+    val prompts: List<StudyPrompt>,
+    val index: Int,
+    val revealed: Boolean,
+    val knownCount: Int,
+    val missedCount: Int,
+    val missedPrompts: List<StudyPrompt>,
+    val studySource: String,
+    val quranStudyMode: String
+)
+
+private fun loadPracticeSession(prefs: android.content.SharedPreferences): SavedPracticeSession? {
+    val raw = prefs.getString("active_practice_session", null) ?: return null
+    return try {
+        val saved = org.json.JSONObject(raw)
+        fun readPrompts(key: String): List<StudyPrompt> {
+            val array = saved.optJSONArray(key) ?: return emptyList()
+            return (0 until array.length()).mapNotNull { index ->
+                val value = array.optJSONObject(index) ?: return@mapNotNull null
+                val kind = value.optString("kind")
+                val question = value.optString("question")
+                val answer = value.optString("answer")
+                val detail = value.optString("detail")
+                if (kind.isBlank() || question.isBlank() || answer.isBlank()) null
+                else StudyPrompt(kind, question, answer, detail)
+            }
+        }
+        val prompts = readPrompts("prompts")
+        if (prompts.isEmpty()) return null
+        SavedPracticeSession(
+            prompts = prompts,
+            index = saved.optInt("index", 0).coerceIn(0, prompts.size),
+            revealed = saved.optBoolean("revealed", false),
+            knownCount = saved.optInt("knownCount", 0).coerceAtLeast(0),
+            missedCount = saved.optInt("missedCount", 0).coerceAtLeast(0),
+            missedPrompts = readPrompts("missedPrompts"),
+            studySource = saved.optString("studySource", "Word bank").takeIf { it == "Quran" } ?: "Word bank",
+            quranStudyMode = saved.optString("quranStudyMode", "Verse recall").takeIf { it == "Word study" } ?: "Verse recall"
+        )
+    } catch (_: Exception) {
+        null
+    }
+}
+
+private fun savePracticeSession(
+    prefs: android.content.SharedPreferences,
+    prompts: List<StudyPrompt>,
+    index: Int,
+    revealed: Boolean,
+    knownCount: Int,
+    missedCount: Int,
+    missedPrompts: List<StudyPrompt>,
+    studySource: String,
+    quranStudyMode: String
+) {
+    fun promptArray(items: List<StudyPrompt>) = org.json.JSONArray().apply {
+        items.forEach { prompt ->
+            put(org.json.JSONObject()
+                .put("kind", prompt.kind)
+                .put("question", prompt.question)
+                .put("answer", prompt.answer)
+                .put("detail", prompt.detail))
+        }
+    }
+    val saved = org.json.JSONObject()
+        .put("prompts", promptArray(prompts))
+        .put("index", index)
+        .put("revealed", revealed)
+        .put("knownCount", knownCount)
+        .put("missedCount", missedCount)
+        .put("missedPrompts", promptArray(missedPrompts))
+        .put("studySource", studySource)
+        .put("quranStudyMode", quranStudyMode)
+    prefs.edit().putString("active_practice_session", saved.toString()).apply()
+}
+
 @Composable
 private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     val context = LocalContext.current
@@ -505,21 +581,28 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     var lifetimeReviewed by remember { mutableIntStateOf(progressPrefs.getInt("lifetime_reviewed", 0)) }
     var lifetimeRemembered by remember { mutableIntStateOf(progressPrefs.getInt("lifetime_remembered", 0)) }
     val allPrompts = remember { buildStudyPrompts() }
+    val savedSession = remember { loadPracticeSession(progressPrefs) }
     var sessionSize by remember { mutableIntStateOf(10) }
     var promptMode by remember { mutableStateOf("Mixed") }
-    var studySource by remember { mutableStateOf("Word bank") }
-    var quranStudyMode by remember { mutableStateOf("Verse recall") }
+    var studySource by remember { mutableStateOf(savedSession?.studySource ?: "Word bank") }
+    var quranStudyMode by remember { mutableStateOf(savedSession?.quranStudyMode ?: "Verse recall") }
     var quranWordFocus by remember { mutableStateOf("Mixed") }
     var selectedVerseReferences by remember { mutableStateOf(starterQuranVerses.map { it.reference }.toSet()) }
     var dueOnly by remember { mutableStateOf(false) }
     var selectedRootLetters by remember { mutableStateOf(roots.map { it.letters }.toSet()) }
-    var session by remember { mutableStateOf(allPrompts.shuffled().take(sessionSize)) }
-    var index by remember { mutableIntStateOf(0) }
-    var revealed by remember { mutableStateOf(false) }
-    var knownCount by remember { mutableIntStateOf(0) }
-    var missedCount by remember { mutableIntStateOf(0) }
-    var missedPrompts by remember { mutableStateOf(listOf<StudyPrompt>()) }
+    var session by remember { mutableStateOf(savedSession?.prompts ?: allPrompts.shuffled().take(sessionSize)) }
+    var index by remember { mutableIntStateOf(savedSession?.index ?: 0) }
+    var revealed by remember { mutableStateOf(savedSession?.revealed ?: false) }
+    var knownCount by remember { mutableIntStateOf(savedSession?.knownCount ?: 0) }
+    var missedCount by remember { mutableIntStateOf(savedSession?.missedCount ?: 0) }
+    var missedPrompts by remember { mutableStateOf(savedSession?.missedPrompts ?: emptyList()) }
     val item = session[index.coerceIn(0, session.lastIndex)]
+    SideEffect {
+        savePracticeSession(
+            progressPrefs, session, index, revealed, knownCount, missedCount,
+            missedPrompts, studySource, quranStudyMode
+        )
+    }
 
     Text("MEMORIZATION", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
     Spacer(Modifier.height(8.dp))
