@@ -177,6 +177,15 @@ internal fun findRootForSearch(query: String): Root? {
     }
     if (starterMatch != null) return starterMatch
 
+    // Reviewed Qur'an word-study roots may be outside the starter dictionary.
+    val quranWordMatch = starterQuranWordStudy.firstOrNull { entry ->
+        normalizeArabic(entry.arabic) == normalizedQuery ||
+            (entry.root != null && normalizeArabic(entry.root) == normalizedQuery)
+    }
+    if (quranWordMatch?.root != null) {
+        return Root(quranWordMatch.root, "Qur'an word-study root", emptyList())
+    }
+
     // Curated weak roots such as وعد and رمي have reviewed conjugations but
     // are not yet part of the general starter lexicon.
     MorphologyEngine.curatedWeakRootForSearch(query)?.let { root ->

@@ -2,8 +2,8 @@ package com.judhur.app
 
 /**
  * Small, reviewed Qur'an passage starter set.
- * Arabic text for Surah Al-Ikhlas (112:1-4), Al-Falaq (113:1-5), and An-Nas (114:1-6)
- * checked against Quran.com: https://quran.com/al-ikhlas, https://quran.com/al-falaq, and https://quran.com/an-nas
+ * Arabic text for Al-Ikhlas (112:1-4), Al-Falaq (113:1-5), An-Nas (114:1-6),
+ * and Al-Kawthar (108:1-3), checked against Quran.com.
  *
  * This screen is for verse recall only; no translation or lexical analysis is
  * inferred here. Add further passages only after checking the text and references.

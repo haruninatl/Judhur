@@ -191,7 +191,7 @@ class MorphologyEngineTest {
         assertEquals(10, buildQuranWordStudyPrompts(setOf("112:3 · سورة الإخلاص")).size)
         assertEquals(13, buildQuranWordStudyPrompts(setOf("112:4 · سورة الإخلاص")).size)
         assertEquals(38, buildQuranWordStudyPrompts(starterQuranVerses.filter { it.reference.startsWith("112:") }.map { it.reference }.toSet()).size)
-        assertEquals(155, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+        assertEquals(182, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
     }
 
     @Test
@@ -342,6 +342,8 @@ class MorphologyEngineTest {
         assertEquals("قول", findRootForSearch("قَالَ")?.letters)
         assertEquals("وعد", findRootForSearch("يَعِدُ")?.letters)
         assertEquals("رمي", findRootForSearch("اِرْمِ")?.letters)
+        assertEquals("عطي", findRootForSearch("أَعْطَيْنَـٰكَ")?.letters)
+        assertEquals("شنأ", findRootForSearch("شَانِئَكَ")?.letters)
         assertEquals("وعد", findRootForSearch("وعد")?.letters)
         assertEquals("رمي", findRootForSearch("رمي")?.letters)
         assertNull(findRootForSearch("abcخَلَقَ"))

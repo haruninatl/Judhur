@@ -1,11 +1,12 @@
 package com.judhur.app
 
 /**
- * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, and 114:1–6.
+ * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, 114:1–6, and 108:1–3.
  *
  * Word-level grammar and root assignments checked against the Quranic Arabic
  * Corpus (https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1) and its
- * word-by-word analyses for verses 2–4. No root is assigned to pronouns,
+ * word-by-word analyses for verses 2–4. Al-Kawthar's text is checked against Quran.com;
+ * its concise lexical notes are manually curated. No root is assigned to pronouns,
  * particles, or the divine proper name in this study set.
  * This app's short glosses are study aids, not a full Qur'an translation.
  * A null root means no triliteral root is assigned for this token in this set.
