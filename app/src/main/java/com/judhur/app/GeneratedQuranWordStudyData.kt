@@ -10,7 +10,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "باء الجر + اسم مجرور؛ والجار والمجرور متعلقان بمحذوف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "1:1 · سورة الفاتحة",
@@ -20,7 +21,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لفظ الجلالة؛ مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "1:1 · سورة الفاتحة",
@@ -30,7 +32,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة مجرورة؛ صيغة مبالغة على وزن فَعْلَان",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "1:1 · سورة الفاتحة",
@@ -40,7 +43,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة مجرورة؛ على وزن فَعِيل",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "1:2 · سورة الفاتحة",
@@ -50,7 +54,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مبتدأ مرفوع",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=2",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "1:2 · سورة الفاتحة",
@@ -60,7 +65,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام الجر + لفظ الجلالة مجرور؛ والجار والمجرور خبر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "1:2 · سورة الفاتحة",
@@ -70,7 +76,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "1:2 · سورة الفاتحة",
@@ -80,7 +87,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور؛ جمع مذكر سالم",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "1:3 · سورة الفاتحة",
@@ -90,7 +98,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة مجرورة",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "1:3 · سورة الفاتحة",
@@ -100,7 +109,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة مجرورة",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "1:4 · سورة الفاتحة",
@@ -110,7 +120,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور؛ اسم فاعل",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "1:4 · سورة الفاتحة",
@@ -120,7 +131,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "1:4 · سورة الفاتحة",
@@ -130,7 +142,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "1:5 · سورة الفاتحة",
@@ -140,7 +153,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ضمير منفصل مبني في محل نصب مفعول به مقدم",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "1:5 · سورة الفاتحة",
@@ -150,7 +164,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ والفاعل ضمير مستتر تقديره نحن",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=5",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "1:5 · سورة الفاتحة",
@@ -160,7 +175,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + ضمير منفصل في محل نصب مفعول به مقدم",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "1:5 · سورة الفاتحة",
@@ -170,7 +186,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ من استعان يستعين؛ والفاعل نحن",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=5",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "1:6 · سورة الفاتحة",
@@ -180,7 +197,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل أمر؛ والفاعل ضمير مستتر تقديره أنت؛ ونا مفعول به",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=6",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "1:6 · سورة الفاتحة",
@@ -190,7 +208,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به ثانٍ منصوب",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "1:6 · سورة الفاتحة",
@@ -200,7 +219,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة منصوبة؛ اسم فاعل من استقام",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "1:7 · سورة الفاتحة",
@@ -210,7 +230,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "بدل أو عطف بيان منصوب؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "1:7 · سورة الفاتحة",
@@ -220,7 +241,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول مبني في محل جر مضاف إليه",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "1:7 · سورة الفاتحة",
@@ -230,7 +252,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والتاء ضمير متصل في محل رفع فاعل",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "1:7 · سورة الفاتحة",
@@ -240,7 +263,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "بدل أو صفة مجرورة؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "1:7 · سورة الفاتحة",
@@ -250,7 +274,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مفعول مجرور",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "1:7 · سورة الفاتحة",
@@ -260,7 +285,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "على حرف جر + هم ضمير متصل في محل جر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "1:7 · سورة الفاتحة",
@@ -270,7 +296,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + لا النافية",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 7
     ),
     QuranWordStudyEntry(
         reference = "1:7 · سورة الفاتحة",
@@ -280,7 +307,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم فاعل جمع مذكر سالم؛ مجرور بالياء",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=1&verse=7",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 8
     ),
     QuranWordStudyEntry(
         reference = "96:1 · سورة العلق",
@@ -290,7 +318,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل أمر للمفرد المذكر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=1",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "96:1 · سورة العلق",
@@ -300,7 +329,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الباء حرف جر؛ اسم مجرور وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "96:1 · سورة العلق",
@@ -310,7 +340,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور؛ والكاف ضمير في محل جر بالإضافة",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "96:1 · سورة العلق",
@@ -320,7 +351,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول في محل جر نعت لربك",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "96:1 · سورة العلق",
@@ -330,7 +362,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "96:2 · سورة العلق",
@@ -340,7 +373,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "96:2 · سورة العلق",
@@ -350,7 +384,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "96:2 · سورة العلق",
@@ -360,7 +395,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "96:2 · سورة العلق",
@@ -370,7 +406,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بمن",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "96:3 · سورة العلق",
@@ -380,7 +417,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل أمر للمفرد المذكر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "96:3 · سورة العلق",
@@ -390,7 +428,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو استئنافية؛ رب مبتدأ مرفوع وهو مضاف والكاف مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "96:3 · سورة العلق",
@@ -400,7 +439,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "نعت مرفوع لربك",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=3",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "96:4 · سورة العلق",
@@ -410,7 +450,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "96:4 · سورة العلق",
@@ -420,7 +461,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ من صيغة فعّل؛ والفاعل ضمير مستتر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=4",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "96:4 · سورة العلق",
@@ -430,7 +472,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "جار ومجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "96:5 · سورة العلق",
@@ -440,7 +483,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ من صيغة فعّل؛ والفاعل ضمير مستتر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "96:5 · سورة العلق",
@@ -450,7 +494,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به أول منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "96:5 · سورة العلق",
@@ -460,7 +505,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول في محل نصب مفعول به ثانٍ",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "96:5 · سورة العلق",
@@ -470,7 +516,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف نفي وجزم وقلب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "96:5 · سورة العلق",
@@ -480,7 +527,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم بلم",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "96:6 · سورة العلق",
@@ -490,7 +538,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف ردع وزجر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "96:6 · سورة العلق",
@@ -500,7 +549,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف توكيد ونصب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "96:6 · سورة العلق",
@@ -510,7 +560,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم إن منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "96:6 · سورة العلق",
@@ -520,7 +571,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اللام لام التوكيد؛ فعل مضارع مرفوع بضمة مقدرة على الألف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=6",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "96:7 · سورة العلق",
@@ -530,7 +582,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف مصدري",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "96:7 · سورة العلق",
@@ -540,7 +593,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماض؛ والهاء ضمير متصل في محل نصب مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "96:7 · سورة العلق",
@@ -550,7 +604,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماض من صيغة استفعل (العاشرة)",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=7",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "96:8 · سورة العلق",
@@ -560,7 +615,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف توكيد ونصب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "96:8 · سورة العلق",
@@ -570,7 +626,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "96:8 · سورة العلق",
@@ -580,7 +637,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بإلى وهو مضاف والكاف مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "96:8 · سورة العلق",
@@ -590,7 +648,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم إن مؤخر منصوب وعلامة نصبه الفتحة المقدرة",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=8",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "96:9 · سورة العلق",
@@ -600,7 +659,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الهمزة للاستفهام؛ فعل ماض والتاء ضمير في محل رفع فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "96:9 · سورة العلق",
@@ -610,7 +670,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول في محل نصب مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "96:9 · سورة العلق",
@@ -620,7 +681,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع بضمة مقدرة على الألف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=9",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "96:10 · سورة العلق",
@@ -630,7 +692,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=10",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "96:10 · سورة العلق",
@@ -640,7 +703,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=10",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "96:10 · سورة العلق",
@@ -650,7 +714,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماض؛ والفاعل ضمير مستتر تقديره هو",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=10",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "97:1 · سورة القدر",
@@ -660,7 +725,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف نصب؛ ونا ضمير متصل في محل نصب اسم إنّ",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "97:1 · سورة القدر",
@@ -670,7 +736,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ من أنزل؛ نا فاعل والهاء مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "97:1 · سورة القدر",
@@ -680,7 +747,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "97:1 · سورة القدر",
@@ -690,7 +758,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بفي؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "97:1 · سورة القدر",
@@ -700,7 +769,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "97:2 · سورة القدر",
@@ -710,7 +780,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة؛ ما اسم استفهام",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "97:2 · سورة القدر",
@@ -720,7 +791,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والكاف مفعول به أول",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "97:2 · سورة القدر",
@@ -730,7 +802,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم استفهام",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "97:2 · سورة القدر",
@@ -740,7 +813,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مرفوع؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "97:2 · سورة القدر",
@@ -750,7 +824,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "97:3 · سورة القدر",
@@ -760,7 +835,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مبتدأ مرفوع؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "97:3 · سورة القدر",
@@ -770,7 +846,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "97:3 · سورة القدر",
@@ -780,7 +857,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "خبر مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "97:3 · سورة القدر",
@@ -790,7 +868,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "97:3 · سورة القدر",
@@ -800,7 +879,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بمن؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "97:3 · سورة القدر",
@@ -810,7 +890,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "97:4 · سورة القدر",
@@ -820,7 +901,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ من تنزّل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "97:4 · سورة القدر",
@@ -830,7 +912,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاعل مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "97:4 · سورة القدر",
@@ -840,7 +923,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة؛ الروح معطوف مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "97:4 · سورة القدر",
@@ -850,7 +934,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "جار ومجرور؛ والضمير يعود إلى ليلة القدر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "97:4 · سورة القدر",
@@ -860,7 +945,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الباء حرف جر؛ إذن اسم مجرور وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "97:4 · سورة القدر",
@@ -870,7 +956,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور؛ وهم ضمير في محل جر بالإضافة",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "97:4 · سورة القدر",
@@ -880,7 +967,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 7
     ),
     QuranWordStudyEntry(
         reference = "97:4 · سورة القدر",
@@ -890,7 +978,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بمن؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 8
     ),
     QuranWordStudyEntry(
         reference = "97:4 · سورة القدر",
@@ -900,7 +989,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 9
     ),
     QuranWordStudyEntry(
         reference = "97:5 · سورة القدر",
@@ -910,7 +1000,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مبتدأ مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "97:5 · سورة القدر",
@@ -920,7 +1011,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ضمير منفصل؛ ويعود إلى ليلة القدر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "97:5 · سورة القدر",
@@ -930,7 +1022,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "97:5 · سورة القدر",
@@ -940,7 +1033,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بحتى؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "97:5 · سورة القدر",
@@ -950,7 +1044,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=97&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "98:1 · سورة البينة",
@@ -960,7 +1055,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف نفي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "98:1 · سورة البينة",
@@ -970,7 +1066,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم بلم؛ من كان يكون",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "98:1 · سورة البينة",
@@ -980,7 +1077,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "98:1 · سورة البينة",
@@ -990,7 +1088,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "98:1 · سورة البينة",
@@ -1000,7 +1099,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "98:2 · سورة البينة",
@@ -1010,7 +1110,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مبتدأ مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "98:2 · سورة البينة",
@@ -1020,7 +1121,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "98:2 · سورة البينة",
@@ -1030,7 +1132,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لفظ الجلالة مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "98:2 · سورة البينة",
@@ -1040,7 +1143,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ والفاعل ضمير مستتر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "98:2 · سورة البينة",
@@ -1050,7 +1154,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "98:3 · سورة البينة",
@@ -1060,7 +1165,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "جار ومجرور؛ وها ضمير في محل جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "98:3 · سورة البينة",
@@ -1070,7 +1176,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مبتدأ مؤخر مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "98:3 · سورة البينة",
@@ -1080,7 +1187,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة مرفوعة",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "98:4 · سورة البينة",
@@ -1090,7 +1198,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + ما نافية",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "98:4 · سورة البينة",
@@ -1100,7 +1209,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ من تفرّق",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "98:4 · سورة البينة",
@@ -1110,7 +1220,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "98:4 · سورة البينة",
@@ -1120,7 +1231,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ مبني للمجهول؛ والواو نائب فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "98:4 · سورة البينة",
@@ -1130,7 +1242,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "98:5 · سورة البينة",
@@ -1140,7 +1253,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + ما نافية",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "98:5 · سورة البينة",
@@ -1150,7 +1264,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ مبني للمجهول؛ والواو نائب فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "98:5 · سورة البينة",
@@ -1160,7 +1275,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "أداة حصر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "98:5 · سورة البينة",
@@ -1170,7 +1286,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام التعليل + فعل مضارع منصوب؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "98:5 · سورة البينة",
@@ -1180,7 +1297,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لفظ الجلالة منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "98:6 · سورة البينة",
@@ -1190,7 +1308,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف نصب وتوكيد",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "98:6 · سورة البينة",
@@ -1200,7 +1319,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول في محل نصب اسم إن",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "98:6 · سورة البينة",
@@ -1210,7 +1330,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "98:6 · سورة البينة",
@@ -1220,7 +1341,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "98:6 · سورة البينة",
@@ -1230,7 +1352,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "98:7 · سورة البينة",
@@ -1240,7 +1363,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف نصب وتوكيد",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "98:7 · سورة البينة",
@@ -1250,7 +1374,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول في محل نصب اسم إن",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "98:7 · سورة البينة",
@@ -1260,7 +1385,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ من آمن؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "98:7 · سورة البينة",
@@ -1270,7 +1396,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + فعل ماضٍ؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "98:7 · سورة البينة",
@@ -1280,7 +1407,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب؛ جمع مؤنث سالم",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "98:8 · سورة البينة",
@@ -1290,7 +1418,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مبتدأ مرفوع؛ وهم مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "98:8 · سورة البينة",
@@ -1300,7 +1429,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف مكان منصوب؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "98:8 · سورة البينة",
@@ -1310,7 +1440,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور؛ وهم مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "98:8 · سورة البينة",
@@ -1320,7 +1451,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "خبر مرفوع؛ جمع مؤنث سالم",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "98:8 · سورة البينة",
@@ -1330,7 +1462,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=98&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "99:1 · سورة الزلزلة",
@@ -1340,7 +1473,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "99:1 · سورة الزلزلة",
@@ -1350,7 +1484,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ مبني للمجهول؛ للمفرد المؤنث",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "99:1 · سورة الزلزلة",
@@ -1360,7 +1495,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "نائب فاعل مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "99:1 · سورة الزلزلة",
@@ -1370,7 +1506,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول مطلق منصوب؛ والهاء مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "99:2 · سورة الزلزلة",
@@ -1380,7 +1517,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + فعل ماضٍ من أخرج؛ والتاء للتأنيث",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "99:2 · سورة الزلزلة",
@@ -1390,7 +1528,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاعل مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "99:2 · سورة الزلزلة",
@@ -1400,7 +1539,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب؛ والهاء مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "99:3 · سورة الزلزلة",
@@ -1410,7 +1550,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + فعل ماضٍ",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "99:3 · سورة الزلزلة",
@@ -1420,7 +1561,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاعل مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "99:3 · سورة الزلزلة",
@@ -1430,7 +1572,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم استفهام",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "99:3 · سورة الزلزلة",
@@ -1440,7 +1583,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اللام حرف جر + ها ضمير متصل في محل جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "99:4 · سورة الزلزلة",
@@ -1450,7 +1594,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان؛ وإذ مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "99:4 · سورة الزلزلة",
@@ -1460,7 +1605,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع من حدّث؛ والفاعل ضمير مستتر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "99:4 · سورة الزلزلة",
@@ -1470,7 +1616,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب؛ والهاء مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "99:5 · سورة الزلزلة",
@@ -1480,7 +1627,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الباء حرف جر + أن حرف نصب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "99:5 · سورة الزلزلة",
@@ -1490,7 +1638,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم أن منصوب؛ والكاف مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "99:5 · سورة الزلزلة",
@@ -1500,7 +1649,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ من أوحى",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "99:5 · سورة الزلزلة",
@@ -1510,7 +1660,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اللام حرف جر + ها ضمير متصل في محل جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "99:6 · سورة الزلزلة",
@@ -1520,7 +1671,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان؛ وإذ مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "99:6 · سورة الزلزلة",
@@ -1530,7 +1682,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "99:6 · سورة الزلزلة",
@@ -1540,7 +1693,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاعل مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "99:6 · سورة الزلزلة",
@@ -1550,7 +1704,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حال منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "99:6 · سورة الزلزلة",
@@ -1560,7 +1715,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام التعليل + فعل مضارع مبني للمجهول منصوب؛ والواو نائب فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "99:6 · سورة الزلزلة",
@@ -1570,7 +1726,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب؛ وهم مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "99:7 · سورة الزلزلة",
@@ -1580,7 +1737,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الفاء استئنافية + من اسم شرط جازم",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "99:7 · سورة الزلزلة",
@@ -1590,7 +1748,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم؛ فعل الشرط",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "99:7 · سورة الزلزلة",
@@ -1600,7 +1759,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "99:7 · سورة الزلزلة",
@@ -1610,7 +1770,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "99:7 · سورة الزلزلة",
@@ -1620,7 +1781,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "تمييز منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "99:7 · سورة الزلزلة",
@@ -1630,7 +1792,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم؛ والهاء مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "99:8 · سورة الزلزلة",
@@ -1640,7 +1803,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + من اسم شرط جازم",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "99:8 · سورة الزلزلة",
@@ -1650,7 +1814,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم؛ فعل الشرط",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "99:8 · سورة الزلزلة",
@@ -1660,7 +1825,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "99:8 · سورة الزلزلة",
@@ -1670,7 +1836,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "99:8 · سورة الزلزلة",
@@ -1680,7 +1847,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "تمييز منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "99:8 · سورة الزلزلة",
@@ -1690,7 +1858,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم؛ والهاء مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=99&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "100:1 · سورة العاديات",
@@ -1700,7 +1869,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو القسم + اسم فاعل مؤنث جمع مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:1 · سورة العاديات",
@@ -1710,7 +1880,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم منصوب؛ مصدر يصف صوت النفس",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:2 · سورة العاديات",
@@ -1720,7 +1891,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الفاء عاطفة + اسم فاعل من أورى؛ مؤنث جمع مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:2 · سورة العاديات",
@@ -1730,7 +1902,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:3 · سورة العاديات",
@@ -1740,7 +1913,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الفاء عاطفة + اسم فاعل من أغار؛ مؤنث جمع مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:3 · سورة العاديات",
@@ -1750,7 +1924,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:4 · سورة العاديات",
@@ -1760,7 +1935,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الفاء عاطفة + فعل ماضٍ من أثار؛ والنون فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:4 · سورة العاديات",
@@ -1770,7 +1946,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الباء حرف جر + ضمير متصل في محل جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:4 · سورة العاديات",
@@ -1780,7 +1957,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "100:5 · سورة العاديات",
@@ -1790,7 +1968,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الفاء عاطفة + فعل ماضٍ؛ والنون فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:5 · سورة العاديات",
@@ -1800,7 +1979,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الباء حرف جر + ضمير متصل في محل جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:5 · سورة العاديات",
@@ -1810,7 +1990,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "100:6 · سورة العاديات",
@@ -1820,7 +2001,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف توكيد ونصب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:6 · سورة العاديات",
@@ -1830,7 +2012,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم إن منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:6 · سورة العاديات",
@@ -1840,7 +2023,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اللام حرف جر + رب اسم مجرور وهو مضاف؛ والهاء مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "100:6 · سورة العاديات",
@@ -1850,7 +2034,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام التوكيد + خبر إن مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "100:7 · سورة العاديات",
@@ -1860,7 +2045,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + إن حرف توكيد ونصب + الهاء اسم إن",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:7 · سورة العاديات",
@@ -1870,7 +2056,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:7 · سورة العاديات",
@@ -1880,7 +2067,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم إشارة في محل جر بعلى",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "100:7 · سورة العاديات",
@@ -1890,7 +2078,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام التوكيد + خبر إن مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "100:8 · سورة العاديات",
@@ -1900,7 +2089,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + إن حرف توكيد ونصب + الهاء اسم إن",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:8 · سورة العاديات",
@@ -1910,7 +2100,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اللام حرف جر + حب اسم مجرور وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:8 · سورة العاديات",
@@ -1920,7 +2111,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "100:8 · سورة العاديات",
@@ -1930,7 +2122,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام التوكيد + خبر إن مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "100:9 · سورة العاديات",
@@ -1940,7 +2133,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "همزة استفهام + الفاء + لا النافية",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:9 · سورة العاديات",
@@ -1950,7 +2144,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ والفاعل ضمير مستتر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:9 · سورة العاديات",
@@ -1960,7 +2155,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان متضمن معنى الشرط",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "100:9 · سورة العاديات",
@@ -1970,7 +2166,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ مبني للمجهول",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "100:9 · سورة العاديات",
@@ -1980,7 +2177,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "100:9 · سورة العاديات",
@@ -1990,7 +2188,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "100:9 · سورة العاديات",
@@ -2000,7 +2199,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بفي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 7
     ),
     QuranWordStudyEntry(
         reference = "100:10 · سورة العاديات",
@@ -2010,7 +2210,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + فعل ماضٍ مبني للمجهول من حصّل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=10",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:10 · سورة العاديات",
@@ -2020,7 +2221,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=10",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:10 · سورة العاديات",
@@ -2030,7 +2232,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=10",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "100:10 · سورة العاديات",
@@ -2040,7 +2243,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بفي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=10",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "100:11 · سورة العاديات",
@@ -2050,7 +2254,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف توكيد ونصب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=11",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "100:11 · سورة العاديات",
@@ -2060,7 +2265,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم إن منصوب؛ وهم ضمير مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=11",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "100:11 · سورة العاديات",
@@ -2070,7 +2276,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الباء حرف جر + هم ضمير متصل في محل جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=11",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "100:11 · سورة العاديات",
@@ -2080,7 +2287,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان منصوب؛ وإذ مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=11",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "100:11 · سورة العاديات",
@@ -2090,7 +2298,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام التوكيد + خبر إن مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=100&verse=11",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "101:1 · سورة القارعة",
@@ -2100,7 +2309,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مؤنث مرفوع؛ اسم فاعل من قرع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:2 · سورة القارعة",
@@ -2110,7 +2320,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم استفهام",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:2 · سورة القارعة",
@@ -2120,7 +2331,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مبتدأ مؤخر مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "101:3 · سورة القارعة",
@@ -2130,7 +2342,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + ما اسم استفهام",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:3 · سورة القارعة",
@@ -2140,7 +2353,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ من أدرى؛ والكاف مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "101:3 · سورة القارعة",
@@ -2150,7 +2364,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم استفهام",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "101:3 · سورة القارعة",
@@ -2160,7 +2375,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مبتدأ مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "101:4 · سورة القارعة",
@@ -2170,7 +2386,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان منصوب؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:4 · سورة القارعة",
@@ -2180,7 +2397,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع ناقص مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "101:4 · سورة القارعة",
@@ -2190,7 +2408,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم يكون مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "101:4 · سورة القارعة",
@@ -2200,7 +2419,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الكاف حرف جر + اسم مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "101:4 · سورة القارعة",
@@ -2210,7 +2430,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة مجرورة؛ اسم مفعول من بثّ",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "101:5 · سورة القارعة",
@@ -2220,7 +2441,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + فعل مضارع ناقص مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:5 · سورة القارعة",
@@ -2230,7 +2452,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم تكون مرفوع؛ جمع تكسير",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "101:5 · سورة القارعة",
@@ -2240,7 +2463,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الكاف حرف جر + اسم مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "101:5 · سورة القارعة",
@@ -2250,7 +2474,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة مجرورة؛ اسم مفعول",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "101:6 · سورة القارعة",
@@ -2260,7 +2485,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الفاء استئنافية + أما حرف تفصيل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:6 · سورة القارعة",
@@ -2270,7 +2496,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم شرط",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "101:6 · سورة القارعة",
@@ -2280,7 +2507,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والتاء للتأنيث",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "101:6 · سورة القارعة",
@@ -2290,7 +2518,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاعل مرفوع؛ جمع ميزان، والهاء مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "101:7 · سورة القارعة",
@@ -2300,7 +2529,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الفاء واقعة في جواب الشرط + ضمير منفصل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:7 · سورة القارعة",
@@ -2310,7 +2540,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "101:7 · سورة القارعة",
@@ -2320,7 +2551,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بفي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "101:7 · سورة القارعة",
@@ -2330,7 +2562,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة مجرورة؛ اسم فاعل مؤنث",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "101:8 · سورة القارعة",
@@ -2340,7 +2573,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + أما حرف تفصيل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:8 · سورة القارعة",
@@ -2350,7 +2584,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم شرط",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "101:8 · سورة القارعة",
@@ -2360,7 +2595,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والتاء للتأنيث",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "101:8 · سورة القارعة",
@@ -2370,7 +2606,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاعل مرفوع؛ جمع ميزان، والهاء مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "101:9 · سورة القارعة",
@@ -2380,7 +2617,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الفاء واقعة في جواب الشرط + مبتدأ مرفوع، والهاء مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:9 · سورة القارعة",
@@ -2390,7 +2628,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "خبر مرفوع؛ اسم فاعل مؤنث",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=9",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "101:10 · سورة القارعة",
@@ -2400,7 +2639,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + ما اسم استفهام",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=10",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:10 · سورة القارعة",
@@ -2410,7 +2650,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ من أدرى؛ والكاف مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=10",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "101:10 · سورة القارعة",
@@ -2420,7 +2661,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم استفهام",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=10",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "101:10 · سورة القارعة",
@@ -2430,7 +2672,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ضمير منفصل مؤنث؛ والهاء للسكت",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=10",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "101:11 · سورة القارعة",
@@ -2440,7 +2683,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مبتدأ مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=11",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "101:11 · سورة القارعة",
@@ -2450,7 +2694,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة مرفوعة؛ اسم فاعل مؤنث",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=101&verse=11",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "102:1 · سورة التكاثر",
@@ -2460,7 +2705,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ من ألهى؛ والكاف والميم ضمير متصل في محل نصب مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "102:1 · سورة التكاثر",
@@ -2470,7 +2716,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مصدر على وزن تَفَاعُل مرفوع؛ فاعل الفعل ألهى",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "102:2 · سورة التكاثر",
@@ -2480,7 +2727,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف ابتداء وغاية",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "102:2 · سورة التكاثر",
@@ -2490,7 +2738,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والتاء فاعل والميم علامة جمع الذكور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "102:2 · سورة التكاثر",
@@ -2500,7 +2749,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب؛ جمع تكسير على وزن مَفَاعِل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "102:3 · سورة التكاثر",
@@ -2510,7 +2760,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف ردع وزجر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "102:3 · سورة التكاثر",
@@ -2520,7 +2771,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف استقبال",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "102:3 · سورة التكاثر",
@@ -2530,7 +2782,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع بثبوت النون؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "102:4 · سورة التكاثر",
@@ -2540,7 +2793,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف عطف يفيد الترتيب مع التراخي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "102:4 · سورة التكاثر",
@@ -2550,7 +2804,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف ردع وزجر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "102:4 · سورة التكاثر",
@@ -2560,7 +2815,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف استقبال",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "102:4 · سورة التكاثر",
@@ -2570,7 +2826,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع بثبوت النون؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "102:5 · سورة التكاثر",
@@ -2580,7 +2837,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف ردع وزجر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "102:5 · سورة التكاثر",
@@ -2590,7 +2848,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف شرط",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "102:5 · سورة التكاثر",
@@ -2600,7 +2859,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع بثبوت النون؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "102:5 · سورة التكاثر",
@@ -2610,7 +2870,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول مطلق منصوب؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "102:5 · سورة التكاثر",
@@ -2620,7 +2881,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "102:6 · سورة التكاثر",
@@ -2630,7 +2892,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اللام للتوكيد؛ فعل مضارع والنون للتوكيد",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "102:6 · سورة التكاثر",
@@ -2640,7 +2903,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "102:7 · سورة التكاثر",
@@ -2650,7 +2914,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف عطف يفيد الترتيب مع التراخي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "102:7 · سورة التكاثر",
@@ -2660,7 +2925,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اللام للتوكيد؛ فعل مضارع والنون للتوكيد؛ و«ها» مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "102:7 · سورة التكاثر",
@@ -2670,7 +2936,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول مطلق منصوب؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "102:7 · سورة التكاثر",
@@ -2680,7 +2947,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "102:8 · سورة التكاثر",
@@ -2690,7 +2958,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف عطف يفيد الترتيب مع التراخي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "102:8 · سورة التكاثر",
@@ -2700,7 +2969,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اللام للتوكيد؛ فعل مضارع مبني للمجهول والنون للتوكيد",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "102:8 · سورة التكاثر",
@@ -2710,7 +2980,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان منصوب؛ و«إذ» مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "102:8 · سورة التكاثر",
@@ -2720,7 +2991,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "102:8 · سورة التكاثر",
@@ -2730,7 +3002,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بحرف الجر عن",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=102&verse=8",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "103:1 · سورة العصر",
@@ -2740,7 +3013,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو القسم + اسم مجرور بواو القسم",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "103:2 · سورة العصر",
@@ -2750,7 +3024,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف توكيد ونصب",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "103:2 · سورة العصر",
@@ -2760,7 +3035,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم إنَّ منصوب",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "103:2 · سورة العصر",
@@ -2770,7 +3046,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام التوكيد المزحلقة + حرف الجر في",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "103:2 · سورة العصر",
@@ -2780,7 +3057,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بفي؛ نكرة",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/2",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "103:3 · سورة العصر",
@@ -2790,7 +3068,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "أداة استثناء",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "103:3 · سورة العصر",
@@ -2800,7 +3079,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول لجمع المذكر",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "103:3 · سورة العصر",
@@ -2810,7 +3090,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ مزيد بالهمزة؛ واو الجماعة فاعل",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "103:3 · سورة العصر",
@@ -2820,7 +3101,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو للعطف؛ فعل ماضٍ؛ واو الجماعة فاعل",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "103:3 · سورة العصر",
@@ -2830,7 +3112,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب؛ وعلامة نصبه الكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "103:3 · سورة العصر",
@@ -2840,7 +3123,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو للعطف؛ فعل ماضٍ على وزن تفاعل؛ واو الجماعة فاعل",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/3",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "103:3 · سورة العصر",
@@ -2850,7 +3134,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الباء حرف جر؛ الحق اسم مجرور",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 7
     ),
     QuranWordStudyEntry(
         reference = "103:3 · سورة العصر",
@@ -2860,7 +3145,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو للعطف؛ فعل ماضٍ على وزن تفاعل؛ واو الجماعة فاعل",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/3",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 8
     ),
     QuranWordStudyEntry(
         reference = "103:3 · سورة العصر",
@@ -2870,7 +3156,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الباء حرف جر؛ الصبر اسم مجرور",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/103/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 9
     ),
     QuranWordStudyEntry(
         reference = "105:1 · سورة الفيل",
@@ -2880,7 +3167,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "همزة استفهام + حرف نفي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "105:1 · سورة الفيل",
@@ -2890,7 +3178,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم؛ للمخاطب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "105:1 · سورة الفيل",
@@ -2900,7 +3189,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم استفهام",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "105:1 · سورة الفيل",
@@ -2910,7 +3200,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "105:1 · سورة الفيل",
@@ -2920,7 +3211,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مرفوع؛ والكاف ضمير متصل في محل جر بالإضافة",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "105:1 · سورة الفيل",
@@ -2930,7 +3222,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "باء الجر + اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "105:1 · سورة الفيل",
@@ -2940,7 +3233,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 7
     ),
     QuranWordStudyEntry(
         reference = "105:2 · سورة الفيل",
@@ -2950,7 +3244,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "همزة استفهام + حرف نفي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "105:2 · سورة الفيل",
@@ -2960,7 +3255,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "105:2 · سورة الفيل",
@@ -2970,7 +3266,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم منصوب؛ مضاف، و«هم» ضمير في محل جر بالإضافة",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "105:2 · سورة الفيل",
@@ -2980,7 +3277,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "105:2 · سورة الفيل",
@@ -2990,7 +3288,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مصدر على وزن تفعيل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "105:3 · سورة الفيل",
@@ -3000,7 +3299,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + فعل ماضٍ؛ للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "105:3 · سورة الفيل",
@@ -3010,7 +3310,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر + ضمير متصل في محل جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "105:3 · سورة الفيل",
@@ -3020,7 +3321,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم منصوب؛ اسم جنس جمعي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "105:3 · سورة الفيل",
@@ -3030,7 +3332,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صفة منصوبة؛ جمع تكسير",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "105:4 · سورة الفيل",
@@ -3040,7 +3343,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع؛ والضمير «هم» في محل نصب مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "105:4 · سورة الفيل",
@@ -3050,7 +3354,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "باء الجر + اسم مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "105:4 · سورة الفيل",
@@ -3060,7 +3365,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "105:4 · سورة الفيل",
@@ -3070,7 +3376,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "105:5 · سورة الفيل",
@@ -3080,7 +3387,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاء عاطفة + فعل ماضٍ؛ و«هم» مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "105:5 · سورة الفيل",
@@ -3090,7 +3398,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "كاف التشبيه + اسم مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "105:5 · سورة الفيل",
@@ -3100,7 +3409,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مفعول مجرور؛ صفة",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=105&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "106:1 · سورة قريش",
@@ -3110,7 +3420,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام الجر + مصدر مجرور؛ من الفعل آلف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "106:1 · سورة قريش",
@@ -3120,7 +3431,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم علم مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "106:2 · سورة قريش",
@@ -3130,7 +3442,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مصدر مجرور؛ و«هم» مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "106:2 · سورة قريش",
@@ -3140,7 +3453,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم منصوب؛ مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "106:2 · سورة قريش",
@@ -3150,7 +3464,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "106:2 · سورة قريش",
@@ -3160,7 +3475,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + اسم مجرور معطوف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "106:3 · سورة قريش",
@@ -3170,7 +3486,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاء عاطفة + لام الأمر + مضارع مجزوم؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "106:3 · سورة قريش",
@@ -3180,7 +3497,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم منصوب؛ مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "106:3 · سورة قريش",
@@ -3190,7 +3508,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم إشارة",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "106:3 · سورة قريش",
@@ -3200,7 +3519,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "106:4 · سورة قريش",
@@ -3210,7 +3530,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "106:4 · سورة قريش",
@@ -3220,7 +3541,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ و«هم» ضمير في محل نصب مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "106:4 · سورة قريش",
@@ -3230,7 +3552,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "106:4 · سورة قريش",
@@ -3240,7 +3563,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "106:4 · سورة قريش",
@@ -3250,7 +3574,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + فعل ماضٍ؛ و«هم» مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "106:4 · سورة قريش",
@@ -3260,7 +3585,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "106:4 · سورة قريش",
@@ -3270,7 +3596,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=106&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 7
     ),
     QuranWordStudyEntry(
         reference = "107:1 · سورة الماعون",
@@ -3280,7 +3607,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "همزة استفهام + فعل ماضٍ؛ والتاء فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "107:1 · سورة الماعون",
@@ -3290,7 +3618,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول للمفرد المذكر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "107:1 · سورة الماعون",
@@ -3300,7 +3629,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ من الباب الثاني",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "107:1 · سورة الماعون",
@@ -3310,7 +3640,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "باء الجر + اسم مجرور",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "107:2 · سورة الماعون",
@@ -3320,7 +3651,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاء عاطفة + اسم إشارة",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "107:2 · سورة الماعون",
@@ -3330,7 +3662,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول للمفرد المذكر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "107:2 · سورة الماعون",
@@ -3340,7 +3673,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ من الفعل المضعّف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "107:2 · سورة الماعون",
@@ -3350,7 +3684,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم منصوب؛ مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "107:3 · سورة الماعون",
@@ -3360,7 +3695,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + حرف نفي",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "107:3 · سورة الماعون",
@@ -3370,7 +3706,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ من الفعل المضعّف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "107:3 · سورة الماعون",
@@ -3380,7 +3717,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "107:3 · سورة الماعون",
@@ -3390,7 +3728,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "107:3 · سورة الماعون",
@@ -3400,7 +3739,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "107:4 · سورة الماعون",
@@ -3410,7 +3750,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاء استئنافية + اسم مرفوع",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "107:4 · سورة الماعون",
@@ -3420,7 +3761,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام الجر + اسم فاعل جمع مذكر سالم مجرور بالياء",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "107:5 · سورة الماعون",
@@ -3430,7 +3772,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول لجمع المذكر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "107:5 · سورة الماعون",
@@ -3440,7 +3783,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ضمير منفصل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "107:5 · سورة الماعون",
@@ -3450,7 +3794,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "107:5 · سورة الماعون",
@@ -3460,7 +3805,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ و«هم» مضاف إليه",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "107:5 · سورة الماعون",
@@ -3470,7 +3816,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم فاعل مرفوع؛ جمع مذكر سالم",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "107:6 · سورة الماعون",
@@ -3480,7 +3827,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول لجمع المذكر",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "107:6 · سورة الماعون",
@@ -3490,7 +3838,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ضمير منفصل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "107:6 · سورة الماعون",
@@ -3500,7 +3849,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ من الباب الثالث؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "107:7 · سورة الماعون",
@@ -3510,7 +3860,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + فعل مضارع مرفوع؛ والواو فاعل",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "107:7 · سورة الماعون",
@@ -3520,7 +3871,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم منصوب؛ مفعول به",
         sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=107&verse=7",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "108:1 · سورة الكوثر",
@@ -3530,7 +3882,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "إِنَّ: حرف توكيد ونصب؛ نا: ضمير متصل في محل نصب اسم إنَّ",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/108/1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "108:1 · سورة الكوثر",
@@ -3540,7 +3893,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ نا ضمير متصل في محل رفع فاعل؛ والكاف ضمير متصل في محل نصب مفعول به",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/108/1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "108:1 · سورة الكوثر",
@@ -3550,7 +3904,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم إنَّ مؤخر منصوب",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/108/1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "108:2 · سورة الكوثر",
@@ -3560,7 +3915,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الفاء للتفريع؛ فعل أمر مبني على حذف حرف العلة؛ والفاعل ضمير مستتر وجوبًا تقديره أنت",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/108/2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "108:2 · سورة الكوثر",
@@ -3570,7 +3926,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام الجر + ربِّ اسم مجرور وهو مضاف؛ والكاف ضمير متصل في محل جر مضاف إليه",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/108/2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "108:2 · سورة الكوثر",
@@ -3580,7 +3937,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو للعطف؛ فعل أمر مبني على السكون؛ والفاعل ضمير مستتر وجوبًا تقديره أنت",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/108/2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "108:3 · سورة الكوثر",
@@ -3590,7 +3948,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف توكيد ونصب",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/108/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "108:3 · سورة الكوثر",
@@ -3600,7 +3959,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم إنَّ منصوب وهو مضاف؛ والكاف ضمير متصل في محل جر مضاف إليه",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/108/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "108:3 · سورة الكوثر",
@@ -3610,7 +3970,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ضمير فصل على أحد أوجه الإعراب",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/108/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "108:3 · سورة الكوثر",
@@ -3620,7 +3981,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "خبر إنَّ مرفوع",
         sourceName = "manually curated; verse text checked against Quran.com",
         sourceUrl = "https://quran.com/108/3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "111:1 · سورة المسد",
@@ -3630,7 +3992,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والتاء للتأنيث الساكنة",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "111:1 · سورة المسد",
@@ -3640,7 +4003,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مثنى مؤنث مرفوع بالألف؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "111:1 · سورة المسد",
@@ -3650,7 +4014,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور بالياء؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "111:1 · سورة المسد",
@@ -3660,7 +4025,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "111:1 · سورة المسد",
@@ -3670,7 +4036,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة + فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "111:2 · سورة المسد",
@@ -3680,7 +4047,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ما نافية لا محل لها من الإعراب",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "111:2 · سورة المسد",
@@ -3690,7 +4058,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ مزيد بالهمزة على وزن أفعل؛ والفاعل ما بعده",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "111:2 · سورة المسد",
@@ -3700,7 +4069,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "عن حرف جر؛ والهاء ضمير متصل في محل جر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "111:2 · سورة المسد",
@@ -3710,7 +4080,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فاعل مرفوع؛ وهو مضاف والهاء مضاف إليه",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "111:2 · سورة المسد",
@@ -3720,7 +4091,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "الواو عاطفة؛ وما اسم موصول بمعنى الذي",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "111:2 · سورة المسد",
@@ -3730,7 +4102,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو؛ والجملة صلة الموصول",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 6
     ),
     QuranWordStudyEntry(
         reference = "111:3 · سورة المسد",
@@ -3740,7 +4113,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "السين للاستقبال؛ فعل مضارع مرفوع؛ والفاعل ضمير مستتر تقديره هو",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "111:3 · سورة المسد",
@@ -3750,7 +4124,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مفعول به منصوب؛ اسم مؤنث نكرة",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "111:3 · سورة المسد",
@@ -3760,7 +4135,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "نعت منصوب لـ نارًا؛ وهو مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "111:3 · سورة المسد",
@@ -3770,7 +4146,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=111&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "112:1 · سورة الإخلاص",
@@ -3780,7 +4157,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل أمر؛ للمخاطب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "112:1 · سورة الإخلاص",
@@ -3790,7 +4168,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ضمير منفصل؛ للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "112:1 · سورة الإخلاص",
@@ -3800,7 +4179,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم الجلالة؛ اسم علم مرفوع",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "112:1 · سورة الإخلاص",
@@ -3810,7 +4190,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم نكرة مذكر مرفوع",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "112:2 · سورة الإخلاص",
@@ -3820,7 +4201,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم الجلالة؛ اسم علم مرفوع",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "112:2 · سورة الإخلاص",
@@ -3830,7 +4212,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم معرف؛ مرفوع",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=2",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "112:3 · سورة الإخلاص",
@@ -3840,7 +4223,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف نفي وجزم",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "112:3 · سورة الإخلاص",
@@ -3850,7 +4234,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم؛ معلوم؛ للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "112:3 · سورة الإخلاص",
@@ -3860,7 +4245,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + حرف نفي وجزم",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "112:3 · سورة الإخلاص",
@@ -3870,7 +4256,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مبني للمجهول مجزوم؛ للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "112:4 · سورة الإخلاص",
@@ -3880,7 +4267,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + حرف نفي",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "112:4 · سورة الإخلاص",
@@ -3890,7 +4278,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مجزوم؛ للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "112:4 · سورة الإخلاص",
@@ -3900,7 +4289,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "لام جر + ضمير متصل للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "112:4 · سورة الإخلاص",
@@ -3910,7 +4300,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم نكرة مذكر منصوب",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "112:4 · سورة الإخلاص",
@@ -3920,7 +4311,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم نكرة مذكر مرفوع",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "113:1 · سورة الفلق",
@@ -3930,7 +4322,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل أمر؛ للمخاطب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "113:1 · سورة الفلق",
@@ -3940,7 +4333,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ للمتكلم المفرد",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=1",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "113:1 · سورة الفلق",
@@ -3950,7 +4344,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "باء الجر + اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "113:1 · سورة الفلق",
@@ -3960,7 +4355,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم معرف؛ مجرور",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "113:2 · سورة الفلق",
@@ -3970,7 +4366,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "113:2 · سورة الفلق",
@@ -3980,7 +4377,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "113:2 · سورة الفلق",
@@ -3990,7 +4388,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "113:2 · سورة الفلق",
@@ -4000,7 +4399,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ معلوم؛ للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "113:3 · سورة الفلق",
@@ -4010,7 +4410,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + حرف جر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "113:3 · سورة الفلق",
@@ -4020,7 +4421,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "113:3 · سورة الفلق",
@@ -4030,7 +4432,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم نكرة مذكر مجرور",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "113:3 · سورة الفلق",
@@ -4040,7 +4443,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "113:3 · سورة الفلق",
@@ -4050,7 +4454,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ معلوم؛ للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "113:4 · سورة الفلق",
@@ -4060,7 +4465,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + حرف جر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "113:4 · سورة الفلق",
@@ -4070,7 +4476,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "113:4 · سورة الفلق",
@@ -4080,7 +4487,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم فاعل مؤنث جمع؛ معرف ومجرور",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "113:4 · سورة الفلق",
@@ -4090,7 +4498,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "113:4 · سورة الفلق",
@@ -4100,7 +4509,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم جمع معرف؛ مجرور",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "113:5 · سورة الفلق",
@@ -4110,7 +4520,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + حرف جر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "113:5 · سورة الفلق",
@@ -4120,7 +4531,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "113:5 · سورة الفلق",
@@ -4130,7 +4542,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم فاعل نكرة مذكر مجرور",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "113:5 · سورة الفلق",
@@ -4140,7 +4553,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "ظرف زمان",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "113:5 · سورة الفلق",
@@ -4150,7 +4564,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل ماضٍ؛ معلوم؛ للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=113&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "114:1 · سورة الناس",
@@ -4160,7 +4575,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل أمر؛ للمخاطب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "114:1 · سورة الناس",
@@ -4170,7 +4586,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ للمتكلم المفرد",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "114:1 · سورة الناس",
@@ -4180,7 +4597,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "باء الجر + اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "114:1 · سورة الناس",
@@ -4190,7 +4608,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم معرف؛ مجرور بالإضافة",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=1",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "114:2 · سورة الناس",
@@ -4200,7 +4619,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "114:2 · سورة الناس",
@@ -4210,7 +4630,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم معرف؛ مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=2",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "114:3 · سورة الناس",
@@ -4220,7 +4641,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "114:3 · سورة الناس",
@@ -4230,7 +4652,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم معرف؛ مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=3",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "114:4 · سورة الناس",
@@ -4240,7 +4663,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "114:4 · سورة الناس",
@@ -4250,7 +4674,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم مجرور",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=4",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "114:4 · سورة الناس",
@@ -4260,7 +4685,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم معرف؛ مجرور",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=4",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "114:4 · سورة الناس",
@@ -4270,7 +4696,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "صيغة مبالغة؛ اسم معرف ومجرور",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=4",
-        bank = QuranWordStudyBank.PRIMARY
+        bank = QuranWordStudyBank.PRIMARY,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "114:5 · سورة الناس",
@@ -4280,7 +4707,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم موصول للمفرد المذكر",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "114:5 · سورة الناس",
@@ -4290,7 +4718,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "فعل مضارع مرفوع؛ معلوم؛ للغائب المفرد المذكر",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "114:5 · سورة الناس",
@@ -4300,7 +4729,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     ),
     QuranWordStudyEntry(
         reference = "114:5 · سورة الناس",
@@ -4310,7 +4740,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "جمع تكسير؛ مجرور؛ مضاف",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 4
     ),
     QuranWordStudyEntry(
         reference = "114:5 · سورة الناس",
@@ -4320,7 +4751,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم معرف؛ مضاف إليه مجرور",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=5",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 5
     ),
     QuranWordStudyEntry(
         reference = "114:6 · سورة الناس",
@@ -4330,7 +4762,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "حرف جر؛ حُرِّكت النون بالكسر للتخلص من التقاء الساكنين",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 1
     ),
     QuranWordStudyEntry(
         reference = "114:6 · سورة الناس",
@@ -4340,7 +4773,8 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "اسم جمع معرف؛ مجرور",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 2
     ),
     QuranWordStudyEntry(
         reference = "114:6 · سورة الناس",
@@ -4350,6 +4784,7 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + اسم معرف مجرور معطوف",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=6",
-        bank = QuranWordStudyBank.EXPANDED
+        bank = QuranWordStudyBank.EXPANDED,
+        tokenOrder = 3
     )
 )
