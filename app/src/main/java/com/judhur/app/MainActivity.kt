@@ -791,6 +791,10 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                     Spacer(Modifier.height(14.dp))
                     Text(item.answer, color = Ink, fontSize = 23.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(6.dp))
+                    if (studySource == "Quran" && quranStudyMode == "Word study" && item.kind.startsWith("QURAN WORD")) {
+                        Text("SOURCE & SCOPE", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                        Spacer(Modifier.height(4.dp))
+                    }
                     Text(item.detail, color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center)
                     val linkedRoot = if (studySource == "Quran" && quranStudyMode == "Word study" && item.kind == "ROOT") {
                         roots.firstOrNull { it.letters == item.answer }
