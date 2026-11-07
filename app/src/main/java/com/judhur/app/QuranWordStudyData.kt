@@ -1,7 +1,7 @@
 package com.judhur.app
 
 /**
- * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, 114:1–6, 108:1–3, 103:1–3, and selected words from 111:1–2.
+ * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, 114:1–6, 108:1–3, 103:1–3, and selected words from 111:1–3.
  *
  * Word-level grammar and root assignments checked against the Quranic Arabic
  * Corpus (https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1) and its
@@ -887,6 +887,36 @@ internal val starterQuranWordStudy = listOf(
         gloss = "He earned",
         root = "كسب",
         grammar = "فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو؛ والجملة صلة الموصول"
+    )
+
+    ,
+    QuranWordStudyEntry(
+        reference = "111:3 · سورة المسد",
+        arabic = "سَيَصْلَىٰ",
+        gloss = "He will burn / be burnt",
+        root = "صلي",
+        grammar = "السين للاستقبال؛ فعل مضارع مرفوع؛ والفاعل ضمير مستتر تقديره هو"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:3 · سورة المسد",
+        arabic = "نَارًا",
+        gloss = "A Fire",
+        root = "نور",
+        grammar = "مفعول به منصوب؛ اسم مؤنث نكرة"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:3 · سورة المسد",
+        arabic = "ذَاتَ",
+        gloss = "Possessing / having",
+        root = null,
+        grammar = "نعت منصوب لـ نارًا؛ وهو مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:3 · سورة المسد",
+        arabic = "لَهَبٍ",
+        gloss = "Flame",
+        root = "لهب",
+        grammar = "مضاف إليه مجرور"
     )
 
 )
