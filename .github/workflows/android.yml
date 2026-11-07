@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Validate Qur'an word-study batch example
+        run: python3 tools/quran_batch/validate_batch.py tools/quran_batch/examples/al-masad-111-3.csv
       - name: Set up Java
         uses: actions/setup-java@v4
         with:

@@ -16,7 +16,7 @@ Judhur is a native Android study app for exploring Arabic roots, word patterns (
 - Vocabulary, root, and pattern recall practice with selectable root groups
 - Persistent study totals and per-prompt spaced review scheduling
 - Qur'an verse recall for سورة الفاتحة (1:1–7), سورة الإخلاص (112:1–4), سورة الفلق (113:1–5), سورة الناس (114:1–6), سورة الكوثر (108:1–3), سورة المسد (111:1–5), and سورة العصر (103:1–3)
-- Qur'an word-study cards for meanings, selected roots, and concise grammar notes across seven reviewed surahs, including selected words from Al-Masad (111:1)
+- Qur'an word-study cards for meanings, selected roots, and concise grammar notes across seven reviewed surahs, including selected words from Al-Masad (111:1–3)
 - Review queue for all selected cards or cards due for review
 
 ## Qur'anic data and scope
@@ -24,6 +24,18 @@ Judhur is a native Android study app for exploring Arabic roots, word patterns (
 The Qur'anic Arabic is checked against Quran.com. Word-level root and grammar notes for Al-Fatiha, Al-Ikhlas, and selected Al-Falaq entries are manually curated with reference to the Quranic Arabic Corpus; An-Nas entries are concise manually curated study notes. The Corpus states that it is available under the GNU General Public License; its licensing and attribution terms apply to Corpus material used from it. This project does not claim that every app component or every manually authored entry is licensed under the same terms.
 
 Short glosses are study aids, not a full translation or tafsir. Null root fields mean no triliteral root is assigned for that token in this starter set. Entries are intentionally limited to reviewed passages; unreviewed verses do not generate cards.
+
+## Batch workflow for Qur'anic word study
+
+New word-study passages are being moved toward a batch workflow rather than one Kotlin edit per verse. Start with the CSV schema in `tools/quran_batch/template.csv`; each row represents one token, and all rows for a verse repeat the same verse reference and verse text. Include token order, an app-authored gloss, an optional three-letter root, concise Arabic grammar, source name and URL, and a `reviewed` status.
+
+Before a batch is accepted, run:
+
+```bash
+python3 tools/quran_batch/validate_batch.py path/to/your-batch.csv
+```
+
+The validator checks required fields, references, token ordering, duplicate tokens, consistent verse text, root-field shape, HTTPS provenance, and review status. GitHub Actions runs it against the checked-in Al-Masad 111:3 example on every build. **This is a structural check only**: it does not verify Qur'anic orthography, roots, glosses, or i'rab. Those remain subject to careful source checking and scholarly review. The next engineering step is to make validated CSV batches generate the app's Kotlin data automatically, so additions no longer require editing the large hand-maintained list.
 
 ## Important scope notes
 
@@ -35,12 +47,12 @@ Open this repository in Android Studio (current stable version recommended) and 
 
 ## Next steps
 
-1. Continue expanding the reviewed Qur'anic passage bank one passage at a time.
-2. Add source/provenance metadata to lexical entries.
-3. Expand the root dictionary using appropriately licensed sources.
-4. Improve morphology coverage for weak, hamzated, and doubled roots.
-5. Verify the app on a physical Android device and refine the study workflow.
-
+1. Convert reviewed Qur'anic word-study data to the batch source and generated Kotlin workflow.
+2. Expand the reviewed verse bank in efficient, checked batches.
+3. Add source/provenance metadata to lexical entries.
+4. Expand the root dictionary using appropriately licensed sources.
+5. Improve morphology coverage for weak, hamzated, and doubled roots.
+6. Verify the app on a physical Android device and refine the study workflow.
 
 ### Hamza study scope
 - Initial hamza: curated Form I examples for أخذ and أكل, including خُذْ and كُلْ.
