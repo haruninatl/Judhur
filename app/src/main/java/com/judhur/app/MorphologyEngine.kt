@@ -212,6 +212,50 @@ internal object MorphologyEngine {
         }
     }
 
+    /**
+     * A narrow positional comparison: medial hamza in سأل and final hamza in قرأ.
+     * The examples illustrate radical position and changing written hamza seats,
+     * not a complete orthographic rule engine.
+     */
+    fun curatedHamzaPositionExamples(root: String): List<CuratedRootExample> {
+        val analysis = analyzeRoot(root)
+        if (!analysis.isTriliteral || !analysis.hasHamza) return emptyList()
+        return when (analysis.root) {
+            "سأل" -> listOf(
+                CuratedRootExample("سَأَلَ", "Past · medial hamza", "He asked"),
+                CuratedRootExample("يَسْأَلُ", "Present · medial hamza", "He asks"),
+                CuratedRootExample("اِسْأَلْ", "Imperative · medial hamza", "Ask!"),
+                CuratedRootExample("سُؤَالٌ", "Verbal noun · medial hamza", "A question")
+            )
+            "قرأ" -> listOf(
+                CuratedRootExample("قَرَأَ", "Past · final hamza", "He read / recited"),
+                CuratedRootExample("يَقْرَأُ", "Present · final hamza", "He reads / recites"),
+                CuratedRootExample("اِقْرَأْ", "Imperative · final hamza", "Read / recite!"),
+                CuratedRootExample("قِرَاءَةٌ", "Verbal noun · final hamza", "Reading / recitation")
+            )
+            else -> emptyList()
+        }
+    }
+
+    /** Resolves the reviewed initial, medial, or final hamza study entries. */
+    fun curatedHamzaRootForSearch(query: String): String? {
+        val normalized = normalizeArabic(query)
+        if (normalized.isBlank()) return null
+        return listOf("أخذ", "أكل", "سأل", "قرأ").firstOrNull { root ->
+            normalizeArabic(root) == normalized ||
+                curatedHamzatedExamples(root).any { normalizeArabic(it.form) == normalized } ||
+                curatedHamzaPositionExamples(root).any { normalizeArabic(it.form) == normalized }
+        }
+    }
+
+    /** Distinguishes a hamza radical's position from the written seat of hamza. */
+    fun hamzaPositionExplanation(root: String): String? {
+        val examples = curatedHamzaPositionExamples(root)
+        if (examples.isEmpty()) return null
+        val position = if (analyzeRoot(root).root == "سأل") "middle radical (مهموز العين)" else "final radical (مهموز اللام)"
+        return "Here hamza is the $position. Notice that its written seat can change with the surrounding vowels: سَأَلَ → سُؤَالٌ, while قَرَأَ → قِرَاءَةٌ. Radical position and spelling seat are related but are not the same classification."
+    }
+
     /** Resolves supported hamzated roots from either a root or one of its reviewed forms. */
     fun curatedHamzatedRootForSearch(query: String): String? {
         val normalized = normalizeArabic(query)
