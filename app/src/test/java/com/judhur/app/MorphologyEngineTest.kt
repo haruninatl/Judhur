@@ -170,8 +170,8 @@ class MorphologyEngineTest {
     fun quranVerseBankGroupsAllReviewedVersesBySurahWithoutLoss() {
         val groups = quranVersesGroupedBySurah()
 
-        assertEquals(5, groups.size)
-        assertEquals(listOf(4, 5, 6, 3, 3), groups.map { it.size })
+        assertEquals(6, groups.size)
+        assertEquals(listOf(7, 4, 5, 6, 3, 3), groups.map { it.size })
         assertEquals(
             starterQuranVerses.map { it.reference }.toSet(),
             groups.flatten().map { it.reference }.toSet()
