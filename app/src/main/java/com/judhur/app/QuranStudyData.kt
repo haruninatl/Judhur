@@ -3,7 +3,7 @@ package com.judhur.app
 /**
  * Small, reviewed Qur'an passage starter set.
  * Arabic text for Al-Fatiha (1:1-7), Al-Ikhlas (112:1-4), Al-Falaq (113:1-5),
- * An-Nas (114:1-6), Al-Kawthar (108:1-3), and Al-'Asr (103:1-3).
+ * An-Nas (114:1-6), Al-Kawthar (108:1-3), Al-Masad (111:1-5), and Al-'Asr (103:1-3).
  * Al-Fatiha follows the seven-verse numbering used by this app, with the basmala as 1:1.
  *
  * This screen is for verse recall only; no translation or lexical analysis is
@@ -40,6 +40,11 @@ internal val starterQuranVerses = listOf(
     QuranVerse("108:1 · سورة الكوثر", "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ"),
     QuranVerse("108:2 · سورة الكوثر", "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ"),
     QuranVerse("108:3 · سورة الكوثر", "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ"),
+    QuranVerse("111:1 · سورة المسد", "تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ"),
+    QuranVerse("111:2 · سورة المسد", "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ"),
+    QuranVerse("111:3 · سورة المسد", "سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ"),
+    QuranVerse("111:4 · سورة المسد", "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ"),
+    QuranVerse("111:5 · سورة المسد", "فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ"),
     QuranVerse("103:1 · سورة العصر", "وَٱلْعَصْرِ"),
     QuranVerse("103:2 · سورة العصر", "إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ"),
     QuranVerse("103:3 · سورة العصر", "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ")
