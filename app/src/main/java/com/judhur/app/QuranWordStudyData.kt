@@ -566,7 +566,7 @@ internal val starterQuranWordStudy = listOf(
         arabic = "ٱلصَّـٰلِحَـٰتِ",
         gloss = "Righteous deeds",
         root = "صلح",
-        grammar = "جمع مؤنث سالم؛ منصوب معطوف على مفعول به محذوف التقدير الأعمال"
+        grammar = "مفعول به منصوب؛ وعلامة نصبه الكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم"
     ),
     QuranWordStudyEntry(
         reference = "103:3 · سورة العصر",
