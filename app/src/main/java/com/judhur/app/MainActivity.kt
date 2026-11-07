@@ -768,6 +768,28 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             OutlinedButton(onClick = { selectedVerseReferences = starterQuranVerses.map { it.reference }.toSet() }, modifier = Modifier.weight(1f)) { Text("Select all") }
             OutlinedButton(onClick = { selectedVerseReferences = emptySet() }, modifier = Modifier.weight(1f)) { Text("Clear selection") }
         }
+        if (quranStudyMode == "Word study") {
+            val selectedBank = when (quranWordBank) {
+                "Expanded" -> QuranWordStudyBank.EXPANDED
+                "All" -> QuranWordStudyBank.ALL
+                else -> QuranWordStudyBank.PRIMARY
+            }
+            val coveredReferences = starterQuranWordStudy
+                .asSequence()
+                .filter { selectedBank == QuranWordStudyBank.ALL || it.bank == selectedBank }
+                .map { it.reference }
+                .distinct()
+                .toSet()
+            Spacer(Modifier.height(6.dp))
+            OutlinedButton(
+                onClick = { selectedVerseReferences = selectedVerseReferences + coveredReferences },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = coveredReferences.any { it !in selectedVerseReferences }
+            ) {
+                Text("Add covered word-study verses · ${coveredReferences.size}")
+            }
+            Text("Adds verses covered by the chosen word bank without removing your existing selections.", color = Muted, fontSize = 12.sp)
+        }
         Spacer(Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             OutlinedButton(
