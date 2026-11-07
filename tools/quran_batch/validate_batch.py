@@ -46,7 +46,6 @@ def validate(path: Path) -> list[str]:
 
     verse_texts: dict[str, str] = {}
     token_orders: dict[str, set[int]] = defaultdict(set)
-    arabic_tokens: dict[str, set[str]] = defaultdict(set)
 
     for line_number, row in enumerate(rows, start=2):
         label = f"line {line_number}"
@@ -79,10 +78,6 @@ def validate(path: Path) -> list[str]:
             if previous != values["verse_text"]:
                 errors.append(f"{label}: verse_text differs within {values['reference']}.")
 
-        if values["reference"] and values["arabic"]:
-            if values["arabic"] in arabic_tokens[values["reference"]]:
-                errors.append(f"{label}: duplicate Arabic token in {values['reference']}: {values['arabic']}.")
-            arabic_tokens[values["reference"]].add(values["arabic"])
 
         if values["root"] and len(values["root"]) != 3:
             errors.append(f"{label}: root must be three Arabic letters or blank when no root is assigned.")

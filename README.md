@@ -37,7 +37,7 @@ Before a batch is accepted, run:
 python3 tools/quran_batch/validate_batch.py path/to/your-batch.csv
 ```
 
-The validator checks required fields, references, token ordering, duplicate tokens, consistent verse text, root-field shape, HTTPS provenance, and review status. GitHub Actions runs it against the checked-in Al-Masad 111:3 example on every build. **This is a structural check only**: it does not verify Qur'anic orthography, roots, glosses, or i'rab. Those remain subject to careful source checking and scholarly review. The next engineering step is to make validated CSV batches generate the app's Kotlin data automatically, so additions no longer require editing the large hand-maintained list.
+The validator checks required fields, references, token ordering, duplicate tokens, consistent verse text, root-field shape, HTTPS provenance, and review status. GitHub Actions validates each batch during generation on every build. **This is a structural check only**: it does not verify Qur'anic orthography, roots, glosses, or i'rab. Those remain subject to careful source checking and scholarly review. The generator now produces the Kotlin entries automatically. Existing legacy entries remain manually curated until they are migrated in reviewed batches.
 
 ## Important scope notes
 
@@ -49,7 +49,7 @@ Open this repository in Android Studio (current stable version recommended) and 
 
 ## Next steps
 
-1. Convert reviewed Qur'anic word-study data to the batch source and generated Kotlin workflow.
+1. Migrate remaining manually curated Qur'anic word-study entries into reviewed CSV batches.
 2. Expand the reviewed verse bank in efficient, checked batches.
 3. Add source/provenance metadata to lexical entries.
 4. Expand the root dictionary using appropriately licensed sources.

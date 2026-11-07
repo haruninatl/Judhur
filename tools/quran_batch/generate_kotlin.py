@@ -34,9 +34,9 @@ def read_rows(paths: list[Path]) -> list[dict[str, str]]:
     ))
     seen: set[tuple[str, str]] = set()
     for row in rows:
-        key = (row["reference"], row["arabic"])
+        key = (row["reference"], row["token_order"])
         if key in seen:
-            raise ValueError(f"Duplicate token across batch files: {key}")
+            raise ValueError(f"Duplicate token_order across batch files: {key}")
         seen.add(key)
     return rows
 

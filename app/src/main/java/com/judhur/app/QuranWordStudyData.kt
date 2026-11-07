@@ -892,9 +892,6 @@ internal val starterQuranWordStudy = listOf(
         root = "كسب",
         grammar = "فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو؛ والجملة صلة الموصول"
     )
-
-    ,
-
 ) + generatedQuranWordStudy
 
 /**
