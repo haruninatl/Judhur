@@ -41,6 +41,24 @@ class QuranWordStudyProvenanceTest {
     }
 
     @Test
+    fun everyCuratedEntryProducesCardsWithItsExactRootAssignment() {
+        val prompts = buildQuranWordStudyPrompts(starterQuranWordStudy.map { it.reference }.toSet())
+
+        starterQuranWordStudy.forEach { entry ->
+            val question = "${entry.reference} · ${entry.arabic}"
+            val cards = prompts.filter { it.question == question }
+            val expectedKinds = if (entry.root == null) {
+                setOf("QUR'AN WORD MEANING", "QUR'AN WORD GRAMMAR")
+            } else {
+                setOf("QUR'AN WORD MEANING", "QUR'AN WORD ROOT", "QUR'AN WORD GRAMMAR")
+            }
+
+            assertEquals(expectedKinds, cards.map { it.kind }.toSet())
+            assertTrue(cards.all { it.rootLetters == entry.root })
+        }
+    }
+
+    @Test
     fun unassignedWordStudyTokenDoesNotReceiveAnInferredRoot() {
         val entry = starterQuranWordStudy.first { it.root == null }
         val prompts = buildQuranWordStudyPrompts(setOf(entry.reference))
