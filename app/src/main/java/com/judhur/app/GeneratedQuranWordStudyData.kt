@@ -3583,5 +3583,185 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + اسم معرف مجرور معطوف",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=6"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:1 · سورة العلق",
+        arabic = "ٱقْرَأْ",
+        gloss = "Read",
+        root = "قرأ",
+        grammar = "فعل أمر للمفرد المذكر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:1 · سورة العلق",
+        arabic = "بِٱسْمِ",
+        gloss = "In the name",
+        root = null,
+        grammar = "الباء حرف جر؛ اسم مجرور وهو مضاف",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:1 · سورة العلق",
+        arabic = "رَبِّكَ",
+        gloss = "Your Lord",
+        root = "ربب",
+        grammar = "مضاف إليه مجرور؛ والكاف ضمير في محل جر بالإضافة",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:1 · سورة العلق",
+        arabic = "ٱلَّذِى",
+        gloss = "Who",
+        root = null,
+        grammar = "اسم موصول في محل جر نعت لربك",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:1 · سورة العلق",
+        arabic = "خَلَقَ",
+        gloss = "Created",
+        root = "خلق",
+        grammar = "فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=1"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:2 · سورة العلق",
+        arabic = "خَلَقَ",
+        gloss = "Created",
+        root = "خلق",
+        grammar = "فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:2 · سورة العلق",
+        arabic = "ٱلْإِنسَـٰنَ",
+        gloss = "Humankind",
+        root = "أنس",
+        grammar = "مفعول به منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:2 · سورة العلق",
+        arabic = "مِنْ",
+        gloss = "From",
+        root = null,
+        grammar = "حرف جر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:2 · سورة العلق",
+        arabic = "عَلَقٍ",
+        gloss = "A clinging substance",
+        root = "علق",
+        grammar = "اسم مجرور بمن",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=2"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:3 · سورة العلق",
+        arabic = "ٱقْرَأْ",
+        gloss = "Read",
+        root = "قرأ",
+        grammar = "فعل أمر للمفرد المذكر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:3 · سورة العلق",
+        arabic = "وَرَبُّكَ",
+        gloss = "And your Lord",
+        root = "ربب",
+        grammar = "الواو استئنافية؛ رب مبتدأ مرفوع وهو مضاف والكاف مضاف إليه",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:3 · سورة العلق",
+        arabic = "ٱلْأَكْرَمُ",
+        gloss = "The Most Generous",
+        root = "كرم",
+        grammar = "نعت مرفوع لربك",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=3"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:4 · سورة العلق",
+        arabic = "ٱلَّذِى",
+        gloss = "Who",
+        root = null,
+        grammar = "اسم موصول",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:4 · سورة العلق",
+        arabic = "عَلَّمَ",
+        gloss = "Taught",
+        root = "علم",
+        grammar = "فعل ماضٍ من صيغة فعّل؛ والفاعل ضمير مستتر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:4 · سورة العلق",
+        arabic = "بِٱلْقَلَمِ",
+        gloss = "By the pen",
+        root = "قلم",
+        grammar = "جار ومجرور",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=4"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:5 · سورة العلق",
+        arabic = "عَلَّمَ",
+        gloss = "Taught",
+        root = "علم",
+        grammar = "فعل ماضٍ من صيغة فعّل؛ والفاعل ضمير مستتر",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:5 · سورة العلق",
+        arabic = "ٱلْإِنسَـٰنَ",
+        gloss = "Humankind",
+        root = "أنس",
+        grammar = "مفعول به أول منصوب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:5 · سورة العلق",
+        arabic = "مَا",
+        gloss = "What",
+        root = null,
+        grammar = "اسم موصول في محل نصب مفعول به ثانٍ",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:5 · سورة العلق",
+        arabic = "لَمْ",
+        gloss = "Not",
+        root = null,
+        grammar = "حرف نفي وجزم وقلب",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5"
+    ),
+    QuranWordStudyEntry(
+        reference = "96:5 · سورة العلق",
+        arabic = "يَعْلَمْ",
+        gloss = "He knows",
+        root = "علم",
+        grammar = "فعل مضارع مجزوم بلم",
+        sourceName = "Quranic Arabic Corpus; verse text checked against Quran.com",
+        sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=96&verse=5"
     )
 )
