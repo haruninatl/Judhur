@@ -3313,6 +3313,5 @@ internal val generatedQuranWordStudy = listOf(
         grammar = "واو عطف + اسم معرف مجرور معطوف",
         sourceName = "Quranic Arabic Corpus (manual study notes cross-checked)",
         sourceUrl = "https://corpus.quran.com/wordbyword.jsp?chapter=114&verse=6"
-    ),
-
+    )
 )
