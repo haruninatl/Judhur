@@ -582,14 +582,20 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     var lifetimeRemembered by remember { mutableIntStateOf(progressPrefs.getInt("lifetime_remembered", 0)) }
     val allPrompts = remember { buildStudyPrompts() }
     val savedSession = remember { loadPracticeSession(progressPrefs) }
-    var sessionSize by remember { mutableIntStateOf(10) }
-    var promptMode by remember { mutableStateOf("Mixed") }
-    var studySource by remember { mutableStateOf(savedSession?.studySource ?: "Word bank") }
-    var quranStudyMode by remember { mutableStateOf(savedSession?.quranStudyMode ?: "Verse recall") }
-    var quranWordFocus by remember { mutableStateOf("Mixed") }
-    var selectedVerseReferences by remember { mutableStateOf(starterQuranVerses.map { it.reference }.toSet()) }
-    var dueOnly by remember { mutableStateOf(false) }
-    var selectedRootLetters by remember { mutableStateOf(roots.map { it.letters }.toSet()) }
+    var sessionSize by remember {
+        mutableIntStateOf(progressPrefs.getInt("setting_session_size", 10).let { if (it in listOf(10, 20, 30)) it else 10 })
+    }
+    var promptMode by remember { mutableStateOf(progressPrefs.getString("setting_prompt_mode", "Mixed") ?: "Mixed") }
+    var studySource by remember { mutableStateOf(savedSession?.studySource ?: progressPrefs.getString("setting_study_source", "Word bank") ?: "Word bank") }
+    var quranStudyMode by remember { mutableStateOf(savedSession?.quranStudyMode ?: progressPrefs.getString("setting_quran_mode", "Verse recall") ?: "Verse recall") }
+    var quranWordFocus by remember { mutableStateOf(progressPrefs.getString("setting_quran_focus", "Mixed") ?: "Mixed") }
+    var selectedVerseReferences by remember {
+        mutableStateOf(progressPrefs.getStringSet("setting_verse_refs", null)?.toSet() ?: starterQuranVerses.map { it.reference }.toSet())
+    }
+    var dueOnly by remember { mutableStateOf(progressPrefs.getBoolean("setting_due_only", false)) }
+    var selectedRootLetters by remember {
+        mutableStateOf(progressPrefs.getStringSet("setting_root_letters", null)?.toSet() ?: roots.map { it.letters }.toSet())
+    }
     var session by remember { mutableStateOf(savedSession?.prompts ?: allPrompts.shuffled().take(sessionSize)) }
     var index by remember { mutableIntStateOf(savedSession?.index ?: 0) }
     var revealed by remember { mutableStateOf(savedSession?.revealed ?: false) }
@@ -602,6 +608,16 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             progressPrefs, session, index, revealed, knownCount, missedCount,
             missedPrompts, studySource, quranStudyMode
         )
+        progressPrefs.edit()
+            .putInt("setting_session_size", sessionSize)
+            .putString("setting_prompt_mode", promptMode)
+            .putString("setting_study_source", studySource)
+            .putString("setting_quran_mode", quranStudyMode)
+            .putString("setting_quran_focus", quranWordFocus)
+            .putStringSet("setting_verse_refs", selectedVerseReferences.toSet())
+            .putBoolean("setting_due_only", dueOnly)
+            .putStringSet("setting_root_letters", selectedRootLetters.toSet())
+            .apply()
     }
 
     Text("MEMORIZATION", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
