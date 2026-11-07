@@ -3,7 +3,7 @@ package com.judhur.app
 /**
  * Small, reviewed Qur'an passage starter set.
  * Arabic text for Al-Ikhlas (112:1-4), Al-Falaq (113:1-5), An-Nas (114:1-6),
- * and Al-Kawthar (108:1-3), checked against Quran.com.
+ * Al-Kawthar (108:1-3), and Al-'Asr (103:1-3), checked against Quran.com.
  *
  * This screen is for verse recall only; no translation or lexical analysis is
  * inferred here. Add further passages only after checking the text and references.
@@ -31,7 +31,10 @@ internal val starterQuranVerses = listOf(
     QuranVerse("114:6 · سورة الناس", "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ"),
     QuranVerse("108:1 · سورة الكوثر", "إِنَّآ أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ"),
     QuranVerse("108:2 · سورة الكوثر", "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ"),
-    QuranVerse("108:3 · سورة الكوثر", "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ")
+    QuranVerse("108:3 · سورة الكوثر", "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ"),
+    QuranVerse("103:1 · سورة العصر", "وَٱلْعَصْرِ"),
+    QuranVerse("103:2 · سورة العصر", "إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ"),
+    QuranVerse("103:3 · سورة العصر", "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ")
 )
 
 internal fun buildQuranStudyPrompts(selectedReferences: Set<String>): List<StudyPrompt> =

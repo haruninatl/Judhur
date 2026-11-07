@@ -1,7 +1,7 @@
 package com.judhur.app
 
 /**
- * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, 114:1–6, and 108:1–3.
+ * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, 114:1–6, 108:1–3, and 103:1–3.
  *
  * Word-level grammar and root assignments checked against the Quranic Arabic
  * Corpus (https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1) and its
@@ -497,6 +497,105 @@ internal val starterQuranWordStudy = listOf(
         grammar = "خبر إنَّ مرفوع"
     )
 )
+
+    QuranWordStudyEntry(
+        reference = "103:1 · سورة العصر",
+        arabic = "وَٱلْعَصْرِ",
+        gloss = "By time",
+        root = "عصر",
+        grammar = "واو القسم + اسم مجرور بواو القسم"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:2 · سورة العصر",
+        arabic = "إِنَّ",
+        gloss = "Indeed",
+        root = null,
+        grammar = "حرف توكيد ونصب"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:2 · سورة العصر",
+        arabic = "ٱلْإِنسَـٰنَ",
+        gloss = "The human being",
+        root = "أنس",
+        grammar = "اسم إنَّ منصوب"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:2 · سورة العصر",
+        arabic = "لَفِى",
+        gloss = "Surely in",
+        root = null,
+        grammar = "لام التوكيد المزحلقة + حرف الجر في"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:2 · سورة العصر",
+        arabic = "خُسْرٍ",
+        gloss = "Loss",
+        root = "خسر",
+        grammar = "اسم مجرور بفي؛ نكرة"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:3 · سورة العصر",
+        arabic = "إِلَّا",
+        gloss = "Except",
+        root = null,
+        grammar = "أداة استثناء"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:3 · سورة العصر",
+        arabic = "ٱلَّذِينَ",
+        gloss = "Those who",
+        root = null,
+        grammar = "اسم موصول لجمع المذكر"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:3 · سورة العصر",
+        arabic = "ءَامَنُوا۟",
+        gloss = "They believed",
+        root = "أمن",
+        grammar = "فعل ماضٍ؛ مزيد بالهمزة؛ واو الجماعة فاعل"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:3 · سورة العصر",
+        arabic = "وَعَمِلُوا۟",
+        gloss = "And they did",
+        root = "عمل",
+        grammar = "الواو للعطف؛ فعل ماضٍ؛ واو الجماعة فاعل"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:3 · سورة العصر",
+        arabic = "ٱلصَّـٰلِحَـٰتِ",
+        gloss = "Righteous deeds",
+        root = "صلح",
+        grammar = "جمع مؤنث سالم؛ منصوب معطوف على مفعول به محذوف التقدير الأعمال"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:3 · سورة العصر",
+        arabic = "وَتَوَاصَوْا۟",
+        gloss = "And they urged one another",
+        root = "وصي",
+        grammar = "الواو للعطف؛ فعل ماضٍ على وزن تفاعل؛ واو الجماعة فاعل"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:3 · سورة العصر",
+        arabic = "بِٱلْحَقِّ",
+        gloss = "To the truth",
+        root = "حقق",
+        grammar = "الباء حرف جر؛ الحق اسم مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:3 · سورة العصر",
+        arabic = "وَتَوَاصَوْا۟",
+        gloss = "And they urged one another",
+        root = "وصي",
+        grammar = "الواو للعطف؛ فعل ماضٍ على وزن تفاعل؛ واو الجماعة فاعل"
+    ),
+    QuranWordStudyEntry(
+        reference = "103:3 · سورة العصر",
+        arabic = "بِٱلصَّبْرِ",
+        gloss = "To patience",
+        root = "صبر",
+        grammar = "الباء حرف جر؛ الصبر اسم مجرور"
+    )
 
 /**
  * Creates recall cards only for selected verses. Each card retains the verse

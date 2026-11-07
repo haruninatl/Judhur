@@ -191,7 +191,7 @@ class MorphologyEngineTest {
         assertEquals(10, buildQuranWordStudyPrompts(setOf("112:3 · سورة الإخلاص")).size)
         assertEquals(13, buildQuranWordStudyPrompts(setOf("112:4 · سورة الإخلاص")).size)
         assertEquals(38, buildQuranWordStudyPrompts(starterQuranVerses.filter { it.reference.startsWith("112:") }.map { it.reference }.toSet()).size)
-        assertEquals(182, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+        assertEquals(220, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
     }
 
     @Test
@@ -378,6 +378,37 @@ class MorphologyEngineTest {
         assertTrue(prompts.any { it.question.endsWith("فَصَلِّ") && it.kind == "QUR'AN WORD GRAMMAR" })
         assertTrue(prompts.any { it.question.endsWith("شَانِئَكَ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "شنأ" })
         assertTrue(prompts.any { it.question.endsWith("ٱلْأَبْتَرُ") && it.kind == "QUR'AN WORD MEANING" && it.answer == "The one cut off" })
+    }
+
+    @Test
+    fun alAsrVerseRecallContainsAllThreeReviewedVerses() {
+        val references = (1..3).map { "103:$it · سورة العصر" }.toSet()
+        val prompts = buildQuranStudyPrompts(references)
+
+        assertEquals(3, prompts.size)
+        assertEquals("وَٱلْعَصْرِ", prompts[0].answer)
+        assertEquals("إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ", prompts[1].answer)
+        assertEquals("إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ", prompts[2].answer)
+    }
+
+    @Test
+    fun alAsrWordStudyBuildsMeaningRootAndGrammarCards() {
+        val references = (1..3).map { "103:$it · سورة العصر" }.toSet()
+        val prompts = buildQuranWordStudyPrompts(references)
+
+        assertEquals(38, prompts.size)
+        assertEquals(14, prompts.count { it.kind == "QUR'AN WORD MEANING" })
+        assertEquals(14, prompts.count { it.kind == "QUR'AN WORD GRAMMAR" })
+        assertEquals(10, prompts.count { it.kind == "QUR'AN WORD ROOT" })
+        assertTrue(prompts.any { it.question.endsWith("ءَامَنُوا۟") && it.kind == "QUR'AN WORD ROOT" && it.answer == "أمن" })
+        assertTrue(prompts.any { it.question.endsWith("وَتَوَاصَوْا۟") && it.kind == "QUR'AN WORD ROOT" && it.answer == "وصي" })
+        assertTrue(prompts.any { it.question.endsWith("بِٱلصَّبْرِ") && it.kind == "QUR'AN WORD MEANING" && it.answer == "To patience" })
+    }
+
+    @Test
+    fun alAsrStudyDoesNotCreateCardsForUnreviewedVerses() {
+        assertTrue(buildQuranStudyPrompts(setOf("103:4 · سورة العصر")).isEmpty())
+        assertTrue(buildQuranWordStudyPrompts(setOf("103:4 · سورة العصر")).isEmpty())
     }
 
     @Test
