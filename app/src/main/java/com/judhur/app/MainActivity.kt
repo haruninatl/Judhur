@@ -600,6 +600,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
     var selectedVerseReferences by remember {
         mutableStateOf(progressPrefs.getStringSet("setting_verse_refs", null)?.toSet() ?: starterQuranVerses.map { it.reference }.toSet())
     }
+    var expandedSurahIds by remember { mutableStateOf(emptySet<String>()) }
     var dueOnly by remember { mutableStateOf(progressPrefs.getBoolean("setting_due_only", false)) }
     var selectedRootLetters by remember {
         mutableStateOf(progressPrefs.getStringSet("setting_root_letters", null)?.toSet() ?: roots.map { it.letters }.toSet())
@@ -769,13 +770,11 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                 else -> androidx.compose.ui.state.ToggleableState.Indeterminate
             }
             val surahName = surahVerses.first().reference.substringAfter("·").trim()
+            val surahId = surahVerses.first().reference.substringBefore(":")
+            val surahExpanded = surahId in expandedSurahIds
             Row(
                 Modifier.fillMaxWidth().clickable {
-                    selectedVerseReferences = if (surahSelectionState == androidx.compose.ui.state.ToggleableState.On) {
-                        selectedVerseReferences - surahReferences
-                    } else {
-                        selectedVerseReferences + surahReferences
-                    }
+                    expandedSurahIds = if (surahExpanded) expandedSurahIds - surahId else expandedSurahIds + surahId
                 }.padding(top = 10.dp, bottom = 3.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -791,11 +790,14 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                 )
                 Text(
                     "$surahName  ·  $selectedSurahVerseCount/${surahVerses.size} selected",
+                    modifier = Modifier.weight(1f),
                     color = DeepPurple,
                     fontWeight = FontWeight.Bold
                 )
+                Text(if (surahExpanded) "−" else "+", color = Purple, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.width(10.dp))
             }
-            surahVerses.forEach { verse ->
+            if (surahExpanded) surahVerses.forEach { verse ->
                 Row(
                     Modifier.fillMaxWidth().clickable {
                         selectedVerseReferences = if (verse.reference in selectedVerseReferences) {
