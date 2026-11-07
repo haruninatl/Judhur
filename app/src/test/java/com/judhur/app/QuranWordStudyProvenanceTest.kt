@@ -26,6 +26,31 @@ class QuranWordStudyProvenanceTest {
     }
 
     @Test
+    fun everyWordStudyCardCarriesItsExactCuratedRootWithoutTokenLookup() {
+        val reference = "111:3 · سورة المسد"
+        val entries = starterQuranWordStudy.filter { it.reference == reference }
+        val prompts = buildQuranWordStudyPrompts(setOf(reference))
+
+        entries.forEach { entry ->
+            val cards = prompts.filter { it.question == "${entry.reference} · ${entry.arabic}" }
+            assertTrue(cards.isNotEmpty())
+            assertTrue(cards.all { it.rootLetters == entry.root })
+        }
+        assertTrue(prompts.any { it.kind == "QUR'AN WORD MEANING" && it.rootLetters == "نور" })
+        assertTrue(prompts.any { it.kind == "QUR'AN WORD GRAMMAR" && it.rootLetters == "نور" })
+    }
+
+    @Test
+    fun unassignedWordStudyTokenDoesNotReceiveAnInferredRoot() {
+        val entry = starterQuranWordStudy.first { it.root == null }
+        val prompts = buildQuranWordStudyPrompts(setOf(entry.reference))
+            .filter { it.question == "${entry.reference} · ${entry.arabic}" }
+
+        assertTrue(prompts.isNotEmpty())
+        assertTrue(prompts.all { it.rootLetters == null })
+    }
+
+    @Test
     fun alMasadThirdVerseWordStudyHasReviewedTokensRootsAndProvenance() {
         val reference = "111:3 · سورة المسد"
         val entries = starterQuranWordStudy.filter { it.reference == reference }

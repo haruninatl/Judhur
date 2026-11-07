@@ -476,7 +476,8 @@ internal data class StudyPrompt(
     val kind: String,
     val question: String,
     val answer: String,
-    val detail: String
+    val detail: String,
+    val rootLetters: String? = null
 )
 
 private fun buildStudyPrompts(selectedRoots: List<Root> = roots): List<StudyPrompt> = selectedRoots.flatMap { root ->
@@ -492,7 +493,7 @@ private fun buildStudyPrompts(selectedRoots: List<Root> = roots): List<StudyProm
 internal fun studyPromptKey(prompt: StudyPrompt): String {
     // Include answer and detail so repeated words in different verses or contexts
     // keep independent review schedules.
-    val source = "${prompt.kind}|${prompt.question}|${prompt.answer}|${prompt.detail}"
+    val source = "${prompt.kind}|${prompt.question}|${prompt.answer}|${prompt.detail}|${prompt.rootLetters.orEmpty()}"
     val bytes = MessageDigest.getInstance("SHA-256").digest(source.toByteArray(Charsets.UTF_8))
     return bytes.joinToString("") { "%02x".format(it) }
 }
@@ -525,8 +526,9 @@ private fun loadPracticeSession(prefs: android.content.SharedPreferences): Saved
                 val question = value.optString("question")
                 val answer = value.optString("answer")
                 val detail = value.optString("detail")
+                val rootLetters = value.optString("rootLetters").takeIf { it.isNotBlank() }
                 if (kind.isBlank() || question.isBlank() || answer.isBlank()) null
-                else StudyPrompt(kind, question, answer, detail)
+                else StudyPrompt(kind, question, answer, detail, rootLetters)
             }
         }
         val prompts = readPrompts("prompts")
@@ -565,7 +567,8 @@ private fun savePracticeSession(
                 .put("kind", prompt.kind)
                 .put("question", prompt.question)
                 .put("answer", prompt.answer)
-                .put("detail", prompt.detail))
+                .put("detail", prompt.detail)
+                .put("rootLetters", prompt.rootLetters))
         }
     }
     val saved = org.json.JSONObject()
@@ -1023,15 +1026,9 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                     Text(item.detail, color = Muted, fontSize = 14.sp, textAlign = TextAlign.Center)
                     val linkedRoot = if (
                         studySource == "Quran" &&
-                        quranStudyMode == "Word study" &&
-                        item.kind.startsWith("QUR'AN WORD")
+                        quranStudyMode == "Word study"
                     ) {
-                        val rootLookup = if (item.kind == "QUR'AN WORD ROOT") {
-                            item.answer
-                        } else {
-                            item.question.substringAfter("·").trim()
-                        }
-                        findRootForSearch(rootLookup)
+                        item.rootLetters?.let(::findRootForSearch)
                     } else null
                     if (linkedRoot != null) {
                         Spacer(Modifier.height(10.dp))

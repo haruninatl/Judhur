@@ -66,7 +66,8 @@ internal fun buildQuranWordStudyPrompts(
                         kind = "QUR'AN WORD MEANING",
                         question = "${entry.reference} · ${entry.arabic}",
                         answer = entry.gloss,
-                        detail = "Word-by-word study gloss; compare it with the whole verse. ${entry.sourceNote}"
+                        detail = "Word-by-word study gloss; compare it with the whole verse. ${entry.sourceNote}",
+                        rootLetters = entry.root
                     )
                 )
                 if (entry.root != null) {
@@ -75,7 +76,8 @@ internal fun buildQuranWordStudyPrompts(
                             kind = "QUR'AN WORD ROOT",
                             question = "${entry.reference} · ${entry.arabic}",
                             answer = entry.root,
-                            detail = "Curated root assignment. ${entry.sourceNote}"
+                            detail = "Curated root assignment. ${entry.sourceNote}",
+                            rootLetters = entry.root
                         )
                     )
                 }
@@ -84,7 +86,8 @@ internal fun buildQuranWordStudyPrompts(
                         kind = "QUR'AN WORD GRAMMAR",
                         question = "${entry.reference} · ${entry.arabic}",
                         answer = entry.grammar,
-                        detail = "Concise morphology/grammar note; not a full i'rab analysis. ${entry.sourceNote}"
+                        detail = "Concise morphology/grammar note; not a full i'rab analysis. ${entry.sourceNote}",
+                        rootLetters = entry.root
                     )
                 )
             }
