@@ -1,7 +1,7 @@
 package com.judhur.app
 
 /**
- * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, 114:1–6, 108:1–3, and 103:1–3.
+ * Manually curated starter word-study set for Qur'an 112:1–4, 113:1–5, 114:1–6, 108:1–3, 103:1–3, and selected words from 111:1.
  *
  * Word-level grammar and root assignments checked against the Quranic Arabic
  * Corpus (https://corpus.quran.com/wordbyword.jsp?chapter=112&verse=1) and its
@@ -30,7 +30,7 @@ internal data class QuranWordStudyEntry(
                 "Root/grammar cross-check: Quranic Arabic Corpus. English gloss: app-authored study aid."
             "108", "103" ->
                 "Lexical/grammar note: manually curated. Verse text checked against Quran.com. English gloss: app-authored study aid."
-            "1" ->
+            "1", "111" ->
                 "Root/grammar cross-check: Quranic Arabic Corpus. English gloss: app-authored study aid."
             else -> "Source not yet recorded; entry requires review."
         }
@@ -807,6 +807,44 @@ internal val starterQuranWordStudy = listOf(
         root = "ضلل",
         grammar = "اسم فاعل جمع مذكر سالم؛ مجرور بالياء"
     )
+
+    ,
+    QuranWordStudyEntry(
+        reference = "111:1 · سورة المسد",
+        arabic = "تَبَّتْ",
+        gloss = "Perished",
+        root = "تبب",
+        grammar = "فعل ماضٍ؛ والتاء للتأنيث الساكنة"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:1 · سورة المسد",
+        arabic = "يَدَآ",
+        gloss = "The two hands",
+        root = null,
+        grammar = "اسم مثنى مؤنث مرفوع بالألف؛ وهو مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:1 · سورة المسد",
+        arabic = "أَبِى",
+        gloss = "Of Abu",
+        root = null,
+        grammar = "اسم مجرور بالياء؛ وهو مضاف"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:1 · سورة المسد",
+        arabic = "لَهَبٍۢ",
+        gloss = "Lahab",
+        root = null,
+        grammar = "مضاف إليه مجرور"
+    ),
+    QuranWordStudyEntry(
+        reference = "111:1 · سورة المسد",
+        arabic = "وَتَبَّ",
+        gloss = "And he perished",
+        root = "تبب",
+        grammar = "الواو عاطفة + فعل ماضٍ؛ والفاعل ضمير مستتر تقديره هو"
+    )
+
 )
 
 /**
