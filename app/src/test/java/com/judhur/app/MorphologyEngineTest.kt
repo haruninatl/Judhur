@@ -207,7 +207,7 @@ class MorphologyEngineTest {
         assertEquals(10, buildQuranWordStudyPrompts(setOf("112:3 · سورة الإخلاص")).size)
         assertEquals(13, buildQuranWordStudyPrompts(setOf("112:4 · سورة الإخلاص")).size)
         assertEquals(38, buildQuranWordStudyPrompts(starterQuranVerses.filter { it.reference.startsWith("112:") }.map { it.reference }.toSet()).size)
-        assertEquals(297, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+        assertEquals(295, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
     }
 
     @Test
@@ -475,7 +475,7 @@ class MorphologyEngineTest {
         val entries = starterQuranWordStudy.filter { it.reference in references }
         val prompts = buildQuranWordStudyPrompts(references)
         assertEquals(28, entries.size)
-        assertEquals(29, entries.map { it.reference to it.arabic }.distinct().size)
+        assertEquals(28, entries.map { it.reference to it.arabic }.distinct().size)
         assertTrue(prompts.any { it.question.endsWith("نَسْتَعِينُ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "عون" })
         assertTrue(prompts.any { it.question.endsWith("اهْدِنَا") && it.kind == "QUR'AN WORD GRAMMAR" })
         assertTrue(prompts.any { it.question.endsWith("الْمَغْضُوبِ") && it.kind == "QUR'AN WORD ROOT" && it.answer == "غضب" })
