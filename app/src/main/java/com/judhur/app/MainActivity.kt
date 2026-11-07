@@ -751,7 +751,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             Spacer(Modifier.height(8.dp))
         }
         Spacer(Modifier.height(10.dp))
-        Text("SELECT VERSES · SIX REVIEWED SURAHS", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+        Text("SELECT VERSES · 17 REVIEWED SURAHS", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
         Spacer(Modifier.height(4.dp))
         Text(if (quranStudyMode == "Verse recall") "Choose verses to recite from memory. The full verse is revealed on the review card." else "Choose verses to study word by word. Each card asks for a short gloss, a curated root where available, or a grammar note.", color = Muted, fontSize = 13.sp)
         Spacer(Modifier.height(8.dp))
@@ -821,7 +821,7 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text("Arabic text is kept separate from ordinary vocabulary examples. Verse recall now includes Al-Fatiha (1), Al-Ikhlas (112), Al-Falaq (113), An-Nas (114), Al-Kawthar (108), and Al-Asr (103).", color = Muted, fontSize = 12.sp)
+        Text("Arabic text is kept separate from word-study cards. The current recall bank contains selected passages from 17 surahs, from Al-Fātiḥah through Al-‘Alaq; selection is limited to the verses listed above.", color = Muted, fontSize = 12.sp)
     }
     Text("SESSION SIZE", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
     Spacer(Modifier.height(6.dp))
