@@ -780,13 +780,14 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
                 .map { it.reference }
                 .distinct()
                 .toSet()
+            val newCoveredVerseCount = coveredReferences.count { it !in selectedVerseReferences }
             Spacer(Modifier.height(6.dp))
             OutlinedButton(
                 onClick = { selectedVerseReferences = selectedVerseReferences + coveredReferences },
                 modifier = Modifier.fillMaxWidth(),
-                enabled = coveredReferences.any { it !in selectedVerseReferences }
+                enabled = newCoveredVerseCount > 0
             ) {
-                Text("Add covered word-study verses · ${coveredReferences.size}")
+                Text("Add covered word-study verses · $newCoveredVerseCount")
             }
             Text("Adds verses covered by the chosen word bank without removing your existing selections.", color = Muted, fontSize = 12.sp)
         }
