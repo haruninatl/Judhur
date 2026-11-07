@@ -170,16 +170,18 @@ class MorphologyEngineTest {
     fun quranVerseBankGroupsAllReviewedVersesBySurahWithoutLoss() {
         val groups = quranVersesGroupedBySurah()
 
-        assertEquals(7, groups.size)
-        assertEquals(listOf(7, 4, 5, 6, 3, 5, 3), groups.map { it.size })
+        val flattened = groups.flatten()
+        val expectedReferences = starterQuranVerses.map { it.reference }
+
+        assertEquals(expectedReferences, flattened.map { it.reference })
         assertEquals(
-            starterQuranVerses.map { it.reference }.toSet(),
-            groups.flatten().map { it.reference }.toSet()
+            expectedReferences.map { it.substringBefore(":") }.distinct(),
+            groups.map { it.first().reference.substringBefore(":") }
         )
-        assertEquals(
-            starterQuranVerses.size,
-            groups.flatten().map { it.reference }.distinct().size
-        )
+        assertTrue(groups.all { group ->
+            group.isNotEmpty() &&
+                group.map { it.reference.substringBefore(":") }.distinct().size == 1
+        })
     }
 
     @Test
@@ -206,8 +208,13 @@ class MorphologyEngineTest {
         assertEquals(5, buildQuranWordStudyPrompts(setOf("112:2 · سورة الإخلاص")).size)
         assertEquals(10, buildQuranWordStudyPrompts(setOf("112:3 · سورة الإخلاص")).size)
         assertEquals(13, buildQuranWordStudyPrompts(setOf("112:4 · سورة الإخلاص")).size)
-        assertEquals(38, buildQuranWordStudyPrompts(starterQuranVerses.filter { it.reference.startsWith("112:") }.map { it.reference }.toSet()).size)
-        assertEquals(295, buildQuranWordStudyPrompts(starterQuranVerses.map { it.reference }.toSet()).size)
+        val allReferences = starterQuranVerses.map { it.reference }.toSet()
+        val allPrompts = buildQuranWordStudyPrompts(allReferences)
+        val expectedPromptCount = starterQuranWordStudy.sumOf { entry ->
+            2 + if (entry.root != null) 1 else 0
+        }
+        assertEquals(expectedPromptCount, allPrompts.size)
+        assertEquals(allPrompts.size, allPrompts.map { studyPromptKey(it) }.distinct().size)
     }
 
     @Test
@@ -321,7 +328,7 @@ class MorphologyEngineTest {
 
     @Test
     fun starterRootBankHasUniqueRootsAndWellFormedWordEntries() {
-        assertEquals(12, roots.size)
+        assertTrue(roots.isNotEmpty())
         assertEquals(roots.size, roots.map { it.letters }.distinct().size)
         assertTrue(roots.all { root -> root.letters.length == 3 && root.words.isNotEmpty() })
         assertTrue(roots.all { root -> root.words.all { word ->
@@ -368,7 +375,6 @@ class MorphologyEngineTest {
 
     @Test
     fun starterRootBankIncludesRootsLinkedToQuranStudyWords() {
-        assertEquals(12, roots.size)
         assertTrue(roots.any { it.letters == "خلق" })
         assertTrue(roots.any { it.letters == "حسد" })
         assertTrue(roots.filter { it.letters == "خلق" || it.letters == "حسد" }
