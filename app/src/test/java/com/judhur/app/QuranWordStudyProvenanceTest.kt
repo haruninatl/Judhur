@@ -126,4 +126,15 @@ class QuranWordStudyProvenanceTest {
         assertTrue(expanded.any { it.question.startsWith("111:3") })
     }
 
+    @Test
+    fun everyPrimaryBankSelectorMatchesAtLeastOneGeneratedEntry() {
+        val unmatched = primaryQuranWordKeys.filter { (reference, root) ->
+            starterQuranWordStudy.none {
+                it.reference.substringBefore(" ·") == reference && it.root == root
+            }
+        }
+
+        assertTrue("Unmatched Primary selectors: $unmatched", unmatched.isEmpty())
+    }
+
 }

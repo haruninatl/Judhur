@@ -19,7 +19,7 @@ internal data class QuranWordStudyEntry(
 ) {
     /** Primary entries are a deliberately small curriculum; new entries default to expanded. */
     val bank: QuranWordStudyBank
-        get() = if ((reference.substringBefore(" ·") to root) in PRIMARY_QURAN_WORD_KEYS) {
+        get() = if ((reference.substringBefore(" ·") to root) in primaryQuranWordKeys) {
             QuranWordStudyBank.PRIMARY
         } else {
             QuranWordStudyBank.EXPANDED
@@ -50,7 +50,7 @@ internal enum class QuranWordStudyBank { PRIMARY, EXPANDED, ALL }
  * avoids classifying every occurrence of a common root as primary.
  * New CSV entries naturally enter the expanded bank unless deliberately promoted.
  */
-private val PRIMARY_QURAN_WORD_KEYS = setOf(
+internal val primaryQuranWordKeys = setOf(
     "1:2" to "حمد",
     "1:5" to "عبد",
     "1:5" to "عون",
