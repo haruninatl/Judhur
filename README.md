@@ -10,7 +10,9 @@ Judhur is a native Android study app for exploring Arabic roots, word patterns (
 - Pattern explorer and root-class checker, including spelling-based weak-root hints
 - Curated hollow-root examples for قول and بيع
 - Curated examples for initial, defective, and both lafīf weak-root families
+- Curated hamzated examples for أَخَذَ and أَكَلَ; the small study set does not generalize imperative spelling to other hamzated roots
 - Starter dictionary entries for doubled roots مدد and شدد, with reviewed past, present, imperative, and verbal-noun examples
+- Curated hamzated-root study for أخذ and أكل, including their imperative forms خُذْ and كُلْ where the initial hamza radical is omitted
 - Vocabulary, root, and pattern recall practice with selectable root groups
 - Persistent study totals and per-prompt spaced review scheduling
 - Qur'an verse recall for سورة الإخلاص (112:1–4), سورة الفلق (113:1–5), and سورة الناس (114:1–6)
