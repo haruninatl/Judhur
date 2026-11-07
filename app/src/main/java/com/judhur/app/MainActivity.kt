@@ -754,7 +754,15 @@ private fun PracticeScreen(onOpenRoot: (Root) -> Unit) {
         Spacer(Modifier.height(10.dp))
         Text("SELECT VERSES · 17 REVIEWED SURAHS", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
         Spacer(Modifier.height(4.dp))
-        Text(if (quranStudyMode == "Verse recall") "Choose verses to recite from memory. The full verse is revealed on the review card." else "Choose verses to study word by word. Each card asks for a short gloss, a curated root where available, or a grammar note.", color = Muted, fontSize = 13.sp)
+        Text(
+            if (quranStudyMode == "Verse recall") {
+                "Choose verses to recite from memory. The full verse is revealed on the review card."
+            } else {
+                "Choose verses to study word by word. Word-study entries are currently available only in selected passages from Al-Fātiḥah, Al-‘Aṣr, Al-Kawthar, Al-Ikhlāṣ, Al-Falaq, and An-Nās. Other selected verses remain available for verse recall."
+            },
+            color = Muted,
+            fontSize = 13.sp
+        )
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             OutlinedButton(onClick = { selectedVerseReferences = starterQuranVerses.map { it.reference }.toSet() }, modifier = Modifier.weight(1f)) { Text("Select all") }
