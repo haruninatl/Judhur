@@ -37,4 +37,33 @@ class HamzatedRootStudyTest {
         assertEquals(RootClass.HAMZATED, MorphologyEngine.classifyRoot("أخذ"))
         assertEquals(RootClass.HAMZATED, MorphologyEngine.classifyRoot("أكل"))
     }
+    @Test
+    fun medialAndFinalHamzaExamplesShowTheirRadicalPositions() {
+        val medial = MorphologyEngine.curatedHamzaPositionExamples("سأل")
+        val final = MorphologyEngine.curatedHamzaPositionExamples("قرأ")
+
+        assertEquals(listOf("سَأَلَ", "يَسْأَلُ", "اِسْأَلْ", "سُؤَالٌ"), medial.map { it.form })
+        assertEquals(listOf("قَرَأَ", "يَقْرَأُ", "اِقْرَأْ", "قِرَاءَةٌ"), final.map { it.form })
+        assertTrue(MorphologyEngine.hamzaPositionExplanation("سأل")!!.contains("middle radical"))
+        assertTrue(MorphologyEngine.hamzaPositionExplanation("قرأ")!!.contains("final radical"))
+    }
+
+    @Test
+    fun hamzaPositionSearchFindsReviewedRootsAndForms() {
+        assertEquals("سأل", MorphologyEngine.curatedHamzaRootForSearch("سأل"))
+        assertEquals("سأل", MorphologyEngine.curatedHamzaRootForSearch("سُؤَالٌ"))
+        assertEquals("قرأ", MorphologyEngine.curatedHamzaRootForSearch("قرأ"))
+        assertEquals("قرأ", MorphologyEngine.curatedHamzaRootForSearch("قِرَاءَةٌ"))
+        assertEquals("أخذ", MorphologyEngine.curatedHamzaRootForSearch("خُذْ"))
+        assertEquals("أكل", MorphologyEngine.curatedHamzaRootForSearch("كُلْ"))
+    }
+
+    @Test
+    fun hamzaPositionExamplesAreNotGeneralized() {
+        assertTrue(MorphologyEngine.curatedHamzaPositionExamples("كتب").isEmpty())
+        assertTrue(MorphologyEngine.curatedHamzaPositionExamples("أكل").isEmpty())
+        assertTrue(MorphologyEngine.curatedHamzaPositionExamples("abcقرأ").isEmpty())
+        assertEquals(null, MorphologyEngine.hamzaPositionExplanation("كتب"))
+    }
+
 }
