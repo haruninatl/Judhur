@@ -108,3 +108,50 @@ internal data class MorphologicalPatternSpec(
         }
     }
 }
+
+
+/**
+ * A deliberately small prototype: third-person masculine singular Form I
+ * perfective and indicative imperfective stems for a sound triliteral root.
+ *
+ * The caller must select the Form I class. This function does not infer the
+ * imperfective vowel, conjugate suffixes, or establish lexical attestation.
+ */
+internal data class GeneratedFormIStems(
+    val root: String,
+    val verbClass: FormIClass,
+    val perfectiveThirdMasculineSingular: String,
+    val imperfectiveIndicativeThirdMasculineSingular: String,
+    val evidence: PatternEvidence = PatternEvidence.GENERATED_TEMPLATE_ONLY
+)
+
+internal object SoundRootFormIPrototype {
+    fun generate(root: String, verbClass: FormIClass): GeneratedFormIStems? {
+        if (MorphologyEngine.classifyRoot(root) != RootClass.SOUND_TRILITERAL) {
+            return null
+        }
+
+        val perfective = MorphologyEngine.apply(
+            root,
+            MorphologyPattern(
+                verbClass.perfectivePattern,
+                "Form I perfective 3rd-person masculine singular template"
+            )
+        ) ?: return null
+
+        val imperfective = MorphologyEngine.apply(
+            root,
+            MorphologyPattern(
+                verbClass.imperfectivePattern,
+                "Form I imperfective indicative 3rd-person masculine singular template"
+            )
+        ) ?: return null
+
+        return GeneratedFormIStems(
+            root = perfective.root,
+            verbClass = verbClass,
+            perfectiveThirdMasculineSingular = perfective.form,
+            imperfectiveIndicativeThirdMasculineSingular = imperfective.form
+        )
+    }
+}
