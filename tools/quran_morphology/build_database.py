@@ -72,7 +72,7 @@ def build(source=SOURCE, output=OUTPUT):
                     REFERENCES quran_word(chapter, verse, word)
             );
             CREATE INDEX idx_word_root ON quran_word(root);
-            CREATE INDEX idx_word_lemma ON quran_word(lemma);
+            CREATE INDEX idx_word_lemma ON quran_word(lemma);\n            CREATE INDEX idx_word_lemma_key ON quran_word(lemma_key);
             CREATE INDEX idx_word_pos ON quran_word(pos);
             CREATE INDEX idx_segment_root ON quran_segment(root);
             CREATE INDEX idx_segment_lemma ON quran_segment(lemma);
@@ -100,7 +100,7 @@ def build(source=SOURCE, output=OUTPUT):
                     (parsed.get("LEM") or [None])[0],
                     (parsed.get("POS") or [None])[0],
                 ))
-        db.executemany("INSERT INTO quran_word VALUES (?,?,?,?,?,?,?,?)", word_rows)
+        db.executemany("INSERT INTO quran_word VALUES (?,?,?,?,?,?,?,?,?)", word_rows)
         db.executemany("INSERT INTO quran_segment VALUES (?,?,?,?,?,?,?,?,?,?,?)", segment_rows)
         metadata = {
             "source": "Quranic Arabic Corpus",
