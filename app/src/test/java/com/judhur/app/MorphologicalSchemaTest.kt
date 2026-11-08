@@ -68,4 +68,27 @@ class MorphologicalSchemaTest {
         assertEquals(PatternEvidence.GENERATED_TEMPLATE_ONLY, spec.evidence)
         assertEquals(null, spec.source)
     }
+
+    @Test
+    fun soundRootPrototypeUsesTheExplicitlySelectedFormIClass() {
+        val kataba = SoundRootFormIPrototype.generate("كتب", FormIClass.FATHA_DAMMA)!!
+        assertEquals("كَتَبَ", kataba.perfectiveThirdMasculineSingular)
+        assertEquals("يَكْتُبُ", kataba.imperfectiveIndicativeThirdMasculineSingular)
+        assertEquals(PatternEvidence.GENERATED_TEMPLATE_ONLY, kataba.evidence)
+
+        val fataha = SoundRootFormIPrototype.generate("فتح", FormIClass.FATHA_FATHA)!!
+        assertEquals("فَتَحَ", fataha.perfectiveThirdMasculineSingular)
+        assertEquals("يَفْتَحُ", fataha.imperfectiveIndicativeThirdMasculineSingular)
+
+        val alima = SoundRootFormIPrototype.generate("علم", FormIClass.KASRA_FATHA)!!
+        assertEquals("عَلِمَ", alima.perfectiveThirdMasculineSingular)
+        assertEquals("يَعْلَمُ", alima.imperfectiveIndicativeThirdMasculineSingular)
+    }
+
+    @Test
+    fun soundRootPrototypeRefusesRootsOutsideItsSupportedScope() {
+        assertEquals(null, SoundRootFormIPrototype.generate("قول", FormIClass.FATHA_DAMMA))
+        assertEquals(null, SoundRootFormIPrototype.generate("أكل", FormIClass.FATHA_DAMMA))
+        assertEquals(null, SoundRootFormIPrototype.generate("مدد", FormIClass.FATHA_DAMMA))
+    }
 }
