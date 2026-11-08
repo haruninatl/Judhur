@@ -3,9 +3,8 @@ package com.judhur.app
 /**
  * A lexical, source-backed Form I verbal-noun (مَصْدَر) entry.
  *
- * Unlike participle templates, Form I verbal nouns are سماعيّ in many cases:
- * the lexicon may contain more than one source-attested verbal noun for a root.
- * This model deliberately has no template-based generator.
+ * Form I verbal nouns are often سماعيّ: a root may have more than one
+ * attested verbal noun. This model deliberately provides no template generator.
  */
 internal data class VerbalNounLexicalEntry(
     val id: String,
@@ -29,33 +28,25 @@ internal data class VerbalNounLexicalEntry(
 }
 
 /**
- * A root can legitimately have multiple verbal nouns. Preserve every
- * source-backed entry rather than collapsing them into one generated answer.
+ * Immutable lookup over reviewed lexical entries. Multiple source-backed
+ * verbal nouns for one root are preserved in the order supplied.
  */
-internal object VerbalNounLexicon {
-    private val entries = mutableListOf<VerbalNounLexicalEntry>()
+internal class VerbalNounLexicon(
+    entries: List<VerbalNounLexicalEntry> = emptyList()
+) {
+    private val reviewedEntries = entries.toList()
+
+    init {
+        require(reviewedEntries.map { it.id }.distinct().size == reviewedEntries.size) {
+            "Verbal-noun entry IDs must be unique."
+        }
+    }
 
     fun forRoot(root: String): List<VerbalNounLexicalEntry> {
         val normalized = normalizeArabic(root)
         if (normalized.isBlank()) return emptyList()
-        return entries.filter { normalizeArabic(it.root) == normalized }.toList()
+        return reviewedEntries.filter { normalizeArabic(it.root) == normalized }
     }
 
-    fun all(): List<VerbalNounLexicalEntry> = entries.toList()
-
-    /**
-     * Adds a reviewed lexical record. Duplicate IDs are rejected; distinct
-     * entries for the same root are intentionally permitted.
-     */
-    fun addReviewed(entry: VerbalNounLexicalEntry) {
-        require(entries.none { it.id == entry.id }) {
-            "A verbal-noun entry with this id already exists."
-        }
-        entries.add(entry)
-    }
-
-    /** Test/support hook for deterministic repository setup. */
-    fun clearForTests() {
-        entries.clear()
-    }
+    fun all(): List<VerbalNounLexicalEntry> = reviewedEntries.toList()
 }
