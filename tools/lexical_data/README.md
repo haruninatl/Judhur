@@ -167,3 +167,17 @@ The morphology CSV's FORM column contains stem fragments/affix material, not the
 ### Architecture decision after inspection
 
 Use CAMeL as a reference and possible MSA computational backend, not as a drop-in morphology engine. First build a small, transparent internal prototype around selected sound and weak roots, with explicit mapping tables and tests. Compare its outputs against trusted Arabic sarf references and Classical Arabic usage. Keep the engine's generated paradigms distinct from the lexical database's attested forms and meanings. Do not import the full CAMeL rule set into the APK until its condition semantics and license obligations are implemented and validated.
+
+
+## Normalized lexical-entry validation
+
+The intermediate CSV schema is defined in `lexical_entries.template.csv`. Run the validator before any generated dataset is accepted:
+
+```bash
+python3 tools/lexical_data/validate_lexical_entries.py path/to/entries.csv
+python3 -m unittest discover -s tools/lexical_data/tests -v
+```
+
+The validator checks required provenance fields, stable unique IDs, Arabic lemma/search/root values, absolute source URLs, and the controlled review-status values. It does not verify a source's legal terms, prove that a lemma is attested, or convert morphological records into lexical entries. A successful validation is a structural check, not scholarly approval.
+
+Qabas licensing and integration findings are tracked separately in [QABAS_SOURCE_AUDIT.md](QABAS_SOURCE_AUDIT.md). Do not import Qabas records until the intended offline conversion and redistribution model has been clarified with SinaLab/Birzeit.
