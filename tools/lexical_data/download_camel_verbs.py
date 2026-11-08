@@ -7,6 +7,7 @@ adapter. It pins the upstream Git commit and writes a SHA-256 manifest.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import sys
@@ -33,6 +34,18 @@ def sha256_bytes(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
+def has_expected_csv_header(content: bytes) -> bool:
+    """Recognize the source header while tolerating a UTF-8 BOM."""
+    if not content:
+        return False
+    try:
+        first_line = content.decode("utf-8-sig").splitlines()[0]
+        columns = set(next(csv.reader([first_line])))
+    except (UnicodeDecodeError, IndexError, csv.Error):
+        return False
+    return {"LINE", "ROOT", "LEMMA", "BW"}.issubset(columns)
+
+
 def download_sources(output_dir: Path) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     entries = []
@@ -46,7 +59,7 @@ def download_sources(output_dir: Path) -> dict:
                 content = response.read()
         except (urllib.error.URLError, TimeoutError) as error:
             raise RuntimeError(f"Could not download {filename}: {error}") from error
-        if not content or not content.startswith(b"LINE,"):
+        if not has_expected_csv_header(content):
             raise RuntimeError(f"Unexpected or empty CSV response for {filename}")
         destination = output_dir / filename
         destination.write_bytes(content)
