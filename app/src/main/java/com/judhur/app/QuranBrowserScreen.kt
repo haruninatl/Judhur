@@ -31,6 +31,7 @@ internal fun QuranBrowserScreen() {
     var morphologyMode by remember { mutableStateOf("Root") }
     var morphologyQuery by remember { mutableStateOf("") }
     var morphologyResults by remember { mutableStateOf<List<QuranMorphologyOccurrence>>(emptyList()) }
+    var morphologyTotalCount by remember { mutableIntStateOf(0) }
     var morphologyMessage by remember { mutableStateOf("") }
     var morphologyLoading by remember { mutableStateOf(false) }
     var selectedOccurrence by remember { mutableStateOf<String?>(null) }
@@ -62,12 +63,12 @@ internal fun QuranBrowserScreen() {
                 Text("QUR'ANIC MORPHOLOGY", color = QuranBrowserPurple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                 Text("Find Qur'anic words by their annotated root or lemma.", color = QuranBrowserMuted, fontSize = 13.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selected = morphologyMode == "Root", onClick = { morphologyMode = "Root"; morphologyResults = emptyList(); morphologyMessage = "" }, label = { Text("Root · جذر") })
-                    FilterChip(selected = morphologyMode == "Lemma", onClick = { morphologyMode = "Lemma"; morphologyResults = emptyList(); morphologyMessage = "" }, label = { Text("Lemma · لَفْظ") })
+                    FilterChip(selected = morphologyMode == "Root", onClick = { morphologyMode = "Root"; morphologyResults = emptyList(); morphologyTotalCount = 0; morphologyMessage = "" }, label = { Text("Root · جذر") })
+                    FilterChip(selected = morphologyMode == "Lemma", onClick = { morphologyMode = "Lemma"; morphologyResults = emptyList(); morphologyTotalCount = 0; morphologyMessage = "" }, label = { Text("Lemma · لَفْظ") })
                 }
                 OutlinedTextField(
                     value = morphologyQuery,
-                    onValueChange = { morphologyQuery = it; morphologyResults = emptyList(); morphologyMessage = "" },
+                    onValueChange = { morphologyQuery = it; morphologyResults = emptyList(); morphologyTotalCount = 0; morphologyMessage = "" },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                     label = { Text(if (morphologyMode == "Root") "Enter an Arabic root" else "Enter an Arabic lemma") },
@@ -79,17 +80,20 @@ internal fun QuranBrowserScreen() {
                         if (!isValidArabicSearchInput(morphologyQuery) || normalizeArabic(morphologyQuery).isBlank()) {
                             morphologyMessage = "Enter Arabic letters only."
                             morphologyResults = emptyList()
+                            morphologyTotalCount = 0
                         } else {
                             morphologyLoading = true
                             morphologyMessage = ""
                             morphologyResults = emptyList()
+                            morphologyTotalCount = 0
                             scope.launch {
                                 try {
-                                    val rows = withContext(Dispatchers.IO) {
+                                    val page = withContext(Dispatchers.IO) {
                                         QuranMorphologyRepository.search(context, morphologyMode, morphologyQuery)
                                     }
-                                    morphologyResults = rows
-                                    morphologyMessage = if (rows.isEmpty()) "No exact $morphologyMode match was found in the corpus." else ""
+                                    morphologyResults = page.occurrences
+                                    morphologyTotalCount = page.totalCount
+                                    morphologyMessage = if (page.totalCount == 0) "No exact $morphologyMode match was found in the corpus." else ""
                                 } catch (error: Exception) {
                                     morphologyMessage = if (error is java.io.FileNotFoundException || error is SQLiteException) {
                                         "The morphology database could not be opened. Please check the build."
@@ -112,7 +116,7 @@ internal fun QuranBrowserScreen() {
                 }
                 if (morphologyMessage.isNotBlank()) Text(morphologyMessage, color = QuranBrowserMuted, fontSize = 12.sp)
                 if (morphologyResults.isNotEmpty()) {
-                    Text("${morphologyResults.size} occurrences shown (maximum 100)", color = QuranBrowserMuted, fontSize = 12.sp)
+                    Text("Showing ${morphologyResults.size} of $morphologyTotalCount occurrences", color = QuranBrowserMuted, fontSize = 12.sp)
                     morphologyResults.forEach { item ->
                         val key = "${item.chapter}:${item.verse}:${item.word}"
                         val verse = remember(item.chapter, item.verse) {
@@ -145,6 +149,30 @@ internal fun QuranBrowserScreen() {
                             }
                         }
                         Divider(color = QuranBrowserPale)
+                    }
+                    if (morphologyResults.size < morphologyTotalCount) {
+                        OutlinedButton(
+                            onClick = {
+                                morphologyLoading = true
+                                scope.launch {
+                                    try {
+                                        val nextPage = withContext(Dispatchers.IO) {
+                                            QuranMorphologyRepository.search(context, morphologyMode, morphologyQuery, morphologyResults.size)
+                                        }
+                                        morphologyResults = morphologyResults + nextPage.occurrences
+                                    } catch (error: Exception) {
+                                        morphologyMessage = "Could not load more results: ${error.localizedMessage ?: "unknown error"}"
+                                    } finally {
+                                        morphologyLoading = false
+                                    }
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            enabled = !morphologyLoading,
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(if (morphologyLoading) "Loading…" else "Load next 100")
+                        }
                     }
                 }
             }
