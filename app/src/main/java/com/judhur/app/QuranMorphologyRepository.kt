@@ -34,9 +34,9 @@ internal object QuranMorphologyRepository {
 
     fun search(context: Context, searchType: String, arabicInput: String, offset: Int = 0): QuranMorphologySearchPage {
         val normalized = arabicInput.replace(Regex("[\\u064B-\\u065F\\u0670\\u0640\\u0610-\\u061A\\u06D6-\\u06ED\\s]"), "")
-        if (normalized.isBlank()) return emptyList()
+        if (normalized.isBlank()) return QuranMorphologySearchPage(0, emptyList())
         val buckwalter = BuckwalterArabic.encode(normalized)
-        if (buckwalter.isBlank()) return emptyList()
+        if (buckwalter.isBlank()) return QuranMorphologySearchPage(0, emptyList())
         val column = if (searchType == "Root") "root" else "lemma_key"
         val file = databaseFile(context)
         val db = SQLiteDatabase.openDatabase(file.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
@@ -70,7 +70,6 @@ internal object QuranMorphologyRepository {
                     ))
                 }
                 return QuranMorphologySearchPage(totalCount, results)
-            }
             }
         } finally {
             db.close()
