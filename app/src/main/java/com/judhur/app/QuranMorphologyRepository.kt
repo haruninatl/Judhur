@@ -31,7 +31,7 @@ internal object QuranMorphologyRepository {
     }
 
     fun search(context: Context, searchType: String, arabicInput: String): List<QuranMorphologyOccurrence> {
-        val normalized = normalizeArabic(arabicInput)
+        val normalized = arabicInput.replace(Regex("[\\u064B-\\u065F\\u0670\\u0640\\u0610-\\u061A\\u06D6-\\u06ED\\s]"), "")
         if (normalized.isBlank()) return emptyList()
         val buckwalter = BuckwalterArabic.encode(normalized)
         if (buckwalter.isBlank()) return emptyList()
@@ -77,7 +77,7 @@ internal object BuckwalterArabic {
         'ء' to "'", 'آ' to "|", 'أ' to ">", 'ؤ' to "&", 'إ' to "<", 'ئ' to "}",
         'ا' to "A", 'ب' to "b", 'ت' to "t", 'ث' to "v", 'ج' to "j",
         'ح' to "H", 'خ' to "x", 'د' to "d", 'ذ' to "*", 'ر' to "r",
-        'ز' to "z", 'س' to "s", 'ش' to "$", 'ص' to "S", 'ض' to "D",
+        'ز' to "z", 'س' to "s", 'ش' to "\$", 'ص' to "S", 'ض' to "D",
         'ط' to "T", 'ظ' to "Z", 'ع' to "E", 'غ' to "g", 'ف' to "f",
         'ق' to "q", 'ك' to "k", 'ل' to "l", 'م' to "m", 'ن' to "n",
         'ه' to "h", 'و' to "w", 'ى' to "Y", 'ي' to "y", 'ة' to "p",
