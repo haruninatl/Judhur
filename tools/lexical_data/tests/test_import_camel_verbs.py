@@ -25,7 +25,7 @@ class CamelVerbImporterTests(unittest.TestCase):
         directory = Path(tempfile.mkdtemp())
         self.addCleanup(lambda: __import__("shutil").rmtree(directory, ignore_errors=True))
         rows = {
-            "PV": ["k.t.b", "sound", "katab", "katab", "katab", "katab",
+            "PV": ["k.t.b", "sound", "katab", "katab", "katab",
                    "LEXICON", "trans", "katab", "katab", "PV", "write",
                    "pos:verb per:3 asp:p vox:a mod:i gen:m num:s", "", "", "", ""],
             "IV": ["k.t.b", "sound", "yaktub", "yaktub", "yaktub",
