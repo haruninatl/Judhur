@@ -27,6 +27,7 @@ internal fun FormStudyScreen() {
     val canGenerate = analysis.isTriliteral &&
         analysis.primaryClass == RootClass.SOUND_TRILITERAL
     val lexicalEntries = lexicalEntriesForDerivedForm(analysis.root, selectedForm)
+    val inflectionMeanings = inflectionMeaningsForDerivedForm(analysis.root, selectedForm)
     val uriHandler = LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("THE TEN DERIVED FORMS", color = FormPurple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.3.sp)
@@ -91,12 +92,20 @@ internal fun FormStudyScreen() {
                     !canGenerate -> Text("Automatic application is not enabled for this root class yet. This root may require weak-letter, hamza, or doubled-root rules. The patterns remain available in the reference panel.", color = FormMuted, fontSize = 13.sp)
                     selectedForm == 1 -> Text("Form I is not generated automatically: its past/present vowel patterns and verbal nouns are lexical and must be verified for each verb. The participle patterns remain available in the reference panel.", color = FormMuted, fontSize = 13.sp)
                     else -> {
-                        FormGeneratedLine("Past", applyDerivedFormPattern(analysis.root, study.past))
-                        FormGeneratedLine("Present", applyDerivedFormPattern(analysis.root, study.present))
-                        FormGeneratedLine("Verbal noun", applyDerivedFormPattern(analysis.root, study.verbalNoun))
-                        FormGeneratedLine("Active participle", applyDerivedFormPattern(analysis.root, study.activeParticiple))
-                        FormGeneratedLine("Passive participle", applyDerivedFormPattern(analysis.root, study.passiveParticiple))
-                        Text("Pattern application only: this does not prove that a word is attested or establish its meaning. Form VIII assimilation and other lexical exceptions still need review.", color = FormMuted, fontSize = 11.sp)
+                        FormGeneratedLine("Past · المَاضِي", applyDerivedFormPattern(analysis.root, study.past), inflectionMeanings?.past)
+                        FormGeneratedLine("Present · المُضَارِع", applyDerivedFormPattern(analysis.root, study.present), inflectionMeanings?.present)
+                        FormGeneratedLine("Verbal noun · المَصْدَر", applyDerivedFormPattern(analysis.root, study.verbalNoun), inflectionMeanings?.verbalNoun)
+                        FormGeneratedLine("Active participle · اِسْمُ الفَاعِل", applyDerivedFormPattern(analysis.root, study.activeParticiple), inflectionMeanings?.activeParticiple)
+                        FormGeneratedLine("Passive participle · اِسْمُ المَفْعُول", applyDerivedFormPattern(analysis.root, study.passiveParticiple), inflectionMeanings?.passiveParticiple)
+                        if (inflectionMeanings == null) {
+                            Text(
+                                "Meanings for these individual forms have not yet been curated for this root and pattern. The generated spelling alone cannot establish a word's lexical meaning.",
+                                color = FormMuted, fontSize = 12.sp
+                            )
+                        } else {
+                            Text(inflectionMeanings.note, color = FormMuted, fontSize = 12.sp)
+                        }
+                        Text("Pattern application only: this does not prove that a word is attested. Form VIII assimilation and other lexical exceptions still need review.", color = FormMuted, fontSize = 11.sp)
                     }
                 }
                 Divider(color = FormPalePurple)
@@ -128,11 +137,15 @@ internal fun FormStudyScreen() {
 }
 
 @Composable
-private fun FormGeneratedLine(label: String, forms: List<String>) {
+private fun FormGeneratedLine(label: String, forms: List<String>, meaning: FormMeaning?) {
     if (forms.isNotEmpty()) {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(label, color = FormMuted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             Text(forms.joinToString(" / "), color = FormDeepPurple, fontSize = 21.sp, fontWeight = FontWeight.Medium)
+            if (meaning != null) {
+                Text(meaning.meaning, color = FormInk, fontSize = 14.sp)
+                Text(meaning.basis, color = FormMuted, fontSize = 10.sp)
+            }
         }
     }
 }
