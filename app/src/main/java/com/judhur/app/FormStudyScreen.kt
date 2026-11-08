@@ -6,6 +6,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -24,6 +25,8 @@ internal fun FormStudyScreen() {
     val analysis = MorphologyEngine.analyzeRoot(root)
     val canGenerate = analysis.isTriliteral &&
         analysis.primaryClass == RootClass.SOUND_TRILITERAL
+    val lexicalEntries = lexicalEntriesForDerivedForm(analysis.root, selectedForm)
+    val uriHandler = LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("THE TEN DERIVED FORMS", color = FormPurple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.3.sp)
         Text("الأَوْزَانُ الصَّرْفِيَّة", color = FormDeepPurple, fontSize = 27.sp, fontWeight = FontWeight.Bold)
@@ -73,8 +76,27 @@ internal fun FormStudyScreen() {
                     }
                 }
                 Divider(color = FormPalePurple)
-                Text("Meaning and usage", color = FormPurple, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                Text("General pattern function", color = FormPurple, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 Text(study.note, color = FormInk, fontSize = 14.sp)
+                Divider(color = FormPalePurple)
+                Text("Attested lexical meanings · المَعَانِي المُعْجَمِيَّة", color = FormPurple, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                if (lexicalEntries.isEmpty()) {
+                    Text(
+                        "No source-verified lexical entry is loaded yet for this root in Form $selectedForm. The pattern explanation above is general guidance, not a substitute for a dictionary meaning.",
+                        color = FormMuted, fontSize = 13.sp
+                    )
+                } else {
+                    lexicalEntries.forEach { entry ->
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(entry.verb, color = FormDeepPurple, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+                            Text(entry.gloss, color = FormInk, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                            Text(entry.usageNote, color = FormMuted, fontSize = 12.sp)
+                            TextButton(onClick = { uriHandler.openUri(entry.sourceUrl) }) {
+                                Text("Source: ${entry.sourceName}", color = FormPurple, fontSize = 12.sp)
+                            }
+                        }
+                    }
+                }
             }
         }
         Text("Automatic application currently supports sound triliteral roots only. Weak, hamzated, and doubled roots are deliberately held back until their specific rules are implemented; no guessed forms are displayed.", color = FormMuted, fontSize = 12.sp)
