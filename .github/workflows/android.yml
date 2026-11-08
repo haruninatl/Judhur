@@ -30,6 +30,14 @@ jobs:
         run: python3 -m unittest discover -s tools/quran_batch/tests -v
       - name: Test lexical data pipeline tools
         run: python3 -m unittest discover -s tools/lexical_data/tests -v
+      - name: Audit full CAMeL MSA verb source coverage (not packaged)
+        run: |
+          python3 tools/lexical_data/download_camel_verbs.py --output-dir "$RUNNER_TEMP/camel_morph_msa_source"
+          python3 tools/lexical_data/import_camel_verbs.py \\
+            --input-dir "$RUNNER_TEMP/camel_morph_msa_source" \\
+            --output "$RUNNER_TEMP/camel_msa_verbs.jsonl" \\
+            --report "$RUNNER_TEMP/camel_msa_verbs_report.json"
+          cat "$RUNNER_TEMP/camel_msa_verbs_report.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Generate Kotlin from reviewed Qur'an batches
         run: |
           python3 tools/quran_batch/generate_kotlin.py
