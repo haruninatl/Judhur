@@ -31,6 +31,14 @@ class ReviewedVerbalNounDataTest {
     }
 
     @Test
+    fun newlyReviewedRootsRetainAcademyVerbalNouns() {
+        assertEquals(listOf("فَتْح"), reviewedVerbalNounLexicon.forRoot("فتح").map { it.lemma })
+        assertEquals(listOf("دُخُول"), reviewedVerbalNounLexicon.forRoot("دخل").map { it.lemma })
+        assertEquals(listOf("حُرُوج"), reviewedVerbalNounLexicon.forRoot("خرج").map { it.lemma })
+        assertEquals(listOf("حَسَد", "حُسُود"), reviewedVerbalNounLexicon.forRoot("حسد").map { it.lemma })
+    }
+
+    @Test
     fun everyBundledVerbalNounHasSourceProvenance() {
         assertTrue(reviewedVerbalNounLexicon.all().isNotEmpty())
         assertTrue(reviewedVerbalNounLexicon.all().all {
