@@ -38,6 +38,18 @@ internal val roots = listOf(
         Word("دَارِس", "فَاعِل", "one who studies"),
         Word("مَدْرُوس", "مَفْعُول", "studied")
     )),
+    Root("سمع", "hearing and listening", listOf(
+        Word("سَمِعَ", "فَعِلَ", "he heard; he listened")
+    )),
+    Root("نظر", "looking, observing, and considering", listOf(
+        Word("نَظَرَ", "فَعَلَ", "he looked; he considered")
+    )),
+    Root("شرب", "drinking", listOf(
+        Word("شَرِبَ", "فَعِلَ", "he drank")
+    )),
+    Root("قرأ", "reading and reciting", listOf(
+        Word("قَرَأَ", "فَعَلَ", "he read; he recited")
+    )),
     Root("فتح", "opening and making accessible", listOf(
         Word("فَتَحَ", "فَعَلَ", "he opened"),
         Word("فَتْح", "فَعْل", "opening; victory"),
