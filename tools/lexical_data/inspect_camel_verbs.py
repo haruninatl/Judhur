@@ -17,7 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 
-REQUIRED = {"ROOT", "ROOT_CLASS", "LEMMA", "FORM", "GLOSS", "PATTERN_LEMMA", "CLASS"}
+REQUIRED = {"ROOT", "ROOT_CLASS", "LEMMA", "BW", "GLOSS", "PATTERN_LEMMA", "CLASS"}
 
 
 def inspect(path: Path) -> dict:
@@ -55,10 +55,10 @@ def inspect(path: Path) -> dict:
         "rows": len(rows),
         "distinct_roots": len(roots),
         "distinct_root_lemma_pairs": len(lemmas),
-        "distinct_lemma_patterns": len(patterns),
+        "distinct_lemma_patterns": len(patterns),\n        "BW_tags": dict(bw_tags),
         "rows_missing_root": missing_root,
         "rows_missing_lemma": missing_lemma,
-        "rows_missing_gloss": missing_gloss,
+        "rows_missing_gloss": missing_gloss,\n        "top_root_classes": root_classes.most_common(20),
         "rows_with_w_or_y_in_root_class_label_preliminary": weak_marked,
         "top_root_classes": root_classes.most_common(20),
     }
