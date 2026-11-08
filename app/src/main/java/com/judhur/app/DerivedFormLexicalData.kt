@@ -96,8 +96,9 @@ internal val derivedFormLexicalEntries = listOf(
 )
 
 internal fun lexicalEntriesForDerivedForm(root: String, formNumber: Int): List<DerivedFormLexicalEntry> {
-    val normalizedRoot = MorphologyEngine.normalizeRootLetters(root)
-    if (normalizedRoot.length != 3) return emptyList()
+    val analysis = MorphologyEngine.analyzeRoot(root)
+    if (!analysis.isTriliteral) return emptyList()
+    val normalizedRoot = analysis.root
     return derivedFormLexicalEntries.filter {
         it.root == normalizedRoot && it.formNumber == formNumber
     }
