@@ -155,3 +155,66 @@ internal object SoundRootFormIPrototype {
         )
     }
 }
+
+
+/** One generated surface form paired with its grammatical slot. */
+internal data class GeneratedFiniteVerbForm(
+    val features: FiniteVerbFeatures,
+    val surface: String,
+    val evidence: PatternEvidence = PatternEvidence.GENERATED_TEMPLATE_ONLY
+)
+
+/**
+ * First complete conjugation slice: all fourteen active perfective slots
+ * for sound triliteral Form I roots. The caller supplies the verb class.
+ */
+internal object SoundRootFormIPerfectiveConjugator {
+    private data class Slot(
+        val person: GrammaticalPerson,
+        val gender: GrammaticalGender,
+        val number: GrammaticalNumber,
+        val suffix: String
+    )
+
+    private val slots = listOf(
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.MASCULINE, GrammaticalNumber.SINGULAR, ""),
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.MASCULINE, GrammaticalNumber.DUAL, "َا"),
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.MASCULINE, GrammaticalNumber.PLURAL, "ُوا"),
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.FEMININE, GrammaticalNumber.SINGULAR, "َتْ"),
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.FEMININE, GrammaticalNumber.DUAL, "َتَا"),
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.FEMININE, GrammaticalNumber.PLURAL, "ْنَ"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.MASCULINE, GrammaticalNumber.SINGULAR, "ْتَ"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.MASCULINE, GrammaticalNumber.DUAL, "ْتُمَا"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.MASCULINE, GrammaticalNumber.PLURAL, "ْتُمْ"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.FEMININE, GrammaticalNumber.SINGULAR, "ْتِ"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.FEMININE, GrammaticalNumber.PLURAL, "ْتُنَّ"),
+        Slot(GrammaticalPerson.FIRST, GrammaticalGender.MASCULINE, GrammaticalNumber.SINGULAR, "ْتُ"),
+        Slot(GrammaticalPerson.FIRST, GrammaticalGender.MASCULINE, GrammaticalNumber.PLURAL, "ْنَا")
+    )
+
+    fun generate(root: String, verbClass: FormIClass): List<GeneratedFiniteVerbForm> {
+        val stemResult = MorphologyEngine.apply(
+            root,
+            MorphologyPattern(
+                verbClass.perfectivePattern,
+                "Form I perfective active stem"
+            )
+        ) ?: return emptyList()
+
+        val base = stemResult.form
+        val stem = base.dropLastWhile { it in '\\u064B'..'\\u065F' || it == '\\u0670' }
+        if (stem.isEmpty()) return emptyList()
+
+        return slots.map { slot ->
+            GeneratedFiniteVerbForm(
+                features = FiniteVerbFeatures(
+                    aspect = VerbAspect.PERFECTIVE,
+                    person = slot.person,
+                    gender = slot.gender,
+                    number = slot.number
+                ),
+                surface = if (slot.suffix.isEmpty()) base else stem + slot.suffix
+            )
+        }
+    }
+}
