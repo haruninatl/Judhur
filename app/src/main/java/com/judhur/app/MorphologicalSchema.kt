@@ -218,3 +218,73 @@ internal object SoundRootFormIPerfectiveConjugator {
         }
     }
 }
+
+
+/**
+ * Sound-root Form I imperfective conjugation across all thirteen slots.
+ * Each mood is generated separately; dual and masculine plural endings
+ * apply the classical حذف النون rule outside the indicative.
+ */
+internal object SoundRootFormIImperfectiveConjugator {
+    private data class Slot(
+        val person: GrammaticalPerson,
+        val gender: GrammaticalGender,
+        val number: GrammaticalNumber,
+        val prefix: String,
+        val indicativeEnding: String,
+        val nonIndicativeEnding: String
+    )
+
+    private val slots = listOf(
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.MASCULINE, GrammaticalNumber.SINGULAR, "يَ", "ُ", "َ"),
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.MASCULINE, GrammaticalNumber.DUAL, "يَ", "َانِ", "َا"),
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.MASCULINE, GrammaticalNumber.PLURAL, "يَ", "ُونَ", "ُوا"),
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.FEMININE, GrammaticalNumber.SINGULAR, "تَ", "ُ", "َ"),
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.FEMININE, GrammaticalNumber.DUAL, "تَ", "َانِ", "َا"),
+        Slot(GrammaticalPerson.THIRD, GrammaticalGender.FEMININE, GrammaticalNumber.PLURAL, "يَ", "ْنَ", "ْنَ"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.MASCULINE, GrammaticalNumber.SINGULAR, "تَ", "ُ", "َ"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.COMMON, GrammaticalNumber.DUAL, "تَ", "َانِ", "َا"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.MASCULINE, GrammaticalNumber.PLURAL, "تَ", "ُونَ", "ُوا"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.FEMININE, GrammaticalNumber.SINGULAR, "تَ", "ِينَ", "ِي"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.FEMININE, GrammaticalNumber.PLURAL, "تَ", "ْنَ", "ْنَ"),
+        Slot(GrammaticalPerson.FIRST, GrammaticalGender.COMMON, GrammaticalNumber.SINGULAR, "أَ", "ُ", "َ"),
+        Slot(GrammaticalPerson.FIRST, GrammaticalGender.COMMON, GrammaticalNumber.PLURAL, "نَ", "ُ", "َ")
+    )
+
+    fun generate(root: String, verbClass: FormIClass, mood: VerbMood): List<GeneratedFiniteVerbForm> {
+        require(mood == VerbMood.INDICATIVE || mood == VerbMood.SUBJUNCTIVE || mood == VerbMood.JUSSIVE) {
+            "Imperfective conjugation requires indicative, subjunctive, or jussive mood."
+        }
+        if (MorphologyEngine.classifyRoot(root) != RootClass.SOUND_TRILITERAL) return emptyList()
+
+        val applied = MorphologyEngine.apply(
+            root,
+            MorphologyPattern(verbClass.imperfectivePattern, "Form I imperfective stem")
+        ) ?: return emptyList()
+
+        // The template begins with يَ; remove that prefix and the final mood vowel.
+        val templated = applied.form
+        if (!templated.startsWith("يَ")) return emptyList()
+        val stem = templated.substring(2)
+            .dropLastWhile { it in '\u064B'..'\u065F' || it == '\u0670' }
+        if (stem.isEmpty()) return emptyList()
+
+        return slots.map { slot ->
+            val ending = when (mood) {
+                VerbMood.INDICATIVE -> slot.indicativeEnding
+                VerbMood.SUBJUNCTIVE, VerbMood.JUSSIVE -> slot.nonIndicativeEnding
+                VerbMood.NONE -> error("Mood was validated above.")
+            }
+            GeneratedFiniteVerbForm(
+                features = FiniteVerbFeatures(
+                    aspect = VerbAspect.IMPERFECTIVE,
+                    person = slot.person,
+                    gender = slot.gender,
+                    number = slot.number,
+                    mood = mood
+                ),
+                surface = slot.prefix + stem + ending
+            )
+        }
+    }
+}
