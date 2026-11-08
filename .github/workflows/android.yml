@@ -37,6 +37,11 @@ jobs:
         run: |
           python3 tools/quran_corpus/generate_kotlin.py
           git diff --exit-code -- app/src/main/java/com/judhur/app/QuranStudyData.kt
+      - name: Validate and build Qur'anic morphology database when source is present
+        if: ${{ hashFiles('tools/quran_morphology/quranic-corpus-morphology-0.4.txt') != '' }}
+        run: |
+          python3 tools/quran_morphology/validate_morphology.py
+          python3 tools/quran_morphology/build_database.py
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
