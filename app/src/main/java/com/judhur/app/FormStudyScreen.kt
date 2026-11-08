@@ -21,6 +21,7 @@ private val FormMuted = Color(0xFF777180)
 internal fun FormStudyScreen() {
     var selectedForm by remember { mutableIntStateOf(1) }
     var root by remember { mutableStateOf("كتب") }
+    var showPatternReference by remember { mutableStateOf(false) }
     val study = formStudyByNumber(selectedForm)!!
     val analysis = MorphologyEngine.analyzeRoot(root)
     val canGenerate = analysis.isTriliteral &&
@@ -55,17 +56,40 @@ internal fun FormStudyScreen() {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(study.name, color = FormDeepPurple, fontSize = 21.sp, fontWeight = FontWeight.Bold)
                 Text("Root entered: ${analysis.root.ifBlank { "—" }}", color = FormMuted, fontSize = 12.sp)
-                FormPatternLine("Past · المَاضِي", study.past)
-                FormPatternLine("Present · المُضَارِع", study.present)
-                FormPatternLine("Verbal noun · المَصْدَر", study.verbalNoun)
-                FormPatternLine("Active participle · اِسْمُ الفَاعِل", study.activeParticiple)
-                FormPatternLine("Passive participle · اِسْمُ المَفْعُول", study.passiveParticiple)
+                TextButton(
+                    onClick = { showPatternReference = !showPatternReference },
+                    contentPadding = PaddingValues(horizontal = 0.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        if (showPatternReference) "Hide pattern reference · وَزْنُ الْبَابِ"
+                        else "Show pattern reference · وَزْنُ الْبَابِ",
+                        color = FormPurple,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+                if (showPatternReference) {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = FormPalePurple),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Column(
+                            Modifier.fillMaxWidth().padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            FormPatternLine("Past · المَاضِي", study.past)
+                            FormPatternLine("Present · المُضَارِع", study.present)
+                            FormPatternLine("Verbal noun · المَصْدَر", study.verbalNoun)
+                            FormPatternLine("Active participle · اِسْمُ الفَاعِل", study.activeParticiple)
+                            FormPatternLine("Passive participle · اِسْمُ المَفْعُول", study.passiveParticiple)
+                        }
+                    }
+                }
                 Divider(color = FormPalePurple)
                 Text("Applied to this root · التَّطْبِيق", color = FormPurple, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 when {
                     !analysis.isTriliteral -> Text("Enter exactly three Arabic root letters. Diacritics and spaces are ignored.", color = FormMuted, fontSize = 13.sp)
-                    !canGenerate -> Text("Automatic application is not enabled for this root class yet. This root may require weak-letter, hamza, or doubled-root rules. The patterns above remain available for study.", color = FormMuted, fontSize = 13.sp)
-                    selectedForm == 1 -> Text("Form I is not generated automatically: its past/present vowel patterns and verbal nouns are lexical and must be verified for each verb. The participle patterns are shown above as references.", color = FormMuted, fontSize = 13.sp)
+                    !canGenerate -> Text("Automatic application is not enabled for this root class yet. This root may require weak-letter, hamza, or doubled-root rules. The patterns remain available in the reference panel.", color = FormMuted, fontSize = 13.sp)
+                    selectedForm == 1 -> Text("Form I is not generated automatically: its past/present vowel patterns and verbal nouns are lexical and must be verified for each verb. The participle patterns remain available in the reference panel.", color = FormMuted, fontSize = 13.sp)
                     else -> {
                         FormGeneratedLine("Past", applyDerivedFormPattern(analysis.root, study.past))
                         FormGeneratedLine("Present", applyDerivedFormPattern(analysis.root, study.present))
