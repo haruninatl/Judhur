@@ -49,9 +49,29 @@ class DerivedFormLexicalDataTest {
     }
 
     @Test
+    fun نصرEntriesAreLinkedToTheirSpecificDerivedForms() {
+        val expected = mapOf(
+            1 to "نَصَرَ",
+            2 to "نَصَّرَ",
+            3 to "نَاصَرَ",
+            5 to "تَنَصَّرَ",
+            6 to "تَنَاصَرَ",
+            8 to "اِنْتَصَرَ",
+            10 to "اِسْتَنْصَرَ"
+        )
+        expected.forEach { (form, verb) ->
+            val entries = lexicalEntriesForDerivedForm("نَصَرَ", form)
+            assertEquals(verb, entries.single().verb)
+            assertTrue(entries.single().gloss.isNotBlank())
+            assertTrue(entries.single().sourceName.isNotBlank())
+            assertTrue(entries.single().sourceUrl.startsWith("https://"))
+        }
+    }
+
+    @Test
     fun unknownRootOrUnverifiedFormReturnsNoLexicalGuess() {
-        assertTrue(lexicalEntriesForDerivedForm("نصر", 10).isEmpty())
         assertTrue(lexicalEntriesForDerivedForm("علم", 7).isEmpty())
+        assertTrue(lexicalEntriesForDerivedForm("نصر", 4).isEmpty())
         assertTrue(lexicalEntriesForDerivedForm("خرج", 7).isEmpty())
         assertTrue(lexicalEntriesForDerivedForm("abcخرج", 10).isEmpty())
     }
