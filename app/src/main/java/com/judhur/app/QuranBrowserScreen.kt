@@ -24,6 +24,45 @@ private val QuranBrowserDeep = Color(0xFF4D347B)
 private val QuranBrowserMuted = Color(0xFF777180)
 private val QuranBrowserPale = Color(0xFFF0EAF8)
 
+private fun morphologyTagLabel(tag: String): String = when (tag.trim()) {
+    "N" -> "Noun"; "V" -> "Verb"; "P" -> "Preposition"; "PRON" -> "Pronoun"
+    "PN" -> "Proper noun"; "ADJ" -> "Adjective"; "DEM" -> "Demonstrative"
+    "REL" -> "Relative pronoun"; "T" -> "Time adverb"; "LOC" -> "Location adverb"
+    "CONJ" -> "Conjunction"; "DET" -> "Determiner"; "NEG" -> "Negative particle"
+    "INTG" -> "Interrogative particle"; "ACC" -> "Accusative particle"
+    "VOC" -> "Vocative particle"; "COND" -> "Conditional particle"
+    "F" -> "Particle"; "INL" -> "Disjointed letter"
+    else -> tag.ifBlank { "Unspecified" }
+}
+
+private fun morphologyFeatureLabel(feature: String): String {
+    val parts = feature.split(":", limit = 2)
+    if (parts.size != 2) return when (feature) {
+        "PREFIX" -> "Prefix"; "STEM" -> "Stem"; "SUFFIX" -> "Suffix"
+        else -> feature
+    }
+    val key = parts[0]
+    val value = parts[1]
+    val label = when (key) {
+        "POS" -> morphologyTagLabel(value)
+        "ROOT" -> "Root"
+        "LEM" -> "Lemma"
+        "FORM" -> "Verb form"
+        "DERIV" -> "Derived noun type"
+        "GEN" -> "Gender: " + when (value) { "M" -> "masculine"; "F" -> "feminine"; else -> value }
+        "NUM" -> "Number: " + when (value) { "S" -> "singular"; "D" -> "dual"; "P" -> "plural"; else -> value }
+        "CASE" -> "Case: " + when (value) { "NOM" -> "nominative"; "ACC" -> "accusative"; "GEN" -> "genitive"; else -> value }
+        "STATE" -> "State: " + when (value) { "DEF" -> "definite"; "INDEF" -> "indefinite"; else -> value }
+        "PERSON" -> "Person: " + when (value) { "1" -> "first"; "2" -> "second"; "3" -> "third"; else -> value }
+        "MOOD" -> "Mood: " + when (value) { "IND" -> "indicative"; "SUBJ" -> "subjunctive"; "JUS" -> "jussive"; else -> value }
+        "VOICE" -> "Voice: " + when (value) { "ACT" -> "active"; "PASS" -> "passive"; else -> value }
+        "PRON" -> "Attached pronoun"
+        "PREFIX" -> "Prefix"; "SUFFIX" -> "Suffix"
+        else -> "$key: $value"
+    }
+    return "$label ($feature)"
+}
+
 @Composable
 internal fun QuranBrowserScreen() {
     var query by remember { mutableStateOf("") }
@@ -138,14 +177,36 @@ internal fun QuranBrowserScreen() {
                             if (selectedOccurrence == key) {
                                 Divider(color = QuranBrowserPale)
                                 Text("Root: ${BuckwalterArabic.decode(item.root)}   ·   Lemma: ${BuckwalterArabic.decode(item.lemma)}", color = QuranBrowserDeep, fontSize = 13.sp)
-                                Text("Original corpus segments", color = QuranBrowserPurple, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Text("Grammatical analysis", color = QuranBrowserPurple, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 item.segments.split("\n").filter { it.isNotBlank() }.forEach { segment ->
                                     val parts = segment.split(" · ", limit = 4)
-                                    val readable = if (parts.size == 4) {
-                                        "${parts[0]} · ${BuckwalterArabic.decode(parts[1])} · ${parts[2]} · ${parts[3]}"
-                                    } else segment
-                                    Text(readable, color = QuranBrowserMuted, fontSize = 11.sp)
+                                    if (parts.size == 4) {
+                                        val segmentType = when (parts[0]) {
+                                            "1" -> "Segment 1"
+                                            else -> "Segment ${parts[0]}"
+                                        }
+                                        val form = BuckwalterArabic.decode(parts[1])
+                                        val tag = parts[2]
+                                        val features = parts[3].split("|").filter { it.isNotBlank() }
+                                        Column(
+                                            Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp),
+                                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                                        ) {
+                                            Text("$segmentType · $form", color = QuranBrowserDeep, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                                            Text("Corpus tag: ${morphologyTagLabel(tag)} ($tag)", color = QuranBrowserMuted, fontSize = 11.sp)
+                                            features.forEach { feature ->
+                                                Text("• ${morphologyFeatureLabel(feature)}", color = QuranBrowserMuted, fontSize = 11.sp)
+                                            }
+                                        }
+                                    } else {
+                                        Text(segment, color = QuranBrowserMuted, fontSize = 11.sp)
+                                    }
                                 }
+                                Text(
+                                    "These labels describe grammatical annotation; they do not supply a contextual translation.",
+                                    color = QuranBrowserMuted,
+                                    fontSize = 10.sp
+                                )
                             }
                         }
                         Divider(color = QuranBrowserPale)
