@@ -91,4 +91,54 @@ class MorphologicalSchemaTest {
         assertEquals(null, SoundRootFormIPrototype.generate("أكل", FormIClass.FATHA_DAMMA))
         assertEquals(null, SoundRootFormIPrototype.generate("مدد", FormIClass.FATHA_DAMMA))
     }
+
+    @Test
+    fun soundRootFormIImperativeGeneratesFiveSecondPersonForms() {
+        val forms = SoundRootFormIImperativeConjugator.generate(
+            "كتب", FormIClass.FATHA_DAMMA
+        )
+        assertEquals(5, forms.size)
+        assertEquals(
+            listOf("اُكْتُبْ", "اُكْتُبَا", "اُكْتُبُوا", "اُكْتُبِي", "اُكْتُبْنَ"),
+            forms.map { it.surface }
+        )
+        assertEquals(
+            listOf(
+                GrammaticalNumber.SINGULAR,
+                GrammaticalNumber.DUAL,
+                GrammaticalNumber.PLURAL,
+                GrammaticalNumber.SINGULAR,
+                GrammaticalNumber.PLURAL
+            ),
+            forms.map { it.features.number }
+        )
+        assertTrue(forms.all { it.features.aspect == VerbAspect.IMPERATIVE })
+        assertTrue(forms.all { it.features.person == GrammaticalPerson.SECOND })
+    }
+
+    @Test
+    fun imperativeHamzatAlWaslVowelFollowsFormIImperfectiveClass() {
+        val damma = SoundRootFormIImperativeConjugator.generate(
+            "نصر", FormIClass.FATHA_DAMMA
+        )
+        val kasra = SoundRootFormIImperativeConjugator.generate(
+            "ضرب", FormIClass.FATHA_KASRA
+        )
+        val fatha = SoundRootFormIImperativeConjugator.generate(
+            "فتح", FormIClass.FATHA_FATHA
+        )
+        assertEquals("اُنْصُرْ", damma.first().surface)
+        assertEquals("اِضْرِبْ", kasra.first().surface)
+        assertEquals("اِفْتَحْ", fatha.first().surface)
+    }
+
+    @Test
+    fun imperativeConjugatorRejectsUnsupportedRootShapes() {
+        assertTrue(
+            SoundRootFormIImperativeConjugator.generate(
+                "قول", FormIClass.FATHA_DAMMA
+            ).isEmpty()
+        )
+    }
+
 }
