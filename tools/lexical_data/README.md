@@ -99,3 +99,35 @@ Do not bundle the full 81 MB database into the APK. First establish a small, rep
 ## Release rule
 
 No dataset is added to an APK until its redistribution terms, required notices, attribution, and any share-alike obligations have been reviewed and recorded here. A free download is not automatically a redistribution license.
+
+## Initial CAMeL Morph inspection (8 November 2026)
+
+The official LREC-COLING 2024 release was inspected in the upstream repository:
+
+- Release documentation: https://github.com/CAMeL-Lab/camel_morph/blob/main/official_releases/lrec-coling2024_release/README.md
+- Data directory: https://github.com/CAMeL-Lab/camel_morph/tree/main/official_releases/lrec-coling2024_release/data/camel-morph-msa
+- Database directory: https://github.com/CAMeL-Lab/camel_morph/tree/main/official_releases/lrec-coling2024_release/databases/camel-morph-msa
+- Main MSA database: `camel_morph_msa_v1.0.db`, 84,959,404 bytes (about 81 MiB).
+- The release README explicitly states that the specification data files are CC BY 4.0. The upstream repository's root LICENSE is MIT for code; do not confuse the code license with the data license.
+
+### Structural findings
+
+The release is not one undifferentiated word list:
+
+- Verb lexicon files are separately named `MSA-Verb-LEX-CV.csv`, `MSA-Verb-LEX-IV.csv`, and `MSA-Verb-LEX-PV.csv` in the `msa_ramaY` specification set.
+- Verb morphology rules are in `MSA-Verb-MORPH.csv`.
+- Verb inflection/order specifications are in `MSA-Verb-ORDER.csv`.
+- The database header `Header-v2.csv` explicitly defines fields including `diac`, `lex`, `gloss`, `bw`, `pos`, `root`, `pattern`, `pattern_abstract`, `per`, `asp`, `vox`, `mod`, `form_gen`, `gen`, `form_num`, `num`, `cas`, and clitic fields.
+
+This is strong evidence that the source can support a structured MSA morphology import, including root and pattern metadata. It does not yet establish the number of distinct usable verbal lemmas, the accuracy of every root mapping for Judhur's needs, or suitability for Classical Arabic.
+
+### Revised implementation decision
+
+Start with the verb specification CSVs and header, not by bundling the 84.9 MB compiled database. Build a small extractor that preserves source rows and fields, then measure:
+- distinct verbal lemmas and roots;
+- distribution by form/pattern;
+- presence of weak, hamzated, doubled, and quadriliteral roots;
+- available perfective, imperfective, and command paradigms;
+- how much data is generation rules versus lexical stems.
+
+Only after those counts and representative examples are validated should we decide whether to use the compiled DB, a generated subset, or a custom compact format. No source data has been copied into Judhur's Android assets at this stage.
