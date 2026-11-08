@@ -1,0 +1,110 @@
+package com.judhur.app
+
+/**
+ * Grammatical features are stored separately from Arabic surface strings.
+ * This schema describes a requested slot; it does not generate or attest a word.
+ */
+internal enum class VerbAspect { PERFECTIVE, IMPERFECTIVE, IMPERATIVE }
+internal enum class VerbMood { NONE, INDICATIVE, SUBJUNCTIVE, JUSSIVE }
+internal enum class VerbVoice { ACTIVE, PASSIVE }
+internal enum class GrammaticalPerson { FIRST, SECOND, THIRD }
+internal enum class GrammaticalGender { MASCULINE, FEMININE }
+internal enum class GrammaticalNumber { SINGULAR, DUAL, PLURAL }
+
+/**
+ * A finite verb slot such as third-person masculine singular perfective,
+ * or second-person feminine plural imperative.
+ */
+internal data class FiniteVerbFeatures(
+    val aspect: VerbAspect,
+    val person: GrammaticalPerson,
+    val gender: GrammaticalGender,
+    val number: GrammaticalNumber,
+    val voice: VerbVoice = VerbVoice.ACTIVE,
+    val mood: VerbMood = VerbMood.NONE
+) {
+    init {
+        when (aspect) {
+            VerbAspect.PERFECTIVE -> require(mood == VerbMood.NONE) {
+                "Perfective verbs do not take the imperfective mood labels."
+            }
+            VerbAspect.IMPERFECTIVE -> require(
+                mood == VerbMood.INDICATIVE ||
+                    mood == VerbMood.SUBJUNCTIVE ||
+                    mood == VerbMood.JUSSIVE
+            ) { "An imperfective slot must specify its mood." }
+            VerbAspect.IMPERATIVE -> {
+                require(person == GrammaticalPerson.SECOND) {
+                    "The imperative is addressed to the second person."
+                }
+                require(voice == VerbVoice.ACTIVE) {
+                    "Passive imperative is not represented in this starter schema."
+                }
+                require(mood == VerbMood.NONE) {
+                    "Imperative is not assigned indicative/subjunctive/jussive mood."
+                }
+            }
+        }
+    }
+}
+
+/** The six traditional Form I verb classes (أَبْوَابُ الثُّلَاثِيِّ الْمُجَرَّدِ). */
+internal enum class FormIClass(
+    val perfectivePattern: String,
+    val imperfectivePattern: String
+) {
+    FATHA_DAMMA("فَعَلَ", "يَفْعُلُ"),
+    FATHA_KASRA("فَعَلَ", "يَفْعِلُ"),
+    FATHA_FATHA("فَعَلَ", "يَفْعَلُ"),
+    KASRA_FATHA("فَعِلَ", "يَفْعَلُ"),
+    KASRA_KASRA("فَعِلَ", "يَفْعِلُ"),
+    DAMMA_DAMMA("فَعُلَ", "يَفْعُلُ")
+}
+
+internal enum class PatternKind {
+    FINITE_VERB,
+    ACTIVE_PARTICIPLE,
+    PASSIVE_PARTICIPLE,
+    VERBAL_NOUN,
+    OTHER_NOUN
+}
+
+/**
+ * Evidence labels deliberately distinguish a lexical attestation from a
+ * reviewed productive template. A template alone never proves a verb exists.
+ */
+internal enum class PatternEvidence {
+    SOURCE_ATTESTED,
+    HUMAN_REVIEWED_PATTERN,
+    GENERATED_TEMPLATE_ONLY
+}
+
+internal enum class SupportedRootShape {
+    SOUND_TRILITERAL,
+    WEAK_TRILITERAL,
+    HAMZATED_TRILITERAL,
+    DOUBLED_TRILITERAL
+}
+
+internal data class MorphologicalPatternSpec(
+    val id: String,
+    val formNumber: Int?,
+    val kind: PatternKind,
+    val template: String,
+    val rootShape: SupportedRootShape,
+    val evidence: PatternEvidence,
+    val source: String? = null
+) {
+    init {
+        require(id.isNotBlank()) { "Pattern id must not be blank." }
+        require(template.isNotBlank()) { "Pattern template must not be blank." }
+        require(formNumber == null || formNumber in 1..10) {
+            "Traditional derived verb form number must be between I and X."
+        }
+        if (evidence == PatternEvidence.SOURCE_ATTESTED) {
+            require(!source.isNullOrBlank()) {
+                "A source-attested pattern must identify its source."
+            }
+        }
+    }
+}
