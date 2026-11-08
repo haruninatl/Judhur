@@ -47,8 +47,10 @@ def read_source(path=SOURCE):
         chapter, verse, word, segment = map(int, match.groups())
         if not (1 <= chapter <= 114 and verse >= 1 and word >= 1 and segment >= 1):
             raise ValueError(f"Line {line_number}: out-of-range location {location!r}")
-        if not form or not tag or not features:
-            raise ValueError(f"Line {line_number}: empty annotation field")
+        # An empty FORM is valid for certain silent pronominal suffixes in QAC.
+        # TAG and FEATURES, however, must always be present.
+        if not tag or not features:
+            raise ValueError(f"Line {line_number}: empty TAG or FEATURES field")
         rows.append((chapter, verse, word, segment, form, tag, features))
     if not header_seen:
         raise ValueError("The data header was not found")
