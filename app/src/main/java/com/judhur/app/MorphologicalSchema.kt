@@ -165,7 +165,7 @@ internal data class GeneratedFiniteVerbForm(
 )
 
 /**
- * First complete conjugation slice: all fourteen active perfective slots
+ * First complete conjugation slice: all thirteen active perfective slots
  * for sound triliteral Form I roots. The caller supplies the verb class.
  */
 internal object SoundRootFormIPerfectiveConjugator {
