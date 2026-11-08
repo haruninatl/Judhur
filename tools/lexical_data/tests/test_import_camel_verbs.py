@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Tests for the CAMeL MSA verb lexicon JSONL adapter."""
+import csv
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.lexical_data import import_camel_verbs  # noqa: E402
+
+FIELDS = [
+    "LINE", "ROOT", "ROOT_CLASS", "PATTERN_ABSTRACT", "PATTERN_LEMMA",
+    "PATTERN", "DEFINE", "CLASS", "LEMMA", "FORM", "BW", "GLOSS",
+    "FEAT", "COND-T", "COND-S", "COMMENTS", "STATUS",
+]
+
+
+class CamelVerbImporterTests(unittest.TestCase):
+    def make_source_dir(self):
+        directory = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(directory, ignore_errors=True))
+        rows = {
+            "PV": ["k.t.b", "sound", "katab", "katab", "katab", "katab",
+                   "LEXICON", "trans", "katab", "katab", "PV", "write",
+                   "pos:verb per:3 asp:p vox:a mod:i gen:m num:s", "", "", "", ""],
+            "IV": ["k.t.b", "sound", "yaktub", "yaktub", "yaktub",
+                   "yaktub", "LEXICON", "trans", "katab", "yaktub", "IV",
+                   "write", "pos:verb per:3 asp:i vox:a mod:i gen:m num:s",
+                   "", "", "", ""],
+            "CV": ["k.t.b", "sound", "uktub", "uktub", "uktub",
+                   "uktub", "LEXICON", "trans", "katab", "uktub", "CV",
+                   "write", "pos:verb per:2 asp:i vox:a mod:i gen:m num:s",
+                   "", "", "", ""],
+        }
+        for layer, filename in import_camel_verbs.FILES.items():
+            with (directory / filename).open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.writer(handle)
+                writer.writerow(FIELDS)
+                writer.writerow(["1", *rows[layer]])
+        return directory
+
+    def test_converts_three_layers_without_claiming_classical_status(self):
+        source = self.make_source_dir()
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "camel.jsonl"
+            report = Path(temp) / "report.json"
+            stats = import_camel_verbs.convert(source, output, report)
+            records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(3, len(records))
+            self.assertEqual({"PV", "IV", "CV"}, {r["layer"] for r in records})
+            self.assertTrue(all(r["language_scope"] == "Modern Standard Arabic (MSA)" for r in records))
+            self.assertTrue(all(r["encoding"].startswith("Buckwalter") for r in records))
+            self.assertTrue(all(r["review_status"] == "machine-mapped" for r in records))
+            self.assertTrue(all(r["scholarly_verification"] == "not-reviewed" for r in records))
+            self.assertEqual(1, stats["distinct_roots_bw"])
+            self.assertEqual(1, stats["distinct_root_lemma_pairs_bw"])
+
+    def test_rejects_wrong_layer_tag(self):
+        source = self.make_source_dir()
+        path = source / import_camel_verbs.FILES["PV"]
+        rows = list(csv.DictReader(path.open(encoding="utf-8")))
+        rows[0]["BW"] = "IV"
+        with path.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=FIELDS)
+            writer.writeheader()
+            writer.writerows(rows)
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, "expected BW layer"):
+                import_camel_verbs.convert(source, Path(temp) / "out.jsonl", Path(temp) / "report.json")
+
+    def test_rejects_missing_source_columns(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "bad.csv"
+            path.write_text("ROOT,LEMMA\nk.t.b,katab\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "missing required columns"):
+                import_camel_verbs.read_layer(path, "PV")
+
+
+if __name__ == "__main__":
+    unittest.main()
