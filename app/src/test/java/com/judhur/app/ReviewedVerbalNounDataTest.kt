@@ -39,6 +39,22 @@ class ReviewedVerbalNounDataTest {
     }
 
     @Test
+    fun expandedAcademyRootsExposeTheirReviewedMasdars() {
+        assertEquals(listOf("دَرْس", "دِرَاسَة"), reviewedVerbalNounLexicon.forRoot("درس").map { it.lemma })
+        assertEquals(listOf("سَمْع", "سِمْع", "سَمَاع", "سَمَاعَة"), reviewedVerbalNounLexicon.forRoot("سمع").map { it.lemma })
+        assertEquals(listOf("نَظَر", "نَظْر"), reviewedVerbalNounLexicon.forRoot("نظر").map { it.lemma })
+        assertEquals(listOf("شُرْب"), reviewedVerbalNounLexicon.forRoot("شرب").map { it.lemma })
+        assertEquals(listOf("قِرَاءَة", "قُرْآن"), reviewedVerbalNounLexicon.forRoot("قرأ").map { it.lemma })
+    }
+
+    @Test
+    fun newLexiconRootsAreReachableFromExploreSearch() {
+        listOf("سمع", "نظر", "شرب", "قرأ").forEach { root ->
+            assertEquals(root, findRootForSearch(root)?.letters)
+        }
+    }
+
+    @Test
     fun everyBundledVerbalNounHasSourceProvenance() {
         assertTrue(reviewedVerbalNounLexicon.all().isNotEmpty())
         assertTrue(reviewedVerbalNounLexicon.all().all {
