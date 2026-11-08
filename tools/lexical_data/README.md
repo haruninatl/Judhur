@@ -152,3 +152,18 @@ Important interpretation: the three files are not three separate dictionaries. T
 Added tools/lexical_data/inspect_camel_verbs.py. It accepts local copies of the three upstream CSVs and reports row counts, distinct roots, root–lemma pairs, lemma patterns, BW tags, missing core fields, and the most frequent root-class labels. Its weak-marker count is explicitly preliminary and is not a scholarly classification.
 
 No CAMeL data has been copied into the Android app. Next, validate the root-class encoding and connect the PV/IV/CV stem layers to the morphology and order specifications before implementing any generator.
+
+
+### Morphology-rule and paradigm inspection (8 November 2026)
+
+The upstream verb morphology specification was parsed and inspected. It contains 413 rows tagged MORPH, 18 condition-definition rows, and 1 metadata row. The morphology rules are organized by functional classes such as PVBuff, IVBuff, CVBuff, PVSuff, IVSuff, and CVSuff. These are conditional stem buffers and affix components, not a simple table of Arabic Form I–X templates.
+
+The verb ORDER specification explicitly assembles a paradigm from prefix, stem, and suffix components. It includes perfective, imperfective indicative, subjunctive, jussive, energetic variants, and imperative. This is a useful computational architecture reference, but the complete rule engine depends on the source's condition language, rule ordering, and underlying database implementation; copying a few CSV rows is not enough to reproduce it safely.
+
+A direct comparison of records for root k.t.b shows that PV, IV, and CV files share lemma/root identities but provide different stem representations and feature bundles. The records use Buckwalter-style transliteration in ROOT/LEMMA/PATTERN fields, with English glosses and Arabic examples in some morphology rules. Judhur must not display these internal transliteration strings as Arabic. A conversion/normalization layer and source-specific mapping are required.
+
+The morphology CSV's FORM column contains stem fragments/affix material, not the Arabic traditional verb-form number I–X. Traditional form identification must be derived from the abstract pattern and checked against examples; do not infer it from FORM or count its distinct values as verb forms. Likewise, ROOT_CLASS labels are source-specific feature labels. Their w/y markers are useful for coverage analysis but cannot yet be equated mechanically with the traditional weak-verb categories.
+
+### Architecture decision after inspection
+
+Use CAMeL as a reference and possible MSA computational backend, not as a drop-in morphology engine. First build a small, transparent internal prototype around selected sound and weak roots, with explicit mapping tables and tests. Compare its outputs against trusted Arabic sarf references and Classical Arabic usage. Keep the engine's generated paradigms distinct from the lexical database's attested forms and meanings. Do not import the full CAMeL rule set into the APK until its condition semantics and license obligations are implemented and validated.
