@@ -141,4 +141,35 @@ class MorphologicalSchemaTest {
         )
     }
 
+
+    @Test
+    fun soundRootFormIParticiplesGenerateActiveAndPassivePatterns() {
+        val kataba = SoundRootFormIParticipleGenerator.generate("كتب")
+        assertEquals(2, kataba.size)
+        assertEquals(PatternKind.ACTIVE_PARTICIPLE, kataba[0].kind)
+        assertEquals("كَاتِب", kataba[0].surface)
+        assertEquals(PatternKind.PASSIVE_PARTICIPLE, kataba[1].kind)
+        assertEquals("مَكْتُوب", kataba[1].surface)
+        assertTrue(kataba.all { it.evidence == PatternEvidence.GENERATED_TEMPLATE_ONLY })
+
+        val fataha = SoundRootFormIParticipleGenerator.generate("فتح")
+        assertEquals("فَاتِح", fataha[0].surface)
+        assertEquals("مَفْتُوح", fataha[1].surface)
+    }
+
+    @Test
+    fun participlePatternsDoNotAddSyntacticCaseEndings() {
+        val forms = SoundRootFormIParticipleGenerator.generate("درس")
+        assertEquals("دَارِس", forms[0].surface)
+        assertEquals("مَدْرُوس", forms[1].surface)
+        assertFalse(forms.any { it.surface.endsWith("ٌ") || it.surface.endsWith("ٍ") || it.surface.endsWith("ً") })
+    }
+
+    @Test
+    fun participleGeneratorRejectsUnsupportedRootShapes() {
+        assertTrue(SoundRootFormIParticipleGenerator.generate("قول").isEmpty())
+        assertTrue(SoundRootFormIParticipleGenerator.generate("أكل").isEmpty())
+        assertTrue(SoundRootFormIParticipleGenerator.generate("مدد").isEmpty())
+    }
+
 }
