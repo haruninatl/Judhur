@@ -202,7 +202,7 @@ internal object SoundRootFormIPerfectiveConjugator {
         ) ?: return emptyList()
 
         val base = stemResult.form
-        val stem = base.dropLastWhile { it in '\\u064B'..'\\u065F' || it == '\\u0670' }
+        val stem = base.dropLastWhile { it in '\u064B'..'\u065F' || it == '\u0670' }
         if (stem.isEmpty()) return emptyList()
 
         return slots.map { slot ->
