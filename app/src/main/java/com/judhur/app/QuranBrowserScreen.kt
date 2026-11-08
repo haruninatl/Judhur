@@ -167,7 +167,7 @@ internal fun QuranBrowserScreen() {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(verse?.reference ?: "${item.chapter}:${item.verse}", color = QuranBrowserDeep, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                                    Text("Word ${item.word} · ${item.segmentCount} segments · POS: ${BuckwalterArabic.decode(item.partOfSpeech)}", color = QuranBrowserMuted, fontSize = 11.sp)
+                                    Text("Word ${item.word} · ${item.segmentCount} segments · POS: ${morphologyTagLabel(item.partOfSpeech ?: "")}", color = QuranBrowserMuted, fontSize = 11.sp)
                                 }
                                 Text(if (selectedOccurrence == key) "−" else "+", color = QuranBrowserPurple, fontSize = 20.sp)
                             }
@@ -181,13 +181,12 @@ internal fun QuranBrowserScreen() {
                                 item.segments.split("\n").filter { it.isNotBlank() }.forEach { segment ->
                                     val parts = segment.split(" · ", limit = 4)
                                     if (parts.size == 4) {
-                                        val segmentType = when (parts[0]) {
-                                            "1" -> "Segment 1"
-                                            else -> "Segment ${parts[0]}"
-                                        }
                                         val form = BuckwalterArabic.decode(parts[1])
                                         val tag = parts[2]
                                         val features = parts[3].split("|").filter { it.isNotBlank() }
+                                        val segmentKind = features.firstOrNull { it in listOf("PREFIX", "STEM", "SUFFIX") }
+                                            ?.lowercase()?.replaceFirstChar { it.uppercase() } ?: "Segment"
+                                        val segmentType = "$segmentKind · ${parts[0]}"
                                         Column(
                                             Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 4.dp),
                                             verticalArrangement = Arrangement.spacedBy(2.dp)
