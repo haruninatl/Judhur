@@ -3,6 +3,7 @@
 from collections import defaultdict
 from pathlib import Path
 import json
+import re
 import sqlite3
 import sys
 
@@ -52,6 +53,7 @@ def build(source=SOURCE, output=OUTPUT):
                 buckwalter TEXT NOT NULL,
                 root TEXT,
                 lemma TEXT,
+                lemma_key TEXT,
                 pos TEXT,
                 PRIMARY KEY (chapter, verse, word)
             );
@@ -72,7 +74,8 @@ def build(source=SOURCE, output=OUTPUT):
                     REFERENCES quran_word(chapter, verse, word)
             );
             CREATE INDEX idx_word_root ON quran_word(root);
-            CREATE INDEX idx_word_lemma ON quran_word(lemma);\n            CREATE INDEX idx_word_lemma_key ON quran_word(lemma_key);
+            CREATE INDEX idx_word_lemma ON quran_word(lemma);
+            CREATE INDEX idx_word_lemma_key ON quran_word(lemma_key);
             CREATE INDEX idx_word_pos ON quran_word(pos);
             CREATE INDEX idx_segment_root ON quran_segment(root);
             CREATE INDEX idx_segment_lemma ON quran_segment(lemma);
@@ -82,10 +85,11 @@ def build(source=SOURCE, output=OUTPUT):
             stem = next((p for p in parts if "STEM" in p["features"]), parts[0])
             root = (stem["parsed"].get("ROOT") or [None])[0]
             lemma = (stem["parsed"].get("LEM") or [None])[0]
+            lemma_key = re.sub(r"[aiuFNK~o]", "", lemma) if lemma else None
             pos = (stem["parsed"].get("POS") or [None])[0]
             word_rows.append((
                 chapter, verse, word, len(parts),
-                "".join(p["form"] for p in parts), root, lemma, pos
+                "".join(p["form"] for p in parts), root, lemma, lemma_key, pos
             ))
             for part in parts:
                 parsed = part["parsed"]
