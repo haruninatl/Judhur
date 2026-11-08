@@ -131,3 +131,24 @@ Start with the verb specification CSVs and header, not by bundling the 84.9 MB c
 - how much data is generation rules versus lexical stems.
 
 Only after those counts and representative examples are validated should we decide whether to use the compiled DB, a generated subset, or a custom compact format. No source data has been copied into Judhur's Android assets at this stage.
+
+
+### First verb-CSV sample counts (8 November 2026)
+
+The three camel_morph_msa verb CSVs were read directly through their upstream Git blobs and their CSV headers/rows inspected. Counts below are raw source-record counts, not counts of unique Arabic meanings or Classical Arabic dictionary entries:
+
+| File | Data rows | Distinct roots | Distinct root–lemma pairs |
+|---|---:|---:|---:|
+| MSA-Verb-LEX-PV.csv | 10,462 | 3,485 | 9,333 |
+| MSA-Verb-LEX-IV.csv | 10,438 | 3,484 | 9,331 |
+| MSA-Verb-LEX-CV.csv | 10,438 | 3,484 | 9,331 |
+
+The files have explicit ROOT, ROOT_CLASS, LEMMA, PATTERN_LEMMA, CLASS, BW, and GLOSS columns. In the sampled files, root, lemma, and gloss fields were populated. The ROOT_CLASS labels visibly encode consonant classes and include markers such as w and y; these are promising for weak-root coverage, but must be mapped against CAMeL's own conventions before Judhur labels a verb hollow, defective, assimilated, or otherwise.
+
+Important interpretation: the three files are not three separate dictionaries. Their records represent different verb-stem/inflectional layers, and the same root–lemma pair occurs across files. The BW column carries the layer tag (for example PV); the FORM column is not the Arabic verb form number I–X. Do not count unique values in FORM as verb forms.
+
+### Reproducible inspection script
+
+Added tools/lexical_data/inspect_camel_verbs.py. It accepts local copies of the three upstream CSVs and reports row counts, distinct roots, root–lemma pairs, lemma patterns, BW tags, missing core fields, and the most frequent root-class labels. Its weak-marker count is explicitly preliminary and is not a scholarly classification.
+
+No CAMeL data has been copied into the Android app. Next, validate the root-class encoding and connect the PV/IV/CV stem layers to the morphology and order specifications before implementing any generator.
