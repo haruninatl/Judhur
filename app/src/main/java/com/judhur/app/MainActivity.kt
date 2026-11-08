@@ -316,6 +316,32 @@ private fun RootDetail(root: Root) {
                     Text(word.pattern, color = Purple, fontSize = 17.sp, fontWeight = FontWeight.Medium)
                 }
             }
+            val verbalNouns = reviewedVerbalNounLexicon.forRoot(root.letters)
+            if (verbalNouns.isNotEmpty()) {
+                Spacer(Modifier.height(14.dp))
+                Divider(color = PalePurple)
+                Spacer(Modifier.height(10.dp))
+                Text("VERBAL NOUNS · الْمَصَادِرُ", color = Purple, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                Text(
+                    "Dictionary-attested verbal nouns for this root. More than one may be recorded; these are not generated from a pattern.",
+                    color = Muted,
+                    fontSize = 12.sp
+                )
+                verbalNouns.forEach { entry ->
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(entry.lemma, color = DeepPurple, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                            Text(entry.meaning, color = Ink, fontSize = 13.sp)
+                            Text(entry.sourceName, color = Muted, fontSize = 10.sp)
+                            Text(entry.sourceReference, color = Muted, fontSize = 9.sp)
+                        }
+                        Text(entry.pattern, color = Purple, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                    }
+                }
+            }
             val curatedExamples = MorphologyEngine.curatedWeakExamples(root.letters)
             if (curatedExamples.isNotEmpty()) {
                 Spacer(Modifier.height(14.dp))
