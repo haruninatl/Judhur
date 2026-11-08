@@ -85,7 +85,7 @@ def build(source=SOURCE, output=OUTPUT):
             stem = next((p for p in parts if "STEM" in p["features"]), parts[0])
             root = (stem["parsed"].get("ROOT") or [None])[0]
             lemma = (stem["parsed"].get("LEM") or [None])[0]
-            lemma_key = re.sub(r"[aiuFNK~o]", "", lemma) if lemma else None
+            lemma_key = re.sub(r"[aiuFNK~o]", "", lemma).replace("`", "A") if lemma else None
             pos = (stem["parsed"].get("POS") or [None])[0]
             word_rows.append((
                 chapter, verse, word, len(parts),
