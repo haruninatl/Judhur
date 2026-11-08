@@ -27,7 +27,7 @@ internal val reviewedVerbalNounLexicon = VerbalNounLexicon(
             sourceReference = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/كتب"
         ),
         VerbalNounLexicalEntry(
-            id = "كتب-kಿತابة",
+            id = "كتب-kitaba",
             root = "كتب",
             lemma = "كِتَابَة",
             pattern = "فِعَالَة",
