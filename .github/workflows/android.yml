@@ -7,9 +7,14 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -74,10 +79,16 @@ jobs:
           JUDHUR_KEY_ALIAS: ${{ secrets.JUDHUR_KEY_ALIAS }}
           JUDHUR_KEY_PASSWORD: ${{ secrets.JUDHUR_KEY_PASSWORD }}
         run: gradle assembleDebug
-      - name: Upload installable debug APK
-        uses: actions/upload-artifact@v4
+      - name: Publish APK as a GitHub Release
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: softprops/action-gh-release@v2
         with:
-          name: judhur-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
+          tag_name: build-${{ github.run_number }}
+          name: Judhur build ${{ github.run_number }}
+          body: |
+            Automated installable development build of Judhur.
+
+            Built from commit ${{ github.sha }} after the repository validation and unit-test steps passed.
+          files: app/build/outputs/apk/debug/*.apk
+          fail_on_unmatched_files: true
+          make_latest: true
