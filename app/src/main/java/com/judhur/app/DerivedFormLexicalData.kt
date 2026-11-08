@@ -174,7 +174,79 @@ internal val derivedFormLexicalEntries = listOf(
         sourceName = "Cairo Arabic Language Academy · Al-Wasit",
         sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/كتب"
     )
-
+,
+    DerivedFormLexicalEntry(
+        root = "علم",
+        formNumber = 1,
+        verb = "عَلِمَ",
+        gloss = "to know; perceive; be certain of something",
+        usageNote = "The Academy records knowing a thing, being aware of it, and affirming it as true. The construction and context determine the precise sense.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/علم"
+    ),
+    DerivedFormLexicalEntry(
+        root = "علم",
+        formNumber = 2,
+        verb = "عَلَّمَ",
+        gloss = "to teach someone something; cause someone to learn",
+        usageNote = "The dictionary explicitly gives the sense of making someone learn a thing. This is a lexical meaning, not a universal translation for Form II.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/علم"
+    ),
+    DerivedFormLexicalEntry(
+        root = "علم",
+        formNumber = 3,
+        verb = "عَالَمَ",
+        gloss = "to compete or vie with someone in knowledge",
+        usageNote = "A specialized sense: the Academy defines it as matching or competing with another person in knowledge.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/علم"
+    ),
+    DerivedFormLexicalEntry(
+        root = "علم",
+        formNumber = 4,
+        verb = "أَعْلَمَ",
+        gloss = "to inform someone; notify them; mark or distinguish something",
+        usageNote = "The dictionary records both informing a person of news and placing a distinguishing mark on something.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/علم"
+    ),
+    DerivedFormLexicalEntry(
+        root = "علم",
+        formNumber = 5,
+        verb = "تَعَلَّمَ",
+        gloss = "to learn; master or become proficient in something",
+        usageNote = "The Academy defines it with respect to mastering and knowing a subject or matter.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/علم"
+    ),
+    DerivedFormLexicalEntry(
+        root = "علم",
+        formNumber = 6,
+        verb = "تَعَالَمَ",
+        gloss = "to pretend to have knowledge; boast of one's learning",
+        usageNote = "The dictionary also records a use meaning to know a thing; the boastful or pretended-knowledge sense is especially useful for showing lexical specificity.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/علم"
+    ),
+    DerivedFormLexicalEntry(
+        root = "علم",
+        formNumber = 8,
+        verb = "اعْتَلَمَ",
+        gloss = "to know or become aware of something; (of lightning) flash on a mountain",
+        usageNote = "The Academy records two distinct uses: a person knowing a thing, and lightning flashing on a mountain.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/علم"
+    ),
+    DerivedFormLexicalEntry(
+        root = "علم",
+        formNumber = 10,
+        verb = "اسْتَعْلَمَ",
+        gloss = "to inquire about something; seek information from someone",
+        usageNote = "The dictionary gives the construction استعلمه الخبرَ: to ask someone for information about the news.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/علم"
+    )
 )
 
 internal fun lexicalEntriesForDerivedForm(root: String, formNumber: Int): List<DerivedFormLexicalEntry> {
