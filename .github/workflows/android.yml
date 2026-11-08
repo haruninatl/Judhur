@@ -60,7 +60,8 @@ jobs:
             echo "JUDHUR_KEYSTORE_FILE=$RUNNER_TEMP/judhur-release.jks" >> "$GITHUB_ENV"
             echo "Persistent APK signing configured."
           else
-            echo "::warning::Signing secrets are not configured; this build will use the temporary debug key."
+            echo "::error::Signing secrets are missing. Configure all four repository secrets before building."
+            exit 1
           fi
       - name: Build debug APK
         env:

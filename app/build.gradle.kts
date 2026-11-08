@@ -13,24 +13,6 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
-    signingConfigs {
-        create("persistent") {
-            val keystorePath = System.getenv("JUDHUR_KEYSTORE_FILE")
-            if (!keystorePath.isNullOrBlank()) {
-                storeFile = file(keystorePath)
-                storePassword = System.getenv("JUDHUR_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("JUDHUR_KEY_ALIAS")
-                keyPassword = System.getenv("JUDHUR_KEY_PASSWORD")
-            }
-        }
-    }
-    buildTypes {
-        getByName("debug") {
-            if (!System.getenv("JUDHUR_KEYSTORE_FILE").isNullOrBlank()) {
-                signingConfig = signingConfigs.getByName("persistent")
-            }
-        }
-    }
     buildFeatures { compose = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
