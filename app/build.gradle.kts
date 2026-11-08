@@ -3,6 +3,9 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+val persistentKeystorePath = System.getenv("JUDHUR_KEYSTORE_FILE")
+
 android {
     namespace = "com.judhur.app"
     compileSdk = 35
@@ -12,6 +15,23 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+    }
+    signingConfigs {
+        if (!persistentKeystorePath.isNullOrBlank()) {
+            create("persistent") {
+                storeFile = file(persistentKeystorePath)
+                storePassword = System.getenv("JUDHUR_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("JUDHUR_KEY_ALIAS")
+                keyPassword = System.getenv("JUDHUR_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        getByName("debug") {
+            if (!persistentKeystorePath.isNullOrBlank()) {
+                signingConfig = signingConfigs.getByName("persistent")
+            }
+        }
     }
     buildFeatures { compose = true }
     compileOptions {
