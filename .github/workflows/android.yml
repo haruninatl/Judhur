@@ -28,6 +28,8 @@ jobs:
         run: python3 tools/quran_batch/validate_counts.py
       - name: Test Qur'an batch tools
         run: python3 -m unittest discover -s tools/quran_batch/tests -v
+      - name: Test lexical data pipeline tools
+        run: python3 -m unittest discover -s tools/lexical_data/tests -v
       - name: Generate Kotlin from reviewed Qur'an batches
         run: |
           python3 tools/quran_batch/generate_kotlin.py
