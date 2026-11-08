@@ -86,6 +86,15 @@ internal val derivedFormLexicalEntries = listOf(
     ),
     DerivedFormLexicalEntry(
         root = "خرج",
+        formNumber = 9,
+        verb = "اِخْرَجَّ",
+        gloss = "to have a mixed black-and-white coloration (said of an ostrich)",
+        usageNote = "A rare, specialized Form IX lexical use recorded by the dictionary; this is not a general everyday verb.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/خرج"
+    ),
+    DerivedFormLexicalEntry(
+        root = "خرج",
         formNumber = 10,
         verb = "اِسْتَخْرَجَ",
         gloss = "to elicit or deduce; extract something from its source",

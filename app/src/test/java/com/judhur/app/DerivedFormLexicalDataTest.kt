@@ -15,6 +15,7 @@ class DerivedFormLexicalDataTest {
             5 to "تَخَرَّجَ",
             6 to "تَخَارَجَ",
             8 to "اِخْتَرَجَ",
+            9 to "اِخْرَجَّ",
             10 to "اِسْتَخْرَجَ"
         )
         expected.forEach { (form, verb) ->
