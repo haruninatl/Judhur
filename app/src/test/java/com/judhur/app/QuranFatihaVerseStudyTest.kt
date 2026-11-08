@@ -70,10 +70,10 @@ class QuranFatihaVerseStudyTest {
     @Test
     fun verseRecallUsesPreviousAyahAsCueInsteadOfVerseNumber() {
         val prompt = buildQuranStudyPrompts(setOf("1:2 · سورة الفاتحة")).single()
-        assertTrue(prompt.question.contains("ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"))
+        assertTrue(prompt.question.contains("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"))
         assertTrue(prompt.question.startsWith("Continue the recitation"))
         assertEquals("1:2 · سورة الفاتحة", prompt.detail)
-        assertEquals("ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", prompt.answer)
+        assertEquals("ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", prompt.answer)
     }
 
     @Test

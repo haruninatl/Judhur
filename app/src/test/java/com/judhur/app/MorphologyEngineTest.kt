@@ -161,7 +161,8 @@ class MorphologyEngineTest {
 
         assertEquals(1, prompts.size)
         assertEquals("QUR'AN VERSE", prompts.single().kind)
-        assertEquals("112:3 · سورة الإخلاص", prompts.single().question)
+        assertTrue(prompts.single().question.startsWith("Continue the recitation"))
+        assertEquals("112:3 · سورة الإخلاص", prompts.single().detail)
         assertEquals("لَمْ يَلِدْ وَلَمْ يُولَدْ", prompts.single().answer)
     }
 
