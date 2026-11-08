@@ -29,7 +29,7 @@ class DerivedFormLexicalDataTest {
 
     @Test
     fun unknownRootOrUnverifiedFormReturnsNoLexicalGuess() {
-        assertTrue(lexicalEntriesForDerivedForm("كتب", 10).isEmpty())
+        assertTrue(lexicalEntriesForDerivedForm("علم", 10).isEmpty())
         assertTrue(lexicalEntriesForDerivedForm("خرج", 7).isEmpty())
         assertTrue(lexicalEntriesForDerivedForm("abcخرج", 10).isEmpty())
     }
