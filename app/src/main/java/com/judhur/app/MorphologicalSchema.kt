@@ -288,3 +288,55 @@ internal object SoundRootFormIImperfectiveConjugator {
         }
     }
 }
+
+
+/**
+ * Sound-root Form I imperative (فِعْلُ الْأَمْرِ).
+ * The five second-person forms are derived from the selected imperfective
+ * class. Hamzat al-waṣl takes ḍamma when the imperfective عين is ḍamma,
+ * otherwise kasra. This remains a generated template, not lexical proof.
+ */
+internal object SoundRootFormIImperativeConjugator {
+    private data class Slot(
+        val gender: GrammaticalGender,
+        val number: GrammaticalNumber,
+        val suffix: String
+    )
+
+    private val slots = listOf(
+        Slot(GrammaticalGender.MASCULINE, GrammaticalNumber.SINGULAR, "ْ"),
+        Slot(GrammaticalGender.COMMON, GrammaticalNumber.DUAL, "َا"),
+        Slot(GrammaticalGender.MASCULINE, GrammaticalNumber.PLURAL, "ُوا"),
+        Slot(GrammaticalGender.FEMININE, GrammaticalNumber.SINGULAR, "ِي"),
+        Slot(GrammaticalGender.FEMININE, GrammaticalNumber.PLURAL, "ْنَ")
+    )
+
+    fun generate(root: String, verbClass: FormIClass): List<GeneratedFiniteVerbForm> {
+        if (MorphologyEngine.classifyRoot(root) != RootClass.SOUND_TRILITERAL) return emptyList()
+
+        val applied = MorphologyEngine.apply(
+            root,
+            MorphologyPattern(verbClass.imperfectivePattern, "Form I imperative derivation stem")
+        ) ?: return emptyList()
+
+        val templated = applied.form
+        if (!templated.startsWith("يَ")) return emptyList()
+        val stem = templated.substring(2)
+            .dropLastWhile { it in '\u064B'..'\u065F' || it == '\u0670' }
+        if (stem.isEmpty()) return emptyList()
+
+        val hamzatAlWasl = if (verbClass.imperfectivePattern.contains("عُ")) "اُ" else "اِ"
+
+        return slots.map { slot ->
+            GeneratedFiniteVerbForm(
+                features = FiniteVerbFeatures(
+                    aspect = VerbAspect.IMPERATIVE,
+                    person = GrammaticalPerson.SECOND,
+                    gender = slot.gender,
+                    number = slot.number
+                ),
+                surface = hamzatAlWasl + stem + slot.suffix
+            )
+        }
+    }
+}
