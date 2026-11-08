@@ -48,7 +48,25 @@ jobs:
           gradle-version: "8.9"
       - name: Run unit tests
         run: gradle testDebugUnitTest
+      - name: Configure persistent APK signing
+        env:
+          JUDHUR_KEYSTORE_BASE64: ${{ secrets.JUDHUR_KEYSTORE_BASE64 }}
+          JUDHUR_KEYSTORE_PASSWORD: ${{ secrets.JUDHUR_KEYSTORE_PASSWORD }}
+          JUDHUR_KEY_ALIAS: ${{ secrets.JUDHUR_KEY_ALIAS }}
+          JUDHUR_KEY_PASSWORD: ${{ secrets.JUDHUR_KEY_PASSWORD }}
+        run: |
+          if [ -n "$JUDHUR_KEYSTORE_BASE64" ] && [ -n "$JUDHUR_KEYSTORE_PASSWORD" ] && [ -n "$JUDHUR_KEY_ALIAS" ] && [ -n "$JUDHUR_KEY_PASSWORD" ]; then
+            echo "$JUDHUR_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/judhur-release.jks"
+            echo "JUDHUR_KEYSTORE_FILE=$RUNNER_TEMP/judhur-release.jks" >> "$GITHUB_ENV"
+            echo "Persistent APK signing configured."
+          else
+            echo "::warning::Signing secrets are not configured; this build will use the temporary debug key."
+          fi
       - name: Build debug APK
+        env:
+          JUDHUR_KEYSTORE_PASSWORD: ${{ secrets.JUDHUR_KEYSTORE_PASSWORD }}
+          JUDHUR_KEY_ALIAS: ${{ secrets.JUDHUR_KEY_ALIAS }}
+          JUDHUR_KEY_PASSWORD: ${{ secrets.JUDHUR_KEY_PASSWORD }}
         run: gradle assembleDebug
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
