@@ -136,7 +136,11 @@ internal fun QuranBrowserScreen() {
                                 Text("Root: ${BuckwalterArabic.decode(item.root)}   ·   Lemma: ${BuckwalterArabic.decode(item.lemma)}", color = QuranBrowserDeep, fontSize = 13.sp)
                                 Text("Original corpus segments", color = QuranBrowserPurple, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                 item.segments.split("\n").filter { it.isNotBlank() }.forEach { segment ->
-                                    Text(segment, color = QuranBrowserMuted, fontSize = 11.sp)
+                                    val parts = segment.split(" · ", limit = 4)
+                                    val readable = if (parts.size == 4) {
+                                        "${parts[0]} · ${BuckwalterArabic.decode(parts[1])} · ${parts[2]} · ${parts[3]}"
+                                    } else segment
+                                    Text(readable, color = QuranBrowserMuted, fontSize = 11.sp)
                                 }
                             }
                         }
