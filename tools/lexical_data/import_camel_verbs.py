@@ -28,7 +28,7 @@ LAYERS = {
     "CV": "conjugated-verb-stem",
 }
 REQUIRED = {
-    "LINE", "ROOT", "ROOT_CLASS", "PATTERN_LEMMA", "PATTERN",
+    "LINE", "ROOT", "ROOT_CLASS", "PATTERN_ABSTRACT", "PATTERN_LEMMA", "PATTERN",
     "DEFINE", "CLASS", "LEMMA", "FORM", "BW", "GLOSS", "FEAT",
     "COND-T", "COND-S", "COMMENTS", "STATUS",
 }
@@ -79,6 +79,7 @@ def read_layer(path: Path, expected_layer: str) -> list[dict]:
             "root_bw": root,
             "root_class_raw": (row.get("ROOT_CLASS") or "").strip(),
             "lemma_bw": lemma,
+            "pattern_abstract_bw": (row.get("PATTERN_ABSTRACT") or "").strip(),
             "pattern_lemma_bw": (row.get("PATTERN_LEMMA") or "").strip(),
             "pattern_bw": (row.get("PATTERN") or "").strip(),
             "define_raw": (row.get("DEFINE") or "").strip(),
@@ -124,11 +125,19 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
     root_classes = Counter(r["root_class_raw"] for r in all_records)
     form_fields = Counter(r["form_field_raw"] for r in all_records)
     pattern_lemmas = Counter(r["pattern_lemma_bw"] for r in all_records)
+    pattern_abstracts = Counter(r["pattern_abstract_bw"] for r in all_records)
+    abstract_to_lemma_patterns = Counter(
+        (r["pattern_abstract_bw"], r["pattern_lemma_bw"]) for r in all_records
+    )
+    abstract_by_layer = {
+        layer: Counter(r["pattern_abstract_bw"] for r in records).most_common(30)
+        for layer, records in per_layer.items()
+    }
     lexical_classes = Counter(r["class_raw"] for r in all_records)
     sample_records = [
         {key: record[key] for key in (
             "source_file", "source_line", "root_bw", "root_class_raw",
-            "lemma_bw", "form_field_raw", "pattern_lemma_bw", "pattern_bw",
+            "lemma_bw", "form_field_raw", "pattern_abstract_bw", "pattern_lemma_bw", "pattern_bw",
             "gloss_en_raw", "layer", "class_raw",
         )}
         for record in all_records[:12]
@@ -148,7 +157,14 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
         "top_root_class_labels_raw": root_classes.most_common(20),
         "distinct_form_field_values_raw": len(form_fields),
         "top_form_field_values_raw": form_fields.most_common(30),
+        "distinct_pattern_abstract_values_raw": len(pattern_abstracts),
+        "top_pattern_abstract_values_raw": pattern_abstracts.most_common(50),
         "top_pattern_lemma_values_raw": pattern_lemmas.most_common(30),
+        "top_pattern_abstract_to_lemma_pairs_raw": [
+            {"pattern_abstract_bw": abstract, "pattern_lemma_bw": lemma, "records": count}
+            for (abstract, lemma), count in abstract_to_lemma_patterns.most_common(100)
+        ],
+        "top_pattern_abstract_values_by_layer_raw": abstract_by_layer,
         "top_lexical_class_values_raw": lexical_classes.most_common(20),
         "sample_records_raw": sample_records,
         "source_files": {
@@ -157,9 +173,10 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
         },
         "output_jsonl": str(output_path),
         "review_warning": (
-            "Buckwalter fields are retained as source encodings. No Arabic "
-            "transliteration, traditional Form I-X mapping, weak-root "
-            "classification, or Classical Arabic attestation is inferred."
+            "Buckwalter fields are retained as source encodings. Pattern "
+            "abstract/lemma distributions are audit data only; no traditional "
+            "Form I-X mapping, weak-root classification, Arabic display "
+            "transliteration, or Classical Arabic attestation is inferred."
         ),
     }
     report_path.parent.mkdir(parents=True, exist_ok=True)
