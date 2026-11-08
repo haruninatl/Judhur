@@ -16,7 +16,7 @@ class CamelDownloadMetadataTests(unittest.TestCase):
                          download_camel_verbs.sha256_bytes(payload))
 
     def test_csv_header_accepts_utf8_bom(self):
-        header = b"\\xef\\xbb\\xbfLINE,ROOT,LEMMA,BW,GLOSS\\n"
+        header = b"\xef\xbb\xbfLINE,ROOT,LEMMA,BW,GLOSS\n"
         self.assertTrue(download_camel_verbs.has_expected_csv_header(header))
 
     def test_csv_header_rejects_unexpected_response(self):
