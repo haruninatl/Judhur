@@ -181,3 +181,51 @@ python3 -m unittest discover -s tools/lexical_data/tests -v
 The validator checks required provenance fields, stable unique IDs, Arabic lemma/search/root values, absolute source URLs, and the controlled review-status values. It does not verify a source's legal terms, prove that a lemma is attested, or convert morphological records into lexical entries. A successful validation is a structural check, not scholarly approval.
 
 Qabas licensing and integration findings are tracked separately in [QABAS_SOURCE_AUDIT.md](QABAS_SOURCE_AUDIT.md). Do not import Qabas records until the intended offline conversion and redistribution model has been clarified with SinaLab/Birzeit.
+
+
+## CAMeL MSA verb-layer importer (first executable adapter)
+
+The first source adapter converts the three official LREC-COLING 2024 MSA verb-lexicon CSVs into a provenance-preserving JSONL intermediate file. It does **not** import CAMeL's rule engine, create Arabic-script display forms, assign traditional Form I-X numbers, or claim Classical Arabic attestation.
+
+### Acquire the source files
+
+Obtain these files from the official CAMeL Morph repository and keep them together in a local directory:
+
+- `MSA-Verb-LEX-PV.csv`
+- `MSA-Verb-LEX-IV.csv`
+- `MSA-Verb-LEX-CV.csv`
+
+Official source directory:
+https://github.com/CAMeL-Lab/camel_morph/tree/main/official_releases/lrec-coling2024_release/data/camel-morph-msa/msa_ramaY
+
+The source data is CC BY 4.0 according to the release documentation. Retain the original source files and notices. Do not edit the upstream files in place.
+
+### Run the adapter
+
+```bash
+python3 tools/lexical_data/import_camel_verbs.py \
+  --input-dir /path/to/msa_ramaY \
+  --output build/camel_msa_verbs.jsonl \
+  --report build/camel_msa_verbs_report.json
+```
+
+The JSONL records preserve the source's Buckwalter-style values in explicitly named fields (`root_bw`, `lemma_bw`, `pattern_lemma_bw`, and `pattern_bw`). The three BW layers remain distinct: PV, IV, and CV. Raw class, feature, condition, gloss, source file, and source row values are retained.
+
+The report counts source rows, distinct raw roots, distinct root–lemma pairs, layer coverage, and raw root-class labels. These are source-coverage statistics, not counts of Classical Arabic dictionary senses.
+
+### Boundaries and next validation
+
+- The adapter marks records `machine-mapped` and `not-reviewed`.
+- It does not infer weak-verb categories from ROOT_CLASS.
+- It does not interpret the source FORM column as Arabic Form I-X.
+- It does not treat English glosses as reviewed definitions.
+- It does not pass these Buckwalter strings into Judhur's Arabic display fields.
+- JSONL is an intermediate artifact only; this commit does not add CAMeL data to the APK.
+
+Run tests:
+
+```bash
+python3 -m unittest discover -s tools/lexical_data/tests -v
+```
+
+After the adapter passes, the next task is to run it against the complete official files, inspect the resulting coverage report and representative edge cases, and only then design the app-facing storage adapter.
