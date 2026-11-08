@@ -81,9 +81,13 @@ internal object BuckwalterArabic {
         'ط' to "T", 'ظ' to "Z", 'ع' to "E", 'غ' to "g", 'ف' to "f",
         'ق' to "q", 'ك' to "k", 'ل' to "l", 'م' to "m", 'ن' to "n",
         'ه' to "h", 'و' to "w", 'ى' to "Y", 'ي' to "y", 'ة' to "p",
-        'ٱ' to "{"
+        'ٱ' to "{", 'ٰ' to "`"
     )
-    private val decodeMap = encodeMap.entries.associate { it.value.single() to it.key }
+    private val decodeMap = encodeMap.entries.associate { it.value.single() to it.key } + mapOf(
+        'a' to 'َ', 'i' to 'ِ', 'u' to 'ُ',
+        'F' to 'ً', 'N' to 'ٌ', 'K' to 'ٍ',
+        '~' to 'ّ', 'o' to 'ْ', '`' to 'ٰ'
+    )
 
     fun encode(arabic: String): String = arabic.mapNotNull { encodeMap[it] }.joinToString("")
 
