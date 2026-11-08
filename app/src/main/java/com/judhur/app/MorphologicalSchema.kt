@@ -8,7 +8,7 @@ internal enum class VerbAspect { PERFECTIVE, IMPERFECTIVE, IMPERATIVE }
 internal enum class VerbMood { NONE, INDICATIVE, SUBJUNCTIVE, JUSSIVE }
 internal enum class VerbVoice { ACTIVE, PASSIVE }
 internal enum class GrammaticalPerson { FIRST, SECOND, THIRD }
-internal enum class GrammaticalGender { MASCULINE, FEMININE }
+internal enum class GrammaticalGender { MASCULINE, FEMININE, COMMON }
 internal enum class GrammaticalNumber { SINGULAR, DUAL, PLURAL }
 
 /**
@@ -184,12 +184,12 @@ internal object SoundRootFormIPerfectiveConjugator {
         Slot(GrammaticalPerson.THIRD, GrammaticalGender.FEMININE, GrammaticalNumber.DUAL, "َتَا"),
         Slot(GrammaticalPerson.THIRD, GrammaticalGender.FEMININE, GrammaticalNumber.PLURAL, "ْنَ"),
         Slot(GrammaticalPerson.SECOND, GrammaticalGender.MASCULINE, GrammaticalNumber.SINGULAR, "ْتَ"),
-        Slot(GrammaticalPerson.SECOND, GrammaticalGender.MASCULINE, GrammaticalNumber.DUAL, "ْتُمَا"),
+        Slot(GrammaticalPerson.SECOND, GrammaticalGender.COMMON, GrammaticalNumber.DUAL, "ْتُمَا"),
         Slot(GrammaticalPerson.SECOND, GrammaticalGender.MASCULINE, GrammaticalNumber.PLURAL, "ْتُمْ"),
         Slot(GrammaticalPerson.SECOND, GrammaticalGender.FEMININE, GrammaticalNumber.SINGULAR, "ْتِ"),
         Slot(GrammaticalPerson.SECOND, GrammaticalGender.FEMININE, GrammaticalNumber.PLURAL, "ْتُنَّ"),
-        Slot(GrammaticalPerson.FIRST, GrammaticalGender.MASCULINE, GrammaticalNumber.SINGULAR, "ْتُ"),
-        Slot(GrammaticalPerson.FIRST, GrammaticalGender.MASCULINE, GrammaticalNumber.PLURAL, "ْنَا")
+        Slot(GrammaticalPerson.FIRST, GrammaticalGender.COMMON, GrammaticalNumber.SINGULAR, "ْتُ"),
+        Slot(GrammaticalPerson.FIRST, GrammaticalGender.COMMON, GrammaticalNumber.PLURAL, "ْنَا")
     )
 
     fun generate(root: String, verbClass: FormIClass): List<GeneratedFiniteVerbForm> {
