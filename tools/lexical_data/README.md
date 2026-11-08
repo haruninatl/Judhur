@@ -189,22 +189,30 @@ The first source adapter converts the three official LREC-COLING 2024 MSA verb-l
 
 ### Acquire the source files
 
-Obtain these files from the official CAMeL Morph repository and keep them together in a local directory:
+The repository includes a downloader pinned to upstream commit `15f5aede4b609db54abd6f87aded1f5ec5d930af`. It downloads the three CSVs unchanged and writes a SHA-256 manifest:
+
+```bash
+python3 tools/lexical_data/download_camel_verbs.py \
+  --output-dir build/camel_morph_msa_source
+```
+
+This retrieves:
 
 - `MSA-Verb-LEX-PV.csv`
 - `MSA-Verb-LEX-IV.csv`
 - `MSA-Verb-LEX-CV.csv`
+- `source_manifest.json` (upstream commit, URLs, byte counts, and SHA-256 checksums)
 
 Official source directory:
-https://github.com/CAMeL-Lab/camel_morph/tree/main/official_releases/lrec-coling2024_release/data/camel-morph-msa/msa_ramaY
+https://github.com/CAMeL-Lab/camel_morph/tree/15f5aede4b609db54abd6f87aded1f5ec5d930af/official_releases/lrec-coling2024_release/data/camel-morph-msa/msa_ramaY
 
-The source data is CC BY 4.0 according to the release documentation. Retain the original source files and notices. Do not edit the upstream files in place.
+The source data is CC BY 4.0 according to the release documentation. Retain the original source files and notices. Do not edit the upstream files in place. See [CAMEL_DATA_ATTRIBUTION.md](CAMEL_DATA_ATTRIBUTION.md).
 
 ### Run the adapter
 
 ```bash
 python3 tools/lexical_data/import_camel_verbs.py \
-  --input-dir /path/to/msa_ramaY \
+  --input-dir build/camel_morph_msa_source \
   --output build/camel_msa_verbs.jsonl \
   --report build/camel_msa_verbs_report.json
 ```
