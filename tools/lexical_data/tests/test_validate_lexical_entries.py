@@ -19,7 +19,7 @@ FIELDS = [
     "dataset_version", "review_status",
 ]
 BASE = {
-    "entry_id": "كتب-kitab",
+    "entry_id": "kitab-k-t-b",
     "lemma": "كِتَاب",
     "search_form": "كتاب",
     "root": "كتب",
