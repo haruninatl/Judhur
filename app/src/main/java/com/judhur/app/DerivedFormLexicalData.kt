@@ -16,9 +16,9 @@ internal data class DerivedFormLexicalEntry(
 )
 
 /**
- * Initial source-backed examples for خرج, transcribed from the Cairo Arabic
- * Language Academy's Al-Wasit entries. This is a starter sample, not a claim
- * that every form is equally common or productive.
+ * Initial source-backed examples for خرج and كتب, paraphrased from the Cairo
+ * Arabic Language Academy's Al-Wasit entries. This is a starter sample, not
+ * a claim that every form is equally common or productive.
  */
 internal val derivedFormLexicalEntries = listOf(
     DerivedFormLexicalEntry(
