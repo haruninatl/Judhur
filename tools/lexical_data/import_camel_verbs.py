@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Convert CAMeL Morph MSA verb lexicon CSVs to provenance-preserving JSONL.
+
+This is a transparent source adapter, not a Classical Arabic dictionary and
+not a complete CAMeL morphology engine. Buckwalter strings remain explicitly
+labelled as such; this script does not pretend they are Arabic display text.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+SOURCE_TITLE = "CAMeL Morph · LREC-COLING 2024 MSA release"
+SOURCE_VERSION = "lrec-coling2024_release"
+SOURCE_LICENSE = "CC BY 4.0"
+SOURCE_URL = (
+    "https://github.com/CAMeL-Lab/camel_morph/tree/main/"
+    "official_releases/lrec-coling2024_release/data/camel-morph-msa/msa_ramaY"
+)
+LAYERS = {
+    "PV": "perfective-verb-stem",
+    "IV": "imperfective-verb-stem",
+    "CV": "conjugated-verb-stem",
+}
+REQUIRED = {
+    "LINE", "ROOT", "ROOT_CLASS", "PATTERN_LEMMA", "PATTERN",
+    "DEFINE", "CLASS", "LEMMA", "FORM", "BW", "GLOSS", "FEAT",
+    "COND-T", "COND-S", "COMMENTS", "STATUS",
+}
+FILES = {"PV": "MSA-Verb-LEX-PV.csv", "IV": "MSA-Verb-LEX-IV.csv",
+         "CV": "MSA-Verb-LEX-CV.csv"}
+
+
+def read_layer(path: Path, expected_layer: str) -> list[dict]:
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        fields = set(reader.fieldnames or [])
+        missing = sorted(REQUIRED - fields)
+        if missing:
+            raise ValueError(f"{path}: missing required columns: {', '.join(missing)}")
+        rows = list(reader)
+
+    converted = []
+    for index, row in enumerate(rows, 2):
+        layer = (row.get("BW") or "").strip()
+        if layer != expected_layer:
+            raise ValueError(
+                f"{path}:{index}: expected BW layer {expected_layer!r}, got {layer!r}"
+            )
+        root = (row.get("ROOT") or "").strip()
+        lemma = (row.get("LEMMA") or "").strip()
+        gloss = (row.get("GLOSS") or "").strip()
+        if not root or not lemma or not gloss:
+            raise ValueError(
+                f"{path}:{index}: ROOT, LEMMA, and GLOSS must be populated"
+            )
+
+        source_line = (row.get("LINE") or "").strip()
+        identity = "\x1f".join(
+            (SOURCE_VERSION, path.name, source_line or str(index), root, lemma, layer)
+        )
+        record_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:20]
+        converted.append({
+            "record_id": record_id,
+            "record_type": "morphology_lexeme_layer",
+            "language_scope": "Modern Standard Arabic (MSA)",
+            "source_title": SOURCE_TITLE,
+            "source_version": SOURCE_VERSION,
+            "source_license": SOURCE_LICENSE,
+            "source_url": SOURCE_URL,
+            "source_file": path.name,
+            "source_line": source_line or str(index),
+            "encoding": "Buckwalter-style transliteration as supplied by CAMeL",
+            "root_bw": root,
+            "root_class_raw": (row.get("ROOT_CLASS") or "").strip(),
+            "lemma_bw": lemma,
+            "pattern_lemma_bw": (row.get("PATTERN_LEMMA") or "").strip(),
+            "pattern_bw": (row.get("PATTERN") or "").strip(),
+            "define_raw": (row.get("DEFINE") or "").strip(),
+            "class_raw": (row.get("CLASS") or "").strip(),
+            "layer": layer,
+            "layer_description": LAYERS[layer],
+            "form_field_raw": (row.get("FORM") or "").strip(),
+            "gloss_en_raw": gloss,
+            "features_raw": (row.get("FEAT") or "").strip(),
+            "condition_t_raw": (row.get("COND-T") or "").strip(),
+            "condition_s_raw": (row.get("COND-S") or "").strip(),
+            "comments_raw": (row.get("COMMENTS") or "").strip(),
+            "status_raw": (row.get("STATUS") or "").strip(),
+            "review_status": "machine-mapped",
+            "scholarly_verification": "not-reviewed",
+        })
+    return converted
+
+
+def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
+    all_records: list[dict] = []
+    per_layer: dict[str, list[dict]] = {}
+    for layer, filename in FILES.items():
+        path = input_dir / filename
+        if not path.is_file():
+            raise FileNotFoundError(f"Required CAMeL source file not found: {path}")
+        records = read_layer(path, layer)
+        per_layer[layer] = records
+        all_records.extend(records)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8", newline="\n") as handle:
+        for record in all_records:
+            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+
+    roots = {r["root_bw"] for r in all_records}
+    root_lemma_pairs = {(r["root_bw"], r["lemma_bw"]) for r in all_records}
+    root_lemma_pattern_gloss = {
+        (r["root_bw"], r["lemma_bw"], r["pattern_lemma_bw"], r["gloss_en_raw"])
+        for r in all_records
+    }
+    layer_counts = Counter(r["layer"] for r in all_records)
+    root_classes = Counter(r["root_class_raw"] for r in all_records)
+    report = {
+        "source_title": SOURCE_TITLE,
+        "source_version": SOURCE_VERSION,
+        "source_license": SOURCE_LICENSE,
+        "scope": "MSA morphology data; not a Classical Arabic dictionary",
+        "record_type": "morphology_lexeme_layer; not dictionary senses",
+        "records_written": len(all_records),
+        "distinct_roots_bw": len(roots),
+        "distinct_root_lemma_pairs_bw": len(root_lemma_pairs),
+        "distinct_root_lemma_pattern_gloss_groups": len(root_lemma_pattern_gloss),
+        "records_by_layer": dict(sorted(layer_counts.items())),
+        "distinct_root_class_labels_raw": len(root_classes),
+        "top_root_class_labels_raw": root_classes.most_common(20),
+        "source_files": {
+            layer: {"file": FILES[layer], "records": len(per_layer[layer])}
+            for layer in FILES
+        },
+        "output_jsonl": str(output_path),
+        "review_warning": (
+            "Buckwalter fields are retained as source encodings. No Arabic "
+            "transliteration, traditional Form I-X mapping, weak-root "
+            "classification, or Classical Arabic attestation is inferred."
+        ),
+    }
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input-dir", type=Path, required=True,
+                        help="Directory containing the three official CAMeL verb CSVs")
+    parser.add_argument("--output", type=Path, required=True,
+                        help="Output JSONL path (generated intermediate data)")
+    parser.add_argument("--report", type=Path, required=True,
+                        help="Output JSON coverage report")
+    args = parser.parse_args()
+    try:
+        report = convert(args.input_dir, args.output, args.report)
+    except (OSError, ValueError) as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        raise SystemExit(1) from error
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
