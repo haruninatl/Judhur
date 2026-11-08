@@ -44,6 +44,53 @@ internal val reviewedVerbalNounLexicon = VerbalNounLexicon(
             sourceName = "Cairo Arabic Language Academy · Al-Wasit",
             sourceReference = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/علم"
         ),
+
+        VerbalNounLexicalEntry(
+            id = "فتح-fath",
+            root = "فتح",
+            lemma = "فَتْح",
+            pattern = "فَعْل",
+            meaning = "opening; also adjudication between disputants and victory/conquest in specific contexts",
+            sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+            sourceReference = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/فتح"
+        ),
+        VerbalNounLexicalEntry(
+            id = "دخل-dukhul",
+            root = "دخل",
+            lemma = "دُخُول",
+            pattern = "فُعُول",
+            meaning = "entering; coming into a place",
+            sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+            sourceReference = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/دخل"
+        ),
+        VerbalNounLexicalEntry(
+            id = "خرج-huruj",
+            root = "خرج",
+            lemma = "حُرُوج",
+            pattern = "فُعُول",
+            meaning = "going out; emerging; departing",
+            sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+            sourceReference = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/خرج",
+            usageNote = "The Academy entry explicitly gives حُرُوجًا as the verbal noun of خَرَجَ."
+        ),
+        VerbalNounLexicalEntry(
+            id = "حسد-hasad",
+            root = "حسد",
+            lemma = "حَسَد",
+            pattern = "فَعَل",
+            meaning = "envy; wishing that another person's blessing would pass to oneself or be removed",
+            sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+            sourceReference = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/حسد"
+        ),
+        VerbalNounLexicalEntry(
+            id = "حسد-husud",
+            root = "حسد",
+            lemma = "حُسُود",
+            pattern = "فُعُول",
+            meaning = "envy",
+            sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+            sourceReference = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/حسد"
+        ),
         VerbalNounLexicalEntry(
             id = "نصر-nasr",
             root = "نصر",
