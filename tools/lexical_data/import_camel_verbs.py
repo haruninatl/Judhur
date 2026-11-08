@@ -122,6 +122,17 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
     }
     layer_counts = Counter(r["layer"] for r in all_records)
     root_classes = Counter(r["root_class_raw"] for r in all_records)
+    form_fields = Counter(r["form_field_raw"] for r in all_records)
+    pattern_lemmas = Counter(r["pattern_lemma_bw"] for r in all_records)
+    lexical_classes = Counter(r["class_raw"] for r in all_records)
+    sample_records = [
+        {key: record[key] for key in (
+            "source_file", "source_line", "root_bw", "root_class_raw",
+            "lemma_bw", "form_field_raw", "pattern_lemma_bw", "pattern_bw",
+            "gloss_en_raw", "layer", "class_raw",
+        )}
+        for record in all_records[:12]
+    ]
     report = {
         "source_title": SOURCE_TITLE,
         "source_version": SOURCE_VERSION,
@@ -135,6 +146,11 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
         "records_by_layer": dict(sorted(layer_counts.items())),
         "distinct_root_class_labels_raw": len(root_classes),
         "top_root_class_labels_raw": root_classes.most_common(20),
+        "distinct_form_field_values_raw": len(form_fields),
+        "top_form_field_values_raw": form_fields.most_common(30),
+        "top_pattern_lemma_values_raw": pattern_lemmas.most_common(30),
+        "top_lexical_class_values_raw": lexical_classes.most_common(20),
+        "sample_records_raw": sample_records,
         "source_files": {
             layer: {"file": FILES[layer], "records": len(per_layer[layer])}
             for layer in FILES
