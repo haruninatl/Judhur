@@ -246,6 +246,69 @@ internal val derivedFormLexicalEntries = listOf(
         usageNote = "The dictionary gives the construction استعلمه الخبرَ: to ask someone for information about the news.",
         sourceName = "Cairo Arabic Language Academy · Al-Wasit",
         sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/علم"
+    ),
+    DerivedFormLexicalEntry(
+        root = "نصر",
+        formNumber = 1,
+        verb = "نَصَرَ",
+        gloss = "to support; help; come to someone's aid",
+        usageNote = "The Academy defines it as supporting and helping someone, including helping them against an enemy; it also records the sense of rescuing or delivering someone.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/نصر"
+    ),
+    DerivedFormLexicalEntry(
+        root = "نصر",
+        formNumber = 2,
+        verb = "نَصَّرَ",
+        gloss = "to make someone Christian",
+        usageNote = "A specialized lexical meaning recorded by the Academy. Do not confuse this verb with نَصَرَ, 'to help'; the doubled middle radical changes the lexical item.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/نصر"
+    ),
+    DerivedFormLexicalEntry(
+        root = "نصر",
+        formNumber = 3,
+        verb = "نَاصَرَ",
+        gloss = "to support one another; assist mutually",
+        usageNote = "The Academy's definition describes one of two people supporting the other. The reciprocal sense is specific to this attested verb.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/نصر"
+    ),
+    DerivedFormLexicalEntry(
+        root = "نصر",
+        formNumber = 5,
+        verb = "تَنَصَّرَ",
+        gloss = "to seek victory; become Christian",
+        usageNote = "The Academy records two distinct senses: seeking victory and entering Christianity. Context determines which is intended.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/نصر"
+    ),
+    DerivedFormLexicalEntry(
+        root = "نصر",
+        formNumber = 6,
+        verb = "تَنَاصَرَ",
+        gloss = "to help one another; support one another",
+        usageNote = "The Academy gives the sense of a group helping one another. It also records a figurative use for reports that corroborate one another.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/نصر"
+    ),
+    DerivedFormLexicalEntry(
+        root = "نصر",
+        formNumber = 8,
+        verb = "اِنْتَصَرَ",
+        gloss = "to prevail over an opponent; defend oneself against an oppressor; take revenge",
+        usageNote = "The Academy records becoming strong against an oppressor, prevailing over an opponent, and taking revenge. These are related but distinct contextual senses.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/نصر"
+    ),
+    DerivedFormLexicalEntry(
+        root = "نصر",
+        formNumber = 10,
+        verb = "اِسْتَنْصَرَ",
+        gloss = "to ask someone for help or support; seek assistance",
+        usageNote = "The Academy records asking someone for aid, calling for help, or asking one person to support someone against another.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/نصر"
     )
 )
 
