@@ -16,6 +16,8 @@ internal data class QuranMorphologyOccurrence(
     val segments: String
 )
 
+internal data class QuranMorphologySearchPage(val totalCount: Int, val occurrences: List<QuranMorphologyOccurrence>)
+
 internal object QuranMorphologyRepository {
     private const val DATABASE_NAME = "quranic_morphology.db"
 
@@ -30,7 +32,7 @@ internal object QuranMorphologyRepository {
         return target
     }
 
-    fun search(context: Context, searchType: String, arabicInput: String): List<QuranMorphologyOccurrence> {
+    fun search(context: Context, searchType: String, arabicInput: String, offset: Int = 0): QuranMorphologySearchPage {
         val normalized = arabicInput.replace(Regex("[\\u064B-\\u065F\\u0670\\u0640\\u0610-\\u061A\\u06D6-\\u06ED\\s]"), "")
         if (normalized.isBlank()) return emptyList()
         val buckwalter = BuckwalterArabic.encode(normalized)
@@ -39,6 +41,9 @@ internal object QuranMorphologyRepository {
         val file = databaseFile(context)
         val db = SQLiteDatabase.openDatabase(file.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
         try {
+            val totalCount = db.rawQuery("SELECT COUNT(*) FROM quran_word WHERE $column = ?", arrayOf(buckwalter)).use { cursor ->
+                if (cursor.moveToFirst()) cursor.getInt(0) else 0
+            }
             val sql = """
                 SELECT w.chapter, w.verse, w.word, w.segment_count, w.buckwalter,
                        w.root, w.lemma, w.pos,
@@ -53,9 +58,9 @@ internal object QuranMorphologyRepository {
                 FROM quran_word w
                 WHERE w.$column = ?
                 ORDER BY w.chapter, w.verse, w.word
-                LIMIT 100
+                LIMIT 100 OFFSET ?
             """.trimIndent()
-            db.rawQuery(sql, arrayOf(buckwalter)).use { cursor ->
+            db.rawQuery(sql, arrayOf(buckwalter, offset.coerceAtLeast(0).toString())).use { cursor ->
                 val results = ArrayList<QuranMorphologyOccurrence>()
                 while (cursor.moveToNext()) {
                     results.add(QuranMorphologyOccurrence(
@@ -64,7 +69,8 @@ internal object QuranMorphologyRepository {
                         cursor.getString(6), cursor.getString(7), cursor.getString(8)
                     ))
                 }
-                return results
+                return QuranMorphologySearchPage(totalCount, results)
+            }
             }
         } finally {
             db.close()
