@@ -340,3 +340,41 @@ internal object SoundRootFormIImperativeConjugator {
         }
     }
 }
+
+
+/** A generated non-finite form; case endings are supplied by syntax, not this pattern. */
+internal data class GeneratedParticipleForm(
+    val kind: PatternKind,
+    val surface: String,
+    val evidence: PatternEvidence = PatternEvidence.GENERATED_TEMPLATE_ONLY
+)
+
+/**
+ * Form I participles for sound triliteral roots:
+ * active فَاعِل and passive مَفْعُول.
+ *
+ * The returned surfaces omit syntactic case endings (إِعْرَاب); they are
+ * pattern outputs, not claims that a corresponding lexical sense is attested.
+ */
+internal object SoundRootFormIParticipleGenerator {
+    fun generate(root: String): List<GeneratedParticipleForm> {
+        if (MorphologyEngine.classifyRoot(root) != RootClass.SOUND_TRILITERAL) {
+            return emptyList()
+        }
+
+        val active = MorphologyEngine.apply(
+            root,
+            MorphologyPattern("فَاعِل", "Form I active participle pattern")
+        ) ?: return emptyList()
+
+        val passive = MorphologyEngine.apply(
+            root,
+            MorphologyPattern("مَفْعُول", "Form I passive participle pattern")
+        ) ?: return emptyList()
+
+        return listOf(
+            GeneratedParticipleForm(PatternKind.ACTIVE_PARTICIPLE, active.form),
+            GeneratedParticipleForm(PatternKind.PASSIVE_PARTICIPLE, passive.form)
+        )
+    }
+}
