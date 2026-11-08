@@ -29,11 +29,11 @@ class CamelVerbImporterTests(unittest.TestCase):
                    "LEXICON", "trans", "katab", "katab", "PV", "write",
                    "pos:verb per:3 asp:p vox:a mod:i gen:m num:s", "", "", "", ""],
             "IV": ["k.t.b", "sound", "yaktub", "yaktub", "yaktub",
-                   "yaktub", "LEXICON", "trans", "katab", "yaktub", "IV",
+                   "LEXICON", "trans", "katab", "yaktub", "IV",
                    "write", "pos:verb per:3 asp:i vox:a mod:i gen:m num:s",
                    "", "", "", ""],
             "CV": ["k.t.b", "sound", "uktub", "uktub", "uktub",
-                   "uktub", "LEXICON", "trans", "katab", "uktub", "CV",
+                   "LEXICON", "trans", "katab", "uktub", "CV",
                    "write", "pos:verb per:2 asp:i vox:a mod:i gen:m num:s",
                    "", "", "", ""],
         }
@@ -63,7 +63,8 @@ class CamelVerbImporterTests(unittest.TestCase):
     def test_rejects_wrong_layer_tag(self):
         source = self.make_source_dir()
         path = source / import_camel_verbs.FILES["PV"]
-        rows = list(csv.DictReader(path.open(encoding="utf-8")))
+        with path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
         rows[0]["BW"] = "IV"
         with path.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=FIELDS)
