@@ -118,7 +118,9 @@ def build(source=SOURCE, output=OUTPUT):
         actual_segments = db.execute("SELECT COUNT(*) FROM quran_segment").fetchone()[0]
         if actual_words != stats["words"] or actual_segments != stats["records"]:
             raise RuntimeError("Database row counts do not match validated source")
-        db.execute("PRAGMA integrity_check")
+        integrity = db.execute("PRAGMA integrity_check").fetchone()[0]
+        if integrity != "ok":
+            raise RuntimeError(f"SQLite integrity check failed: {integrity}")
     finally:
         db.close()
     print(f"Built {output} ({stats['words']} words, {stats['records']} segments)")
