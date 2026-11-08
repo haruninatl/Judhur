@@ -102,6 +102,81 @@ internal val derivedFormLexicalEntries = listOf(
         sourceName = "Cairo Arabic Language Academy · Al-Wasit",
         sourceUrl = "https://www.arabicacademy.gov.eg/ar/محرك-البحث/معجم/dic-19/استخرج"
     )
+
+    ,
+    DerivedFormLexicalEntry(
+        root = "كتب",
+        formNumber = 1,
+        verb = "كَتَبَ",
+        gloss = "to write; inscribe; compose",
+        usageNote = "The dictionary also records specialized senses, including concluding a marriage contract and decreeing or prescribing something. The intended sense depends on the subject and object.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/كتب"
+    ),
+    DerivedFormLexicalEntry(
+        root = "كتب",
+        formNumber = 2,
+        verb = "كَتَّبَ",
+        gloss = "to teach someone to write; make someone write",
+        usageNote = "The Academy also records a specialized use for arranging troops in units. Do not reduce every Form II occurrence to one causative translation.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/كتب"
+    ),
+    DerivedFormLexicalEntry(
+        root = "كتب",
+        formNumber = 3,
+        verb = "كَاتَبَ",
+        gloss = "to correspond with someone; exchange letters",
+        usageNote = "A separate historical legal sense is a manumission contract between an enslaver and an enslaved person, with emancipation tied to agreed payment.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/كتب"
+    ),
+    DerivedFormLexicalEntry(
+        root = "كتب",
+        formNumber = 4,
+        verb = "أَكْتَبَ",
+        gloss = "to teach someone writing; find someone literate; dictate a poem",
+        usageNote = "These are distinct dictionary senses. The verb is not simply interchangeable with Form II كَتَّبَ.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/كتب"
+    ),
+    DerivedFormLexicalEntry(
+        root = "كتب",
+        formNumber = 5,
+        verb = "تَكَتَّبَ",
+        gloss = "to gather together; assemble in a group",
+        usageNote = "The dictionary gives this for a group, army, or cavalry. This is a lexicalized sense, not a predictable reflexive translation.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/كتب"
+    ),
+    DerivedFormLexicalEntry(
+        root = "كتب",
+        formNumber = 6,
+        verb = "تَكَاتَبَ",
+        gloss = "to correspond with one another; exchange letters",
+        usageNote = "The Academy's example is two friends corresponding. The reciprocal form here expresses mutual correspondence.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/كتب"
+    ),
+    DerivedFormLexicalEntry(
+        root = "كتب",
+        formNumber = 8,
+        verb = "اِكْتَتَبَ",
+        gloss = "to register or enroll oneself; copy a book; take dictation",
+        usageNote = "The dictionary records several distinct uses, including registering one's name, making a personal copy, and dictating or taking dictation.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/كتب"
+    ),
+    DerivedFormLexicalEntry(
+        root = "كتب",
+        formNumber = 10,
+        verb = "اِسْتَكْتَبَ",
+        gloss = "to ask someone to write something; employ or appoint someone as a scribe; dictate to someone",
+        usageNote = "The Academy records the verb with a person or a thing as its object; the precise English rendering changes with the construction.",
+        sourceName = "Cairo Arabic Language Academy · Al-Wasit",
+        sourceUrl = "https://www.arabicacademy.gov.eg/ar/search_engine/roots/كتب"
+    )
+
 )
 
 internal fun lexicalEntriesForDerivedForm(root: String, formNumber: Int): List<DerivedFormLexicalEntry> {
