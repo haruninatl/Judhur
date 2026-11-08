@@ -101,9 +101,7 @@ internal val derivedFormLexicalEntries = listOf(
         usageNote = "Examples include deriving a conclusion and extracting something from ore. Compare the dictionary's wording rather than assuming every Form X means 'to seek'.",
         sourceName = "Cairo Arabic Language Academy · Al-Wasit",
         sourceUrl = "https://www.arabicacademy.gov.eg/ar/محرك-البحث/معجم/dic-19/استخرج"
-    )
-
-    ,
+    ),
     DerivedFormLexicalEntry(
         root = "كتب",
         formNumber = 1,
