@@ -35,7 +35,7 @@ internal object QuranMorphologyRepository {
         if (normalized.isBlank()) return emptyList()
         val buckwalter = BuckwalterArabic.encode(normalized)
         if (buckwalter.isBlank()) return emptyList()
-        val column = if (searchType == "Root") "root" else "lemma"
+        val column = if (searchType == "Root") "root" else "lemma_key"
         val file = databaseFile(context)
         val db = SQLiteDatabase.openDatabase(file.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
         try {
