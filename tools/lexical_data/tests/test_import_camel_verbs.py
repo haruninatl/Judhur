@@ -70,6 +70,27 @@ class CamelVerbImporterTests(unittest.TestCase):
             self.assertEqual("katab", stats["representative_records_by_pattern_abstract_raw"]["katab"][0]["lemma_bw"])
             self.assertIn("top_pattern_lemma_values_raw", stats)
 
+    def test_pattern_samples_cover_each_layer(self):
+        source = self.make_source_dir()
+        for layer, filename in import_camel_verbs.FILES.items():
+            path = source / filename
+            with path.open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            rows[0]["PATTERN_ABSTRACT"] = "shared-pattern"
+            with path.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=FIELDS)
+                writer.writeheader()
+                writer.writerows(rows)
+        with tempfile.TemporaryDirectory() as temp:
+            stats = import_camel_verbs.convert(
+                source, Path(temp) / "out.jsonl", Path(temp) / "report.json"
+            )
+        samples = stats["representative_records_by_pattern_abstract_raw"]["shared-pattern"]
+        self.assertEqual({"PV", "IV", "CV"}, {sample["layer"] for sample in samples})
+        coverage = stats["pattern_abstract_coverage_raw"]["shared-pattern"]
+        self.assertEqual({"PV": 1, "IV": 1, "CV": 1}, coverage["records_by_layer"])
+        self.assertEqual(3, coverage["distinct_roots"])
+
     def test_rejects_wrong_layer_tag(self):
         source = self.make_source_dir()
         path = source / import_camel_verbs.FILES["PV"]
