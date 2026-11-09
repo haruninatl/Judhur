@@ -137,7 +137,7 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
     pattern_samples: dict[str, list[dict]] = {}
     pattern_coverage: dict[str, dict] = {}
     sample_keys = (
-        "source_file", "source_line", "root_bw", "root_class_raw", "lemma_bw",
+        "source_file", "source_line", "root_bw", "root_class_raw", "lemma_bw", "form_field_raw",
         "pattern_abstract_bw", "pattern_lemma_bw", "pattern_bw",
         "gloss_en_raw", "layer",
     )
@@ -154,6 +154,7 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
             "lemma_patterns_bw": set(),
             "concrete_patterns_bw": set(),
             "root_class_labels_raw": set(),
+            "form_field_values_raw": set(),
             "records_by_layer": Counter(),
         })
         coverage["record_count"] += 1
@@ -161,6 +162,7 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
         coverage["lemma_patterns_bw"].add(record["pattern_lemma_bw"])
         coverage["concrete_patterns_bw"].add(record["pattern_bw"])
         coverage["root_class_labels_raw"].add(record["root_class_raw"])
+        coverage["form_field_values_raw"].add(record["form_field_raw"])
         coverage["records_by_layer"][record["layer"]] += 1
     pattern_coverage_report = {
         abstract: {
@@ -169,6 +171,7 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
             "distinct_lemma_patterns": len(values["lemma_patterns_bw"]),
             "distinct_concrete_patterns": len(values["concrete_patterns_bw"]),
             "distinct_root_class_labels": len(values["root_class_labels_raw"]),
+            "form_field_values_raw": sorted(values["form_field_values_raw"]),
             "records_by_layer": dict(sorted(values["records_by_layer"].items())),
         }
         for abstract, values in sorted(pattern_coverage.items())
