@@ -123,7 +123,6 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
     }
     layer_counts = Counter(r["layer"] for r in all_records)
     root_classes = Counter(r["root_class_raw"] for r in all_records)
-    form_fields = Counter(r["form_field_raw"] for r in all_records)
     pattern_lemmas = Counter(r["pattern_lemma_bw"] for r in all_records)
     pattern_abstracts = Counter(r["pattern_abstract_bw"] for r in all_records)
     abstract_to_lemma_patterns = Counter(
@@ -154,7 +153,6 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
             "lemma_patterns_bw": set(),
             "concrete_patterns_bw": set(),
             "root_class_labels_raw": set(),
-            "form_field_values_raw": set(),
             "records_by_layer": Counter(),
         })
         coverage["record_count"] += 1
@@ -162,7 +160,6 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
         coverage["lemma_patterns_bw"].add(record["pattern_lemma_bw"])
         coverage["concrete_patterns_bw"].add(record["pattern_bw"])
         coverage["root_class_labels_raw"].add(record["root_class_raw"])
-        coverage["form_field_values_raw"].add(record["form_field_raw"])
         coverage["records_by_layer"][record["layer"]] += 1
     pattern_coverage_report = {
         abstract: {
@@ -171,7 +168,6 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
             "distinct_lemma_patterns": len(values["lemma_patterns_bw"]),
             "distinct_concrete_patterns": len(values["concrete_patterns_bw"]),
             "distinct_root_class_labels": len(values["root_class_labels_raw"]),
-            "form_field_values_raw": sorted(values["form_field_values_raw"]),
             "records_by_layer": dict(sorted(values["records_by_layer"].items())),
         }
         for abstract, values in sorted(pattern_coverage.items())
@@ -197,8 +193,8 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
         "records_by_layer": dict(sorted(layer_counts.items())),
         "distinct_root_class_labels_raw": len(root_classes),
         "top_root_class_labels_raw": root_classes.most_common(20),
-        "distinct_form_field_values_raw": len(form_fields),
-        "top_form_field_values_raw": form_fields.most_common(30),
+        "distinct_form_stem_values_raw": len({r["form_field_raw"] for r in all_records}),
+        "top_form_stem_values_raw": Counter(r["form_field_raw"] for r in all_records).most_common(30),
         "distinct_pattern_abstract_values_raw": len(pattern_abstracts),
         "top_pattern_abstract_values_raw": pattern_abstracts.most_common(50),
         "representative_records_by_pattern_abstract_raw": pattern_samples,

@@ -59,7 +59,7 @@ class CamelVerbImporterTests(unittest.TestCase):
             self.assertTrue(all(r["scholarly_verification"] == "not-reviewed" for r in records))
             self.assertEqual(1, stats["distinct_roots_bw"])
             self.assertEqual(1, stats["distinct_root_lemma_pairs_bw"])
-            self.assertEqual(3, stats["distinct_form_field_values_raw"])
+            self.assertEqual(3, stats["distinct_form_stem_values_raw"])
             self.assertEqual("katab", stats["sample_records_raw"][0]["lemma_bw"])
             self.assertEqual("katab", records[0]["pattern_abstract_bw"])
             self.assertEqual(3, stats["distinct_pattern_abstract_values_raw"])
@@ -91,8 +91,9 @@ class CamelVerbImporterTests(unittest.TestCase):
         coverage = stats["pattern_abstract_coverage_raw"]["shared-pattern"]
         self.assertEqual({"PV": 1, "IV": 1, "CV": 1}, coverage["records_by_layer"])
         self.assertEqual(1, coverage["distinct_roots"])
-        self.assertEqual(["form-CV", "form-IV", "form-PV"], coverage["form_field_values_raw"])
+        self.assertNotIn("form_field_values_raw", coverage)
         self.assertEqual({"form-CV", "form-IV", "form-PV"}, {sample["form_field_raw"] for sample in samples})
+        self.assertEqual({"form-CV", "form-IV", "form-PV"}, {value for value, _ in stats["top_form_stem_values_raw"]})
 
     def test_rejects_wrong_layer_tag(self):
         source = self.make_source_dir()

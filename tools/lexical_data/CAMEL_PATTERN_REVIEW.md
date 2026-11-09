@@ -3,7 +3,7 @@
 **Status:** inventory complete; traditional-form correspondence review pending  
 **Source:** CAMeL Morph LREC-COLING 2024 MSA release, CC BY 4.0  
 **Scope:** Modern Standard Arabic (MSA) morphology data only  
-**Source adapter commit at audit:** `21788519912583a639d20342e05fd81962e76610`
+**Source adapter commit at audit:** `fb1db82011501146ca5045af6cca49640a976c29`
 
 ## Purpose and guardrails
 
@@ -19,6 +19,22 @@ No traditional form is assigned by this inventory. In particular:
 - Keep CAMeL's abstract, lemma, and concrete pattern fields unchanged and separately named.
 - Any later traditional-form correspondence must cite the source examples and a reviewed ṣarf reference, and must record its scope and confidence.
 - Buckwalter strings below are source encodings, not user-facing Arabic spellings.
+
+## Interpretation of the lexicon `FORM` field
+
+The 9 November full-source audit found 22,211 distinct raw values in the lexicon `FORM` column across 31,338 PV/IV/CV records. These are **not** 22,211 verb-form classes. CAMeL's own implementation establishes the field's role:
+
+- In `camel_morph/db_maker.py`, rows whose class contains `STEM` are read from the lexicon sheet, and empty/`DROP` `FORM` values are skipped before the row is added to the compiled stem inventory.
+- In `camel_morph/debugging/generate_docs_tables.py`, verb records are grouped by `LEMMA` and their `FORM` values are collected as the lemma's stems.
+- The documentation helper also converts `LEMMA` and `FORM` separately as lemma and stem when building paradigms.
+
+Pinned upstream evidence:
+- https://github.com/CAMeL-Lab/camel_morph/blob/15f5aede4b609db54abd6f87aded1f5ec5d930af/camel_morph/db_maker.py
+- https://github.com/CAMeL-Lab/camel_morph/blob/15f5aede4b609db54abd6f87aded1f5ec5d930af/camel_morph/debugging/generate_docs_tables.py
+
+For example, one source record has lemma `{i}otam~` and raw `FORM` `{i}otamam`: the field is stem material, not a Form I–X code. Keep it as `form_field_raw` for provenance and representative inspection. The importer reports only the aggregate distinct stem-string count; it no longer expands every distinct `FORM` string under every abstract pattern. Do not use this field to map CAMeL patterns to traditional ṣarf forms.
+
+This is specific to the lexicon-sheet `FORM` column. The separate MORPH specification's `FORM` column contains rule-side material such as buffers/affixes. Neither field is a traditional verb-form number.
 
 ## Coverage inventory
 
@@ -80,8 +96,8 @@ All entries remain unassigned in application data. The following are **structura
 ## Next review sequence
 
 1. Decode CAMeL's Buckwalter notation consistently, without replacing the raw fields.
-2. For each family, inspect representative PV, IV, and CV records together, including root class and lemma pattern.
-3. Compare the structural behavior with a reliable traditional ṣarf reference.
+2. For each family, inspect representative PV, IV, and CV records together, including root class, lemma pattern, concrete pattern, and the associated stem strings.
+3. Compare the abstract/concrete pattern structure and actual Arabic examples with a reliable traditional ṣarf reference; do not use lexicon `FORM` as a form-number field.
 4. Assign only narrow, evidence-backed correspondences. Keep ambiguous, quadriliteral, weak, or loanword-derived cases unassigned.
 5. Add tests that reject any unreviewed correspondence from entering the app's traditional Form I–X display.
 
