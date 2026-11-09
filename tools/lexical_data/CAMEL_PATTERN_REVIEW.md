@@ -1,0 +1,86 @@
+# CAMeL MSA abstract-pattern review register
+
+**Status:** inventory complete; traditional-form correspondence review pending  
+**Source:** CAMeL Morph LREC-COLING 2024 MSA release, CC BY 4.0  
+**Scope:** Modern Standard Arabic (MSA) morphology data only  
+**Source adapter commit at audit:** `21788519912583a639d20342e05fd81962e76610`
+
+## Purpose and guardrails
+
+This register inventories CAMeL's `PATTERN_ABSTRACT` values. These are source-specific abstract pattern labels, not traditional Form I–X labels. A family may group multiple lemma patterns and concrete patterns, and the same family may contain multiple root classes.
+
+No traditional form is assigned by this inventory. In particular:
+
+- Do not infer that a lemma exists from a productive pattern.
+- Do not infer a dictionary meaning from a pattern.
+- Do not treat an MSA record as proof of Classical Arabic or Qur'anic attestation.
+- Keep CAMeL's abstract, lemma, and concrete pattern fields unchanged and separately named.
+- Any later traditional-form correspondence must cite the source examples and a reviewed ṣarf reference, and must record its scope and confidence.
+- Buckwalter strings below are source encodings, not user-facing Arabic spellings.
+
+## Coverage inventory
+
+Counts are raw source-record counts across PV, IV, and CV. Each family has examples sampled separately from all three layers (up to three per layer).
+
+| CAMeL abstract pattern (raw) | Records | Roots | Lemma patterns | Concrete patterns | Root-class labels | PV / IV / CV |
+|---|---:|---:|---:|---:|---:|---:|
+| `1A2a3` | 1,504 | 484 | 14 | 13 | 64 | 502 / 501 / 501 |
+| `1a2a3` | 11,414 | 2,587 | 54 | 45 | 116 | 3,820 / 3,797 / 3,797 |
+| `1a2o3a4` | 1,116 | 372 | 7 | 3 | 41 | 372 / 372 / 372 |
+| `1a2o3o4a5` | 3 | 1 | 2 | 2 | 3 | 1 / 1 / 1 |
+| `1a2~a3` | 4,203 | 1,399 | 8 | 8 | 68 | 1,401 / 1,401 / 1,401 |
+| `>a1o2a3` | 3,291 | 911 | 8 | 29 | 56 | 1,097 / 1,097 / 1,097 |
+| `ta1A2a3` | 1,293 | 413 | 6 | 7 | 50 | 431 / 431 / 431 |
+| `ta1a2o3a4` | 480 | 160 | 3 | 2 | 37 | 160 / 160 / 160 |
+| `ta1a2o3o4a5` | 3 | 1 | 1 | 1 | 2 | 1 / 1 / 1 |
+| `ta1a2~3` | 2,997 | 998 | 4 | 4 | 59 | 999 / 999 / 999 |
+| `{i1o2a3a4~` | 66 | 11 | 3 | 10 | 10 | 22 / 22 / 22 |
+| `{i1o2a3~` | 132 | 22 | 1 | 5 | 10 | 44 / 44 / 44 |
+| `{i1o2ano3a4` | 6 | 2 | 1 | 3 | 2 | 2 / 2 / 2 |
+| `{i1o2awo2a3` | 24 | 8 | 1 | 3 | 4 | 8 / 8 / 8 |
+| `{i1ota2a3` | 2,238 | 624 | 22 | 62 | 49 | 746 / 746 / 746 |
+| `{ino1a2a3` | 1,029 | 282 | 7 | 18 | 20 | 343 / 343 / 343 |
+| `{isota1o2a3` | 1,539 | 411 | 6 | 21 | 52 | 513 / 513 / 513 |
+
+## Initial observations — not mappings
+
+1. `1a2a3` is the largest family, but it spans 54 lemma patterns and 45 concrete patterns. It must not be treated as one fully specified traditional pattern.
+2. `1a2~a3` and `ta1a2~3` explicitly preserve gemination in the source notation. These are promising families for a focused doubled-radical comparison, but their exact correspondence still needs source-level review.
+3. Prefix-bearing families such as `>a1o2a3`, `ta1A2a3`, `{i1ota2a3`, `{ino1a2a3`, and `{isota1o2a3` may resemble familiar derived-verb structures. Similarity is not sufficient for an automatic Form IV/V/VI/VII/VIII/X assignment.
+4. `1a2o3a4`, `ta1a2o3a4`, and the five-position families require separate attention to root arity and loanword/productive derivation. Do not force them into a triliteral Form I–X slot.
+5. `1A2a3` includes long-vowel and weak-radical behavior in the source examples. Preserve root-class and concrete-pattern evidence rather than flattening it.
+6. Rare families with only one root are retained in the inventory but should not drive general rules without broader evidence.
+
+## Review register
+
+All entries begin unassigned. A reviewer may add a candidate only after checking multiple representative lemmas across PV/IV/CV, root classes, CAMeL's own notation/specification, and an independent traditional ṣarf reference.
+
+| Abstract pattern | Traditional form candidate | Status | Evidence note |
+|---|---|---|---|
+| `1A2a3` | — | pending | Broad family; inspect long-vowel and weak-root cases |
+| `1a2a3` | — | pending | Highly heterogeneous family |
+| `1a2o3a4` | — | pending | Four-position pattern; inspect root arity |
+| `1a2o3o4a5` | — | pending | Rare five-position family; one root |
+| `1a2~a3` | — | pending | Gemination marker; compare doubled-root patterns |
+| `>a1o2a3` | — | pending | Initial hamza-bearing family; inspect source examples |
+| `ta1A2a3` | — | pending | Prefix + long-vowel structure; inspect root classes |
+| `ta1a2o3a4` | — | pending | Four-position pattern; inspect root arity |
+| `ta1a2o3o4a5` | — | pending | Rare five-position family; one root |
+| `ta1a2~3` | — | pending | Prefix + gemination; compare doubled-root patterns |
+| `{i1o2a3a4~` | — | pending | Multi-radical/gemination behavior; low coverage |
+| `{i1o2a3~` | — | pending | Gemination-bearing family; low coverage |
+| `{i1o2ano3a4` | — | pending | Rare family; inspect full source rows |
+| `{i1o2awo2a3` | — | pending | Internal weak-vowel sequence; inspect source notation |
+| `{i1ota2a3` | — | pending | Prefix-bearing family with many concrete patterns |
+| `{ino1a2a3` | — | pending | Prefix-bearing family; verify source notation |
+| `{isota1o2a3` | — | pending | Prefix-bearing family; verify source notation |
+
+## Next review sequence
+
+1. Decode CAMeL's Buckwalter notation consistently, without replacing the raw fields.
+2. For each family, inspect representative PV, IV, and CV records together, including root class and lemma pattern.
+3. Compare the structural behavior with a reliable traditional ṣarf reference.
+4. Assign only narrow, evidence-backed correspondences. Keep ambiguous, quadriliteral, weak, or loanword-derived cases unassigned.
+5. Add tests that reject any unreviewed correspondence from entering the app's traditional Form I–X display.
+
+This file is a review aid, not a scholarly mapping or a source of lexical definitions.
