@@ -9,6 +9,8 @@
 
 This register inventories CAMeL's `PATTERN_ABSTRACT` values. These are source-specific abstract pattern labels, not traditional Form I–X labels. A family may group multiple lemma patterns and concrete patterns, and the same family may contain multiple root classes.
 
+The CAMeL MSA paper explicitly classifies root, abstract pattern, and concrete pattern as **supplementary** information. It explains that concrete patterns are used for interdigitation, while abstract patterns group over concrete patterns (Khairallah et al., 2024, §4, “Morphological Specifications”: https://aclanthology.org/2024.lrec-main.240/). That supports retaining all three fields independently; it does not establish a one-to-one mapping to traditional ṣarf forms. The paper's publication license (CC BY-NC 4.0) is distinct from the CAMeL specification-data license recorded above (CC BY 4.0).
+
 No traditional form is assigned by this inventory. In particular:
 
 - Do not infer that a lemma exists from a productive pattern.
