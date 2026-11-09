@@ -79,19 +79,41 @@ All entries remain unassigned in application data. The following are **structura
 | `1a2a3` | — | pending | Highly heterogeneous family; likely includes basic triliteral stems but requires subfamily review |
 | `1a2o3a4` | — | pending | Four-position pattern; inspect root arity |
 | `1a2o3o4a5` | — | pending | Rare five-position family; one root |
-| `1a2~a3` | Form II (فَعَّلَ) candidate | pending review | Representative `*ak~ar` (ذَكَّرَ) supports a Form II-shaped template; verify across roots and layers |
-| `>a1o2a3` | Form IV (أَفْعَلَ) candidate | pending review | Representative `>a*aAE` (أَذَاعَ) supports a Form IV-shaped template; verify hamza/weak-root behavior |
-| `ta1A2a3` | Form VI (تَفَاعَلَ) candidate | pending review | Representative `ta|kal` (تَآكَلَ) supports a Form VI-shaped template; verify source-specific allomorphy |
+| `1a2~a3` | Form II (فَعَّلَ) candidate | pending review | PV samples: `*ab~aH` (root `*.b.H`), `*ah~ab` (root `*.h.b`), `*ak~ar` (root `*.k.r`); geminated second radical matches the Form II template. Verify all layers and subfamilies |
+| `>a1o2a3` | Form IV (أَفْعَلَ) candidate | pending review | PV samples include `>a*aAb` (root `*.w.b`, lemma pattern `>a1aA3`) and `>a*aAE` (root `*.y.E`); Form IV-shaped prefix with weak-radical allomorphy. Verify across layers |
+| `ta1A2a3` | Form VI (تَفَاعَلَ) candidate | pending review | PV samples `ta*aAhal` (root `*.h.l`, lemma pattern `ta1aA2a3`) and `ta*aAkar` (root `*.k.r`) support the Form VI template; another sample `ta|kal` shows a distinct weak/hamzated realization. Verify layer behavior |
 | `ta1a2o3a4` | — | pending | Four-position pattern; inspect root arity |
 | `ta1a2o3o4a5` | — | pending | Rare five-position family; one root |
-| `ta1a2~3` | Form V (تَفَعَّلَ) candidate | pending review | Representative `ta*al~al` (تَذَلَّلَ) supports a Form V-shaped template; verify across root classes |
+| `ta1a2~3` | Form V (تَفَعَّلَ) candidate | pending review | PV samples: `ta*aE~ar` (root `*.E.r`), `ta*ak~ar` (root `*.k.r`), and `ta*al~al` (root `*.l.l`); `ta-` prefix plus medial gemination matches the Form V template. Verify across layers and geminated-root cases |
 | `{i1o2a3a4~` | — | pending | Multi-radical/gemination behavior; low coverage |
-| `{i1o2a3~` | Form IX (اِفْعَلَّ) candidate | pending review | Representative `{i$oqar~` (إِشْقَرَّ) appears Form IX-shaped; low coverage requires caution |
+| `{i1o2a3~` | Form IX (اِفْعَلَّ) candidate | pending review | PV samples `{i$omaT~` (root `$.m.T`, gloss “turn gray”) and `{i$oqar~` (root `$.q.r`, gloss “be blond”) show the color/state semantics and final gemination expected of Form IX. Confirm exact vocalization and scope; low coverage |
 | `{i1o2ano3a4` | — | pending | Rare family; inspect full source rows |
 | `{i1o2awo2a3` | — | pending | Internal weak-vowel sequence; inspect source notation |
-| `{i1ota2a3` | Form VIII (اِفْتَعَلَ) candidate | pending review | Prefix/infix structure resembles Form VIII; many concrete patterns require detailed checking |
-| `{ino1a2a3` | Form VII (اِنْفَعَلَ) candidate | pending review | Initial n-infix structure resembles Form VII; verify weak and assimilated cases |
-| `{isota1o2a3` | Form X (اِسْتَفْعَلَ) candidate | pending review | Initial ist- sequence resembles Form X; verify allomorphs and lemma patterns |
+| `{i1ota2a3` | Form VIII (اِفْتَعَلَ) candidate | pending review | PV samples `{i}otakal` (root `>.k.l`, gloss “corrode; erode”), `{i}otalaf` (root `>.l.f`), and `{i}otalaq` (root `>.l.q`) show the `iftaʿala`-type infix structure; initial-hamza roots require careful orthographic review |
+| `{ino1a2a3` | Form VII (اِنْفَعَلَ) candidate | pending review | PV samples `{im~aHaq` (root `m.H.q`), `{im~aHaS` (root `m.H.S`), and weak-final `{im~aHaY` (root `m.H.w`) show assimilation of the `n` element to the first radical; the abstract family groups assimilated realizations. Verify against Form VII assimilation rules |
+| `{isota1o2a3` | Form X (اِسْتَفْعَلَ) candidate | pending review | PV sample `{isota*al~` (root `*.l.l`, gloss “deride; disparage”) and `{isota*o>ab` (root `*.>.b`) show the `istafʿala` prefix; doubled-root allomorphy is visible in the lemma/concrete patterns. Verify across layers |
+
+## First-pass comparison against traditional patterns (9 November 2026)
+
+This is a **source-example review**, not an approved application mapping. The representative rows below are taken from the pinned CAMeL MSA source files and their Buckwalter fields are quoted unchanged. The structural comparison uses the conventional perfect-tense templates listed in *Arabic: An Essential Grammar*, §18.15, and the synopsis of increased forms in *An Introduction to Qur'anic and Classical Arabic*, Appendix C:
+
+- https://www.renessans-edu.uz/files/books/2024-11-30-07-18-19_133dc0097ebdb0581ae554cdb51e466e.pdf
+- https://muqith.wordpress.com/wp-content/uploads/2015/10/an-introduction-to-koranic-and-classical-arabic.pdf
+
+The comparison is limited to the **shape** of the perfect-tense template. It does not establish lexical meaning, Classical/Qur'anic attestation, or a universal one-to-one relationship between a CAMeL abstract family and a traditional form. CAMeL's family may group several lemma and concrete patterns, especially where weak or assimilated radicals alter the surface form.
+
+The full audit provides useful first-pass evidence:
+
+- **Form II-shaped:** `1a2~a3` has ordinary triliteral samples such as `*ak~ar` (root `*.k.r`) and `*ah~ab` (root `*.h.b`). The doubled second radical is the expected structural feature.
+- **Form IV-shaped:** `>a1o2a3` includes `>a*aAb` (root `*.w.b`) and `>a*aAE` (root `*.y.E`). The initial hamza is clear; weak-root realization changes the lemma/concrete pattern.
+- **Form V-shaped:** `ta1a2~3` includes `ta*ak~ar` (root `*.k.r`) and `ta*al~al` (root `*.l.l`). The initial `ta-` and medial gemination fit the expected structure.
+- **Form VI-shaped:** `ta1A2a3` includes `ta*aAkar` and `ta*aAhal`; the lemma-pattern values show the long-vowel placement. It also contains a distinct weak/hamzated realization `ta|kal`, which should not be flattened into the regular template.
+- **Form VII-shaped:** `{ino1a2a3` includes `{im~aHaq`, `{im~aHaS`, and weak-final `{im~aHaY`. These examples show assimilation of the initial `n` element to the first radical, explaining why the surface lemma begins with a doubled consonant rather than a visible `n`.
+- **Form VIII-shaped:** `{i1ota2a3` includes `{i}otakal`, `{i}otalaf`, and `{i}otalaq`. The inserted `t` structure is consistent with Form VIII; the initial-hamza roots need their own orthographic/allomorphic review.
+- **Form IX-shaped:** `{i1o2a3~` includes `{i$omaT~` (gloss “turn gray”) and `{i$oqar~` (gloss “be blond”). Both combine a color/state meaning with final gemination, matching the restricted Form IX pattern. This family has only 22 roots, so its scope remains narrow.
+- **Form X-shaped:** `{isota1o2a3` includes `{isota*al~` (root `*.l.l`, gloss “deride; disparage”) and `{isota*o>ab`. The `ista-` prefix is visible; doubled-root allomorphy is represented by differing lemma/concrete patterns.
+
+**Decision:** retain all eight as *pending review* candidates. This pass makes their evidence notes more precise, but it does not authorize a production mapping. Before app integration, add a reviewed mapping record with explicit root-type scope, sample source-line references, and independent verification of the Arabic forms. In particular, weak/hamzated Form IV/VI/VIII and assimilated Form VII must not inherit a sound-root rule automatically.
 
 ## Next review sequence
 
