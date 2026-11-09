@@ -65,6 +65,9 @@ class CamelVerbImporterTests(unittest.TestCase):
             self.assertEqual(3, stats["distinct_pattern_abstract_values_raw"])
             self.assertEqual("katab", stats["sample_records_raw"][0]["pattern_abstract_bw"])
             self.assertIn("top_pattern_abstract_to_lemma_pairs_raw", stats)
+            self.assertIn("representative_records_by_pattern_abstract_raw", stats)
+            self.assertEqual(3, len(stats["representative_records_by_pattern_abstract_raw"]))
+            self.assertEqual("katab", stats["representative_records_by_pattern_abstract_raw"]["katab"][0]["lemma_bw"])
             self.assertIn("top_pattern_lemma_values_raw", stats)
 
     def test_rejects_wrong_layer_tag(self):
