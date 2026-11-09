@@ -260,3 +260,12 @@ The importer now retains up to three representative source records for each dist
 This is an evidence-gathering step only. The samples are not converted to Arabic display text and are not assigned traditional Forms I–X automatically. The CAMELMORPH paper describes abstract patterns as grouping across concrete patterns; they are supplementary metadata, not a one-to-one traditional form-number field. Review the examples and CAMeL's notation before recording any Judhur mapping.
 
 The current full-source audit reports 17 distinct abstract-pattern values. The next review should classify only patterns whose structure and representative records support a clear correspondence, while keeping quadriliteral, geminated, weak-root, and less common templates separate until verified.
+
+
+### Layer-balanced abstract-pattern coverage (9 November 2026)
+
+The abstract-pattern audit now keeps up to three representative records **per pattern per source layer** (PV, IV, and CV), rather than three records total. This prevents the source-file ordering from making a pattern appear to have only perfective examples. The report also records, for each abstract pattern, total records, distinct roots, distinct lemma-pattern values, distinct concrete-pattern values, distinct raw root-class labels, and record counts by layer.
+
+This is necessary because the CAMELMORPH MSA paper explicitly distinguishes abstract patterns—which group across concrete patterns—from concrete patterns used for interdigitation. Both are supplementary information in its computational model, not traditional form-number labels. See Khairallah et al. (2024): https://aclanthology.org/2024.lrec-main.240/
+
+The report remains raw Buckwalter audit output. No Arabic rendering or traditional Form I–X assignment is inferred. The new test creates one abstract pattern shared across all three fixture layers and verifies that all three layers appear in the representative sample and coverage counts.
