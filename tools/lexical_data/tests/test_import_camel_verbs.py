@@ -77,6 +77,7 @@ class CamelVerbImporterTests(unittest.TestCase):
             with path.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             rows[0]["PATTERN_ABSTRACT"] = "shared-pattern"
+            rows[0]["FORM"] = f"form-{layer}"
             with path.open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=FIELDS)
                 writer.writeheader()
@@ -90,6 +91,8 @@ class CamelVerbImporterTests(unittest.TestCase):
         coverage = stats["pattern_abstract_coverage_raw"]["shared-pattern"]
         self.assertEqual({"PV": 1, "IV": 1, "CV": 1}, coverage["records_by_layer"])
         self.assertEqual(1, coverage["distinct_roots"])
+        self.assertEqual(["form-CV", "form-IV", "form-PV"], coverage["form_field_values_raw"])
+        self.assertEqual({"form-CV", "form-IV", "form-PV"}, {sample["form_field_raw"] for sample in samples})
 
     def test_rejects_wrong_layer_tag(self):
         source = self.make_source_dir()
