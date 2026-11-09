@@ -134,6 +134,16 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
         for layer, records in per_layer.items()
     }
     lexical_classes = Counter(r["class_raw"] for r in all_records)
+    pattern_samples: dict[str, list[dict]] = {}
+    sample_keys = (
+        "source_file", "source_line", "root_bw", "root_class_raw", "lemma_bw",
+        "pattern_abstract_bw", "pattern_lemma_bw", "pattern_bw",
+        "gloss_en_raw", "layer",
+    )
+    for record in all_records:
+        samples = pattern_samples.setdefault(record["pattern_abstract_bw"], [])
+        if len(samples) < 3:
+            samples.append({key: record[key] for key in sample_keys})
     sample_records = [
         {key: record[key] for key in (
             "source_file", "source_line", "root_bw", "root_class_raw",
@@ -159,6 +169,7 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
         "top_form_field_values_raw": form_fields.most_common(30),
         "distinct_pattern_abstract_values_raw": len(pattern_abstracts),
         "top_pattern_abstract_values_raw": pattern_abstracts.most_common(50),
+        "representative_records_by_pattern_abstract_raw": pattern_samples,
         "top_pattern_lemma_values_raw": pattern_lemmas.most_common(30),
         "top_pattern_abstract_to_lemma_pairs_raw": [
             {"pattern_abstract_bw": abstract, "pattern_lemma_bw": lemma, "records": count}
@@ -174,7 +185,8 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
         "output_jsonl": str(output_path),
         "review_warning": (
             "Buckwalter fields are retained as source encodings. Pattern "
-            "abstract/lemma distributions are audit data only; no traditional "
+            "abstract/lemma distributions and representative records are audit "
+            "data only; no traditional "
             "Form I-X mapping, weak-root classification, Arabic display "
             "transliteration, or Classical Arabic attestation is inferred."
         ),
