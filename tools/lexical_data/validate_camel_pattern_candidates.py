@@ -37,8 +37,8 @@ def validate(path: Path) -> tuple[list[str], dict]:
         for evidence in item.get("evidence", []):
             if not evidence.get("file", "").startswith("MSA-Verb-LEX-"):
                 errors.append(f"{label}: evidence file must identify a CAMeL verb lexicon")
-            if not isinstance(evidence.get("line"), int) or evidence["line"] < 2:
-                errors.append(f"{label}: evidence line must be a CSV line number")
+            if not isinstance(evidence.get("source_line_id"), int) or evidence["source_line_id"] < 1:
+                errors.append(f"{label}: evidence source_line_id must be a positive CAMeL LINE identifier")
             for field in ("root_bw", "lemma_bw", "gloss"):
                 if not evidence.get(field):
                     errors.append(f"{label}: evidence {field} is required")

@@ -113,7 +113,7 @@ The full audit provides useful first-pass evidence:
 - **Form IX-shaped:** `{i1o2a3~` includes `{i$omaT~` (gloss “turn gray”) and `{i$oqar~` (gloss “be blond”). Both combine a color/state meaning with final gemination, matching the restricted Form IX pattern. This family has only 22 roots, so its scope remains narrow.
 - **Form X-shaped:** `{isota1o2a3` includes `{isota*al~` (root `*.l.l`, gloss “deride; disparage”) and `{isota*o>ab`. The `ista-` prefix is visible; doubled-root allomorphy is represented by differing lemma/concrete patterns.
 
-**Decision:** retain all eight as *pending review* candidates. This pass makes their evidence notes more precise, but it does not authorize a production mapping. Before app integration, add a reviewed mapping record with explicit root-type scope, sample source-line references, and independent verification of the Arabic forms. In particular, weak/hamzated Form IV/VI/VIII and assimilated Form VII must not inherit a sound-root rule automatically.
+**Decision:** retain all eight as *pending review* candidates. This pass makes their evidence notes more precise, but it does not authorize a production mapping. Before app integration, add a reviewed mapping record with explicit root-type scope, sample CAMeL `LINE` identifiers (not physical CSV row numbers), and independent verification of the Arabic forms. In particular, weak/hamzated Form IV/VI/VIII and assimilated Form VII must not inherit a sound-root rule automatically.
 
 ## Next review sequence
 
