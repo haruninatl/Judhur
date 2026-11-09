@@ -55,27 +55,27 @@ Counts are raw source-record counts across PV, IV, and CV. Each family has examp
 
 ## Review register
 
-All entries begin unassigned. A reviewer may add a candidate only after checking multiple representative lemmas across PV/IV/CV, root classes, CAMeL's own notation/specification, and an independent traditional ṣarf reference.
+All entries remain unassigned in application data. The following are **structural hypotheses for review**, based on the visible template shape and representative source lemmas; they are not approved mappings. A reviewer must check multiple representative lemmas across PV/IV/CV, root classes, CAMeL's own notation/specification, and an independent traditional ṣarf reference before accepting any correspondence.
 
 | Abstract pattern | Traditional form candidate | Status | Evidence note |
 |---|---|---|---|
 | `1A2a3` | — | pending | Broad family; inspect long-vowel and weak-root cases |
-| `1a2a3` | — | pending | Highly heterogeneous family |
+| `1a2a3` | — | pending | Highly heterogeneous family; likely includes basic triliteral stems but requires subfamily review |
 | `1a2o3a4` | — | pending | Four-position pattern; inspect root arity |
 | `1a2o3o4a5` | — | pending | Rare five-position family; one root |
-| `1a2~a3` | — | pending | Gemination marker; compare doubled-root patterns |
-| `>a1o2a3` | — | pending | Initial hamza-bearing family; inspect source examples |
-| `ta1A2a3` | — | pending | Prefix + long-vowel structure; inspect root classes |
+| `1a2~a3` | Form II (فَعَّلَ) candidate | pending review | Representative `*ak~ar` (ذَكَّرَ) supports a Form II-shaped template; verify across roots and layers |
+| `>a1o2a3` | Form IV (أَفْعَلَ) candidate | pending review | Representative `>a*aAE` (أَذَاعَ) supports a Form IV-shaped template; verify hamza/weak-root behavior |
+| `ta1A2a3` | Form VI (تَفَاعَلَ) candidate | pending review | Representative `ta|kal` (تَآكَلَ) supports a Form VI-shaped template; verify source-specific allomorphy |
 | `ta1a2o3a4` | — | pending | Four-position pattern; inspect root arity |
 | `ta1a2o3o4a5` | — | pending | Rare five-position family; one root |
-| `ta1a2~3` | — | pending | Prefix + gemination; compare doubled-root patterns |
+| `ta1a2~3` | Form V (تَفَعَّلَ) candidate | pending review | Representative `ta*al~al` (تَذَلَّلَ) supports a Form V-shaped template; verify across root classes |
 | `{i1o2a3a4~` | — | pending | Multi-radical/gemination behavior; low coverage |
-| `{i1o2a3~` | — | pending | Gemination-bearing family; low coverage |
+| `{i1o2a3~` | Form IX (اِفْعَلَّ) candidate | pending review | Representative `{i$oqar~` (إِشْقَرَّ) appears Form IX-shaped; low coverage requires caution |
 | `{i1o2ano3a4` | — | pending | Rare family; inspect full source rows |
 | `{i1o2awo2a3` | — | pending | Internal weak-vowel sequence; inspect source notation |
-| `{i1ota2a3` | — | pending | Prefix-bearing family with many concrete patterns |
-| `{ino1a2a3` | — | pending | Prefix-bearing family; verify source notation |
-| `{isota1o2a3` | — | pending | Prefix-bearing family; verify source notation |
+| `{i1ota2a3` | Form VIII (اِفْتَعَلَ) candidate | pending review | Prefix/infix structure resembles Form VIII; many concrete patterns require detailed checking |
+| `{ino1a2a3` | Form VII (اِنْفَعَلَ) candidate | pending review | Initial n-infix structure resembles Form VII; verify weak and assimilated cases |
+| `{isota1o2a3` | Form X (اِسْتَفْعَلَ) candidate | pending review | Initial ist- sequence resembles Form X; verify allomorphs and lemma patterns |
 
 ## Next review sequence
 
