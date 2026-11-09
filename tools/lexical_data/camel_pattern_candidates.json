@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "purpose": "Review-only hypotheses linking CAMeL MSA abstract-pattern families to traditional Arabic ṣarf forms. This file is not app data.",
+  "source": {
+    "title": "CAMeL Morph LREC-COLING 2024 MSA release",
+    "commit": "15f5aede4b609db54abd6f87aded1f5ec5d930af",
+    "license": "CC BY 4.0",
+    "scope": "Modern Standard Arabic (MSA)"
+  },
+  "review_reference": [
+    {
+      "title": "Arabic: An Essential Grammar, §18.15",
+      "url": "https://www.renessans-edu.uz/files/books/2024-11-30-07-18-19_133dc0097ebdb0581ae554cdb51e466e.pdf"
+    },
+    {
+      "title": "An Introduction to Qur'anic and Classical Arabic, Appendix C",
+      "url": "https://muqith.wordpress.com/wp-content/uploads/2015/10/an-introduction-to-koranic-and-classical-arabic.pdf"
+    }
+  ],
+  "candidates": [
+    {
+      "pattern_abstract_bw": "1a2~a3",
+      "traditional_form_candidate": 2,
+      "pattern_ar": "فَعَّلَ",
+      "status": "pending_review",
+      "evidence": [
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 1690,
+          "root_bw": "*.b.H",
+          "lemma_bw": "*ab~aH",
+          "gloss": "massacre;sacrifice;slaughter"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 1699,
+          "root_bw": "*.h.b",
+          "lemma_bw": "*ah~ab",
+          "gloss": "gild"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 1702,
+          "root_bw": "*.k.r",
+          "lemma_bw": "*ak~ar",
+          "gloss": "remind"
+        }
+      ],
+      "scope_note": "Sound triliteral examples; other root classes still require review."
+    },
+    {
+      "pattern_abstract_bw": ">a1o2a3",
+      "traditional_form_candidate": 4,
+      "pattern_ar": "أَفْعَلَ",
+      "status": "pending_review",
+      "evidence": [
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 1730,
+          "root_bw": "*.w.b",
+          "lemma_bw": ">a*aAb",
+          "gloss": "consume;dissolve;exhaust;melt"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 1732,
+          "root_bw": "*.y.E",
+          "lemma_bw": ">a*aAE",
+          "gloss": "broadcast;propagate"
+        }
+      ],
+      "scope_note": "Initial hamza is visible; weak-radical realizations need separate scope."
+    },
+    {
+      "pattern_abstract_bw": "ta1a2~3",
+      "traditional_form_candidate": 5,
+      "pattern_ar": "تَفَعَّلَ",
+      "status": "pending_review",
+      "evidence": [
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 7865,
+          "root_bw": "*.E.r",
+          "lemma_bw": "ta*aE~ar",
+          "gloss": "panic"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 7866,
+          "root_bw": "*.k.r",
+          "lemma_bw": "ta*ak~ar",
+          "gloss": "remember"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 7867,
+          "root_bw": "*.l.l",
+          "lemma_bw": "ta*al~al",
+          "gloss": "be_humble;be_obsequious"
+        }
+      ],
+      "scope_note": "ta-prefix plus medial gemination; doubled-root cases need separate review."
+    },
+    {
+      "pattern_abstract_bw": "ta1A2a3",
+      "traditional_form_candidate": 6,
+      "pattern_ar": "تَفَاعَلَ",
+      "status": "pending_review",
+      "evidence": [
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 7862,
+          "root_bw": "*.h.l",
+          "lemma_bw": "ta*aAhal",
+          "gloss": "feign_forgetfulness"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 7863,
+          "root_bw": "*.k.r",
+          "lemma_bw": "ta*aAkar",
+          "gloss": "confer;remind_mutually"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 7937,
+          "root_bw": ">.k.l",
+          "lemma_bw": "ta|kal",
+          "gloss": "corrode;eat_away_at"
+        }
+      ],
+      "scope_note": "Includes more than one lemma-pattern realization; weak/hamzated allomorphy must not be flattened."
+    },
+    {
+      "pattern_abstract_bw": "{ino1a2a3",
+      "traditional_form_candidate": 7,
+      "pattern_ar": "اِنْفَعَلَ",
+      "status": "pending_review",
+      "evidence": [
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 440,
+          "root_bw": "m.H.q",
+          "lemma_bw": "{im~aHaq",
+          "gloss": "be_annihilated;perish"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 441,
+          "root_bw": "m.H.S",
+          "lemma_bw": "{im~aHaS",
+          "gloss": "be_clarified;be_purified"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 442,
+          "root_bw": "m.H.w",
+          "lemma_bw": "{im~aHaY",
+          "gloss": "be_eradicated;be_exterminated"
+        }
+      ],
+      "scope_note": "Surface gemination reflects assimilation of the n element; includes a weak-final root."
+    },
+    {
+      "pattern_abstract_bw": "{i1ota2a3",
+      "traditional_form_candidate": 8,
+      "pattern_ar": "اِفْتَعَلَ",
+      "status": "pending_review",
+      "evidence": [
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 1,
+          "root_bw": ">.k.l",
+          "lemma_bw": "{i}otakal",
+          "gloss": "corrode;erode"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 2,
+          "root_bw": ">.l.f",
+          "lemma_bw": "{i}otalaf",
+          "gloss": "be_accustomed;be_harmonious;form_a_coalition"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 3,
+          "root_bw": ">.l.q",
+          "lemma_bw": "{i}otalaq",
+          "gloss": "radiate;shine"
+        }
+      ],
+      "scope_note": "Initial-hamza roots; orthographic and allomorphic behavior needs separate review."
+    },
+    {
+      "pattern_abstract_bw": "{i1o2a3~",
+      "traditional_form_candidate": 9,
+      "pattern_ar": "اِفْعَلَّ",
+      "status": "pending_review",
+      "evidence": [
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 11,
+          "root_bw": "$.m.T",
+          "lemma_bw": "{i$omaT~",
+          "gloss": "turn_gray"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 12,
+          "root_bw": "$.m.T",
+          "lemma_bw": "{i$omaT~",
+          "gloss": "turn_gray"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 15,
+          "root_bw": "$.q.r",
+          "lemma_bw": "{i$oqar~",
+          "gloss": "be_blond;be_of_fair_complexion"
+        }
+      ],
+      "scope_note": "Color/state semantics and final gemination fit Form IX; only 22 roots in the full family."
+    },
+    {
+      "pattern_abstract_bw": "{isota1o2a3",
+      "traditional_form_candidate": 10,
+      "pattern_ar": "اِسْتَفْعَلَ",
+      "status": "pending_review",
+      "evidence": [
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 1010,
+          "root_bw": "*.l.l",
+          "lemma_bw": "{isota*al~",
+          "gloss": "deride;disparage"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 1011,
+          "root_bw": "*.l.l",
+          "lemma_bw": "{isota*al~",
+          "gloss": "deride;disparage"
+        },
+        {
+          "file": "MSA-Verb-LEX-PV.csv",
+          "line": 1012,
+          "root_bw": "*.>.b",
+          "lemma_bw": "{isota*o>ab",
+          "gloss": "be_lupine;be_wolflike"
+        }
+      ],
+      "scope_note": "istafʿala-like prefix; doubled-root allomorphy visible in lemma/concrete patterns."
+    }
+  ]
+}
