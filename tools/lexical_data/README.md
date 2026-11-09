@@ -269,3 +269,8 @@ The abstract-pattern audit now keeps up to three representative records **per pa
 This is necessary because the CAMELMORPH MSA paper explicitly distinguishes abstract patterns—which group across concrete patterns—from concrete patterns used for interdigitation. Both are supplementary information in its computational model, not traditional form-number labels. See Khairallah et al. (2024): https://aclanthology.org/2024.lrec-main.240/
 
 The report remains raw Buckwalter audit output. No Arabic rendering or traditional Form I–X assignment is inferred. The new test creates one abstract pattern shared across all three fixture layers and verifies that all three layers appear in the representative sample and coverage counts.
+
+
+### CAMeL native `FORM` field audit
+
+The abstract-pattern coverage report now also records the distinct raw CAMeL `FORM` field values for each abstract pattern, and includes `form_field_raw` in each layer-balanced representative sample. This is deliberately an inspection aid: the source field is retained verbatim and is not presumed to mean traditional ṣarf Form I–X. Compare it with CAMeL documentation and source rows before interpreting it. Tests ensure the field is preserved across PV, IV, and CV samples.
