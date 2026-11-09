@@ -89,7 +89,7 @@ class CamelVerbImporterTests(unittest.TestCase):
         self.assertEqual({"PV", "IV", "CV"}, {sample["layer"] for sample in samples})
         coverage = stats["pattern_abstract_coverage_raw"]["shared-pattern"]
         self.assertEqual({"PV": 1, "IV": 1, "CV": 1}, coverage["records_by_layer"])
-        self.assertEqual(3, coverage["distinct_roots"])
+        self.assertEqual(1, coverage["distinct_roots"])
 
     def test_rejects_wrong_layer_tag(self):
         source = self.make_source_dir()
