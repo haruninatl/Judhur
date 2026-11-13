@@ -31,6 +31,8 @@ internal enum class RootClass {
     WEAK,
     HAMZATED,
     DOUBLED,
+    /** Three-letter surface input contains alif/alif maqsurah; radicals need recovery. */
+    UNRESOLVED_ROOT,
     NOT_TRILITERAL
 }
 
@@ -50,6 +52,8 @@ internal data class RootAnalysis(
     val hasHamza: Boolean,
     val hasWeakRadical: Boolean,
     val isDoubled: Boolean,
+    val hasNonCanonicalWeakSpelling: Boolean,
+    val requiresRootRecovery: Boolean,
     val primaryClass: RootClass,
     val weakRootType: WeakRootType?
 ) {
@@ -58,7 +62,8 @@ internal data class RootAnalysis(
             if (hasHamza) add("Hamzated")
             if (hasWeakRadical) add("Weak radical")
             if (isDoubled) add("Doubled")
-            if (isTriliteral && !hasHamza && !hasWeakRadical && !isDoubled) {
+            if (hasNonCanonicalWeakSpelling) add("Surface alif spelling — recover the lexical root")
+            if (isTriliteral && !hasHamza && !hasWeakRadical && !isDoubled && !requiresRootRecovery) {
                 add("No special feature detected")
             }
         }
@@ -379,25 +384,32 @@ internal data class DoubledInflectionExample(
                 hasHamza = false,
                 hasWeakRadical = false,
                 isDoubled = false,
+                hasNonCanonicalWeakSpelling = false,
+                requiresRootRecovery = false,
                 primaryClass = RootClass.NOT_TRILITERAL,
                 weakRootType = null
             )
         }
 
         val hasHamza = radicals.any { it in "ءأإؤئآ" }
-        val hasWeakRadical = radicals.any { it in "اويىٱ" }
+        // Canonical root input uses و or ي for weak radicals. Alif/maqsurah
+        // in a three-letter surface form (e.g. قال / رمى) does not identify
+        // the underlying radical by itself and must not be classified by guess.
+        val hasWeakRadical = radicals.any { it in "وي" }
+        val hasNonCanonicalWeakSpelling = radicals.any { it in "اىٱ" }
+        val requiresRootRecovery = hasNonCanonicalWeakSpelling
         val isDoubled = radicals[1] == radicals[2]
-        val weakPositions = radicals.indices.filter { radicals[it] in "ويى" }
+        val weakPositions = radicals.indices.filter { radicals[it] in "وي" }
         val weakRootType = when {
             weakPositions.size == 1 && weakPositions[0] == 0 -> WeakRootType.INITIAL
             weakPositions.size == 1 && weakPositions[0] == 1 -> WeakRootType.HOLLOW
             weakPositions.size == 1 && weakPositions[0] == 2 -> WeakRootType.DEFECTIVE
             weakPositions.size == 2 && weakPositions == listOf(0, 2) -> WeakRootType.LAFIF_MAFRUQ
             weakPositions.size == 2 && weakPositions[1] == weakPositions[0] + 1 -> WeakRootType.LAFIF_MAQRUN
-            hasWeakRadical -> WeakRootType.POSITION_UNCERTAIN
             else -> null
         }
         val primaryClass = when {
+            requiresRootRecovery -> RootClass.UNRESOLVED_ROOT
             hasHamza -> RootClass.HAMZATED
             hasWeakRadical -> RootClass.WEAK
             isDoubled -> RootClass.DOUBLED
@@ -410,6 +422,8 @@ internal data class DoubledInflectionExample(
             hasHamza = hasHamza,
             hasWeakRadical = hasWeakRadical,
             isDoubled = isDoubled,
+            hasNonCanonicalWeakSpelling = hasNonCanonicalWeakSpelling,
+            requiresRootRecovery = requiresRootRecovery,
             primaryClass = primaryClass,
             weakRootType = weakRootType
         )

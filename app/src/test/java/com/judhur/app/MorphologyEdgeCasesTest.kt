@@ -42,13 +42,23 @@ class MorphologyEdgeCasesTest {
     }
 
     @Test
-    fun alifInRootSpellingIsFlaggedWithoutGuessingItsWeakPosition() {
+    fun surfaceAlifIsNotMisclassifiedAsAnUnderlyingWeakRadical() {
         val analysis = MorphologyEngine.analyzeRoot("قال")
 
         assertTrue(analysis.isTriliteral)
-        assertTrue(analysis.hasWeakRadical)
-        assertEquals(WeakRootType.POSITION_UNCERTAIN, analysis.weakRootType)
-        assertEquals(RootClass.WEAK, analysis.primaryClass)
+        assertFalse(analysis.hasWeakRadical)
+        assertTrue(analysis.hasNonCanonicalWeakSpelling)
+        assertTrue(analysis.requiresRootRecovery)
+        assertNull(analysis.weakRootType)
+        assertEquals(RootClass.UNRESOLVED_ROOT, analysis.primaryClass)
+        assertNull(MorphologyEngine.apply("قال", MorphologyEngine.starterPatterns.first()))
+    }
+
+    @Test
+    fun canonicalRootLettersClassifyWeakPositionWithoutSurfaceAlifGuessing() {
+        assertEquals(WeakRootType.HOLLOW, MorphologyEngine.analyzeRoot("قول").weakRootType)
+        assertEquals(WeakRootType.DEFECTIVE, MorphologyEngine.analyzeRoot("رمي").weakRootType)
+        assertTrue(MorphologyEngine.analyzeRoot("رمي").hasWeakRadical)
     }
 
     @Test

@@ -94,7 +94,10 @@ class MorphologyEngineTest {
         assertEquals(WeakRootType.DEFECTIVE, MorphologyEngine.analyzeRoot("رمي").weakRootType)
         assertEquals(WeakRootType.LAFIF_MAFRUQ, MorphologyEngine.analyzeRoot("وقي").weakRootType)
         assertEquals(WeakRootType.LAFIF_MAQRUN, MorphologyEngine.analyzeRoot("طوي").weakRootType)
-        assertEquals(WeakRootType.POSITION_UNCERTAIN, MorphologyEngine.analyzeRoot("قال").weakRootType)
+        val surfaceVerb = MorphologyEngine.analyzeRoot("قال")
+        assertEquals(RootClass.UNRESOLVED_ROOT, surfaceVerb.primaryClass)
+        assertTrue(surfaceVerb.requiresRootRecovery)
+        assertNull(surfaceVerb.weakRootType)
     }
 
     @Test

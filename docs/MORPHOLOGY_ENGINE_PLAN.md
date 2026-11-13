@@ -70,3 +70,8 @@ No CAMeL source rows are currently bundled in the app. Before any import, implem
 - Never collapse Qur'anic corpus annotation, morphology generation, and dictionary sense into one field.
 - Keep source, edition/version, license, attribution, and review status with imported records.
 - Preserve full vocalization where the source supplies it; do not display internal Buckwalter strings to learners.
+
+
+## Traditional root-classification baseline
+
+The first-pass hierarchy and input safeguards are specified in [ROOT_CLASSIFICATION_SPEC.md](./ROOT_CLASSIFICATION_SPEC.md). The classifier operates on underlying radicals, not blindly on surface spellings such as قال or رمى. This specification does not authorize new generated paradigms.
