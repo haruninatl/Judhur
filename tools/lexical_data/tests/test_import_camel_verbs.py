@@ -95,6 +95,20 @@ class CamelVerbImporterTests(unittest.TestCase):
         self.assertEqual({"form-CV", "form-IV", "form-PV"}, {sample["form_field_raw"] for sample in samples})
         self.assertEqual({"form-CV", "form-IV", "form-PV"}, {value for value, _ in stats["top_form_stem_values_raw"]})
 
+    def test_root_class_inventory_preserves_raw_values_and_layer_counts(self):
+        source = self.make_source_dir()
+        with tempfile.TemporaryDirectory() as temp:
+            stats = import_camel_verbs.convert(
+                source, Path(temp) / "out.jsonl", Path(temp) / "report.json"
+            )
+        inventory = stats["root_class_inventory_raw"]
+        self.assertEqual(1, len(inventory))
+        self.assertEqual("sound", inventory[0]["root_class_raw"])
+        self.assertEqual(3, inventory[0]["record_count"])
+        self.assertEqual({"CV": 1, "IV": 1, "PV": 1}, inventory[0]["records_by_layer"])
+        self.assertEqual({"CV", "IV", "PV"}, {e["layer"] for e in inventory[0]["examples"]})
+        self.assertIn("not a", stats["root_class_interpretation_warning"])
+
     def test_rejects_wrong_layer_tag(self):
         source = self.make_source_dir()
         path = source / import_camel_verbs.FILES["PV"]

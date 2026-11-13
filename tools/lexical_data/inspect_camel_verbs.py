@@ -37,13 +37,6 @@ def inspect(path: Path) -> dict:
     root_classes = Counter(r["ROOT_CLASS"].strip() for r in rows if r["ROOT_CLASS"].strip())
     bw_tags = Counter(r["BW"].strip() for r in rows if r["BW"].strip())
 
-    # Preliminary marker only: do not treat this as a scholarly weak-verb
-    # classification until mapped and checked against the source conventions.
-    weak_marked = sum(
-        count for label, count in root_classes.items()
-        if "w" in label or "y" in label
-    )
-
     return {
         "file": path.name,
         "rows": len(rows),
@@ -54,7 +47,9 @@ def inspect(path: Path) -> dict:
         "rows_missing_root": sum(not r.get("ROOT", "").strip() for r in rows),
         "rows_missing_lemma": sum(not r.get("LEMMA", "").strip() for r in rows),
         "rows_missing_gloss": sum(not r.get("GLOSS", "").strip() for r in rows),
-        "rows_with_w_or_y_in_root_class_label_preliminary": weak_marked,
+        "root_class_interpretation": (
+            "CAMeL positional matching specification; not a traditional Arabic root category"
+        ),
         "top_root_classes": root_classes.most_common(20),
     }
 

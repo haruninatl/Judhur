@@ -274,3 +274,8 @@ The report remains raw Buckwalter audit output. No Arabic rendering or tradition
 ### CAMeL native `FORM` field audit
 
 The importer preserves the raw lexicon `FORM` column as `form_field_raw` in each layer-balanced representative sample. Inspection of CAMeL code confirms that these are stem strings, not traditional ṣarf form labels: the database builder uses `FORM` values for classes containing `STEM`, and the verb documentation helper groups `FORM` stem values by `LEMMA` (`camel_morph/db_maker.py` and `camel_morph/debugging/generate_docs_tables.py` in the pinned source release). The audit therefore reports a count of distinct stem strings but does not list thousands of stem values under each abstract pattern or compare them as form classifications. Tests verify raw preservation without assigning grammatical meaning to the field.
+
+
+## CAMeL ROOT_CLASS review
+
+The source-specific meaning of CAMeL's `ROOT_CLASS` field, the reason it must not be mapped directly to traditional Arabic root categories, and the full-audit inventory approach are documented in [CAMEL_ROOT_CLASS_REVIEW.md](./CAMEL_ROOT_CLASS_REVIEW.md). The audit report preserves every raw value and its PV/IV/CV coverage.

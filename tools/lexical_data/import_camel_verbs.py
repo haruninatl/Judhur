@@ -123,6 +123,38 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
     }
     layer_counts = Counter(r["layer"] for r in all_records)
     root_classes = Counter(r["root_class_raw"] for r in all_records)
+    # ROOT_CLASS is a source-specific positional specification, not a traditional
+    # Arabic root-type label. Preserve every raw value with coverage and examples.
+    root_class_inventory: dict[str, dict] = {}
+    for record in all_records:
+        raw_class = record["root_class_raw"]
+        item = root_class_inventory.setdefault(raw_class, {
+            "record_count": 0,
+            "records_by_layer": Counter(),
+            "examples_by_layer": {},
+        })
+        item["record_count"] += 1
+        item["records_by_layer"][record["layer"]] += 1
+        if record["layer"] not in item["examples_by_layer"]:
+            item["examples_by_layer"][record["layer"]] = {
+                key: record[key] for key in (
+                    "source_file", "source_line", "root_bw", "lemma_bw",
+                    "pattern_abstract_bw", "gloss_en_raw", "layer",
+                )
+            }
+    root_class_inventory_report = [
+        {
+            "root_class_raw": raw_class,
+            "record_count": values["record_count"],
+            "records_by_layer": dict(sorted(values["records_by_layer"].items())),
+            "examples": [values["examples_by_layer"][layer]
+                         for layer in sorted(values["examples_by_layer"])],
+        }
+        for raw_class, values in sorted(
+            root_class_inventory.items(),
+            key=lambda item: (-item[1]["record_count"], item[0]),
+        )
+    ]
     pattern_lemmas = Counter(r["pattern_lemma_bw"] for r in all_records)
     pattern_abstracts = Counter(r["pattern_abstract_bw"] for r in all_records)
     abstract_to_lemma_patterns = Counter(
@@ -193,6 +225,13 @@ def convert(input_dir: Path, output_path: Path, report_path: Path) -> dict:
         "records_by_layer": dict(sorted(layer_counts.items())),
         "distinct_root_class_labels_raw": len(root_classes),
         "top_root_class_labels_raw": root_classes.most_common(20),
+        "root_class_inventory_raw": root_class_inventory_report,
+        "root_class_interpretation_warning": (
+            "ROOT_CLASS is a CAMeL positional matching specification, not a "
+            "traditional Arabic root category. Preserve raw labels; do not map "
+            "them directly to sound, hamzated, doubled, assimilated, hollow, "
+            "defective, or lafif categories."
+        ),
         "distinct_form_stem_values_raw": len({r["form_field_raw"] for r in all_records}),
         "top_form_stem_values_raw": Counter(r["form_field_raw"] for r in all_records).most_common(30),
         "distinct_pattern_abstract_values_raw": len(pattern_abstracts),
